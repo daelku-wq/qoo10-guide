@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>큐텐 운영 가이드</title>
+<meta name="description" content="큐텐(Qoo10 JP) 처음 운영할 때 막히는 것, 물어보면 바로 답하는 무료 가이드">
+<meta property="og:title" content="큐텐 운영, 무엇이든 물어보세요">
+<meta property="og:description" content="광고·가격·메가와리·정산까지. 막히는 걸 적으면 어디를 누르면 되는지 알려줘요">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="큐텐(Qoo10 JP) 운영 가이드: 질문하면 답하는 검색, 운영 지도(시작·매일·매주·매월 메가포·분기 메가와리), 용어, QSM 어디서 보나, 판매가·참고가 계산기, 인앱 광고, 파워랭크업, 실수 대처법">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 디자인 메모
+   용도: 큐텐을 처음 맡는 사람용 가이드. 첫 화면은 말풍선 카드 위에 돋보기 아이 아바타
+   톤: 먼지 낀 연핑크 바탕(#F5EAEE) + 흰 카드, 세이지 초록(#557D5D) 포인트(버튼·선택), 핑크(#E7AEBF)는 보조 강조, 글자는 슬레이트(#3E4A52)
+   글꼴: Noto Sans KR(없으면 Apple 산돌고딕) — 제목 52·26·20 세미볼드, 본문 18, 작은 글자 13~15
+   모양: 둥근 알약 검색창·동그란 아이콘·모서리 16~28, 라이브러리 표지만 네모에 가깝게
+   구조: 홈 = 질문 말풍선 + 주제 칩 + 자주 묻는 질문 카드 + LIBRARY(큰 제목·팬톤 컬러칩 표지·필터, 마우스 올리면 뒤집혀 「이럴 때 누르세요」) + 운영 지도 / 안쪽 = 목차 + 본문 + 아래 묻기 바
+   찾은 결과는 카드 하나에 페이지별로 묶음, 다크는 같은 초록·핑크를 어둡게 */
+:root{--bg:#F5EAEE;--panel:#FFFFFF;--ink:#3E4A52;--sub:#5B656B;--line:#EBD5DD;--acc:#466C4E;--acc-ink:#FFFFFF;--acc-soft:#F8EDF1;--pink:#E7AEBF;--team:#FFFFFF;--team-bg:#466C4E;--qsm:#9A4563;--qsm-bg:#FBEFF3;--warn:#FBEFF3;--warn-line:#E7AEBF;--shadow:0 8px 28px rgba(120,80,95,.10);color-scheme:light}
+:root[data-theme="dark"]{--bg:#252022;--panel:#2F292C;--ink:#EEE6E9;--sub:#B4AAAE;--line:#4A3E43;--acc:#8DB894;--acc-ink:#1E2620;--acc-soft:#3A2F34;--pink:#C98FA1;--team:#1E2620;--team-bg:#8DB894;--qsm:#F0B8C9;--qsm-bg:#3A2F34;--warn:#3A2F34;--warn-line:#C98FA1;--shadow:0 4px 18px rgba(0,0,0,.4);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#252022;--panel:#2F292C;--ink:#EEE6E9;--sub:#B4AAAE;--line:#4A3E43;--acc:#8DB894;--acc-ink:#1E2620;--acc-soft:#3A2F34;--pink:#C98FA1;--team:#1E2620;--team-bg:#8DB894;--qsm:#F0B8C9;--qsm-bg:#3A2F34;--warn:#3A2F34;--warn-line:#C98FA1;--shadow:0 4px 18px rgba(0,0,0,.4);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:20px/1.7 "Noto Sans KR","Apple SD Gothic Neo","AppleSDGothicNeo",-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:14px;padding:12px 22px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{height:22px;width:auto}
+:root[data-theme="dark"] .brand img:first-child{filter:invert(1)}
+.brand i{font-style:normal;color:var(--acc);font-size:18px}
+.brand img.q10{height:24px}
+.ttl{font-size:16px;color:var(--sub);padding-left:14px;border-left:1px solid var(--line)}
+#menuBtn{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:4px 14px;font-size:16px;display:none}
+.wrap{display:flex;max-width:1180px;margin:0 auto}
+nav{width:250px;flex:none;padding:18px 12px 160px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;border-right:1px solid var(--line);background:var(--bg)}
+nav h4{margin:16px 8px 6px;font-size:14px;color:var(--sub);letter-spacing:.04em}
+nav a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.4}
+nav a:hover{background:var(--acc-soft)}
+nav a.on{background:var(--acc);color:var(--acc-ink)}
+main{flex:1;min-width:0;padding:36px 40px 200px}
+.page{max-width:860px}
+h1{font-size:48px;font-weight:400;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:24px;line-height:1.5;margin:0 0 28px}
+h2{font-size:24px;font-weight:700;margin:40px 0 12px;padding-top:14px;border-top:2px solid var(--pink)}
+h3{font-size:20px;margin:26px 0 8px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+td{background:var(--panel)}
+td.srcs{white-space:nowrap;width:1%}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:middle}
+th{background:var(--acc-soft);white-space:nowrap}
+td:first-child{min-width:110px}
+code{background:var(--acc-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--line);color:var(--sub)}
+.src{font-size:14px;padding:0 7px;border-radius:10px;border:1px solid var(--line);color:var(--sub);background:none;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.tag{font-size:14px;padding:1px 7px;border-radius:10px;white-space:nowrap;vertical-align:1px}
+.tag.team{background:var(--team-bg);color:var(--team)}
+.tag.qsm{background:var(--qsm-bg);color:var(--qsm)}
+.steps>li{margin-bottom:18px}
+.warn{background:var(--warn);border:2px solid var(--warn-line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:8px 0 10px}
+.calc label{font-weight:700}
+.calc input,.calc select{font:inherit;width:130px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:0 4px}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0 8px}
+.calc-out div{background:var(--bg);border-radius:10px;padding:10px 12px;line-height:1.4;font-size:16px}
+.calc-out b{display:block;font-size:22px;margin-top:2px}
+.calc-out small{display:block;font-size:13px;margin-top:4px}
+.calc-out .ok{background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.calc-out .ok b{color:var(--acc)}
+.calc-out .bad{background:var(--qsm-bg)}
+.calc-out .bad b{color:var(--qsm)}
+.crow{display:flex;flex-wrap:wrap;gap:10px 18px}
+.calc input.sm{width:70px}
+.cpn{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.cpn>b{display:block;font-size:16px}.cpn>small{display:block;color:var(--sub);font-size:13px;margin:2px 0 8px}
+.cpr{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:16px;margin-bottom:6px}
+.cpr input{width:110px}.cpr input.sm{width:64px}.cpr select{width:auto}
+.cdel{border:0;background:none;color:var(--sub);font-size:14px}
+#cpAdd{border:1px dashed var(--acc);background:none;color:var(--acc);border-radius:14px;padding:3px 12px;font-size:14px}
+.calc-out small,.calc>small{color:var(--sub)}
+.flash{animation:fl 1.6s}
+@keyframes fl{0%{background:var(--acc-soft)}100%{background:transparent}}
+.crumb{font-size:14px;letter-spacing:.02em;color:var(--sub);margin-bottom:6px}
+.crumb a{text-decoration:none}
+.crumb span{background:var(--acc);color:var(--acc-ink);padding:1px 8px;border-radius:10px;font-weight:600}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:40px 0 0}
+.pager a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.pager a:hover{border-color:var(--acc)}
+.pager small{display:block;color:var(--sub);font-size:13px}
+.pager .nx{text-align:right}
+.pager .nx small{color:var(--ink);font-weight:700}
+
+/* ===== 홈: 검색 히어로 ===== */
+body.home nav{display:none}
+body.home #menuBtn{display:block}
+body.home .askbar{display:none}
+body.home main{padding:0 16px 80px}
+body.home .page{max-width:none}
+/* 라이브러리: 큰 제목 + 팬톤 컬러칩 표지(모두 같은 크기) */
+.lib{max-width:980px;margin:110px auto 0}
+.libhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h2.giant{font-size:clamp(76px,13vw,168px);line-height:.82;font-weight:500;letter-spacing:-.055em;margin:0;padding:0;border:0;color:var(--ink)}
+.libhead p{margin:0 0 10px;font-size:15px;color:var(--sub);line-height:1.5;text-align:right}
+.lfil{display:flex;flex-wrap:wrap;gap:6px;margin:34px 0 28px}
+.lfil button{display:flex;align-items:center;gap:7px;border:0;background:var(--panel);color:var(--ink);border-radius:16px;padding:6px 13px;font-size:13px}
+.lfil button:before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+.lfil button.on{background:var(--ink);color:var(--bg)}
+.lfil button.on:before{background:var(--acc);border-color:var(--acc)}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.lc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.lc[hidden]{display:none}
+.chip{perspective:1200px}
+.inner{position:relative;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.chip:hover .inner,.chip:focus-visible .inner{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1px solid #D9D2D5;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sw{aspect-ratio:1/1;background:var(--c)}
+.cl{display:flex;flex-direction:column;padding:16px 16px 18px;color:#1E1E1E}
+.cl b{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl .sm{font:600 13px/1.3 "Helvetica Neue",Arial,sans-serif;color:#6B6468;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{position:absolute;inset:0;transform:rotateY(180deg);background:var(--c);border-color:transparent;display:flex;flex-direction:column;padding:24px 22px;color:var(--t);box-shadow:0 14px 30px rgba(62,74,82,.18)}
+.back small{font-size:13px;font-weight:700;letter-spacing:.02em;opacity:.85;background:rgba(255,255,255,.3);align-self:flex-start;padding:3px 10px;border-radius:12px}
+.back p{margin:18px 0 0;font-size:22px;font-weight:700;line-height:1.4;letter-spacing:-.02em;}
+.back .open{margin-top:auto;align-self:flex-start;background:#fff;color:#1E1E1E;font-size:14px;font-weight:700;padding:7px 14px;border-radius:16px}
+@media (hover:none){.chip:hover .inner{transform:none}}
+.ld{margin:12px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
+.chip{display:block;text-decoration:none}
+.lgrid{margin-top:40px}
+.incl{display:flex;flex-direction:column;gap:2px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.incl a{font-size:14px;color:var(--ink);text-decoration:none;padding:3px 0}
+.incl a:before{content:"→ ";color:var(--acc)}
+.incl a:hover{color:var(--acc)}
+.lt{font-size:12px;background:color-mix(in srgb,var(--ink) 7%,var(--bg));color:var(--ink);border-radius:5px;padding:3px 9px}
+.lt.when{border-radius:14px;background:var(--panel)}
+@media (max-width:1100px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.menu nav{display:block;position:fixed;top:57px;left:0;z-index:9;height:calc(100vh - 57px);background:var(--panel);box-shadow:4px 0 20px rgba(0,0,0,.15)}
+.hero{max-width:980px;margin:0 auto;padding:110px 0 30px;position:relative}
+.hero:before{content:"";position:absolute;left:50%;top:40px;width:min(900px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,#FBDCE6,transparent);z-index:-1}
+.bubble{position:relative;max-width:980px;margin:0 auto;background:var(--panel);border-radius:40px;padding:92px 48px 40px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.ava{position:absolute;top:-78px;left:50%;transform:translateX(-50%);width:156px;height:156px;border-radius:50%;border:7px solid var(--panel);box-shadow:0 6px 24px rgba(120,80,95,.18);background:#fff}
+.hi{display:inline-block;margin:0 0 14px;background:var(--pink);color:#4A2E38;font-weight:700;font-size:16px;padding:4px 14px;border-radius:20px}
+.h1{font-size:72px;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0;border:0;padding:0;color:var(--ink)}
+.p1{font-size:24px;line-height:1.4;margin:14px 0 0;color:var(--sub)}
+.qbox{margin:34px auto 0;text-align:left;background:var(--acc-soft);border:2px solid transparent;border-radius:26px;padding:18px 18px 14px 24px;transition:border-color .15s}
+.qbox:focus-within{border-color:var(--acc);background:var(--panel)}
+#hq{width:100%;border:0;background:none;resize:none;font:inherit;font-size:24px;line-height:1.45;color:var(--ink);outline:none}
+#hq::placeholder{color:#B89AA5}
+.qbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:6px}
+#heroSearch{border:0;background:none;color:var(--sub);font-size:16px;padding:8px 10px}
+#heroSearch:hover{color:var(--acc)}
+.send{border:0;background:var(--acc);color:var(--acc-ink);font-size:18px;font-weight:700;padding:12px 30px;border-radius:16px;box-shadow:0 6px 16px rgba(85,125,93,.30)}
+.send:hover{filter:brightness(1.05)}
+.cats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.cats button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;padding:10px 18px;font-size:18px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(120,80,95,.06)}
+.cats button em{font-style:normal;font-size:22px}
+.cats button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.pop{max-width:980px;margin:44px auto 0}
+.pop-h{font-size:24px;border:0;margin:0 0 40px;padding:0;font-weight:800;text-align:center}
+.qcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.qc{position:relative;text-align:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:24px;padding:38px 16px 18px;line-height:1.45;box-shadow:0 4px 16px rgba(120,80,95,.07)}
+.qc:hover{border-color:var(--acc);transform:translateY(-2px);transition:transform .15s}
+.qc em{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--acc-soft);border:3px solid var(--panel);display:grid;place-items:center;font-style:normal;font-size:20px}
+.qc b{display:block;font-size:20px;margin-bottom:6px}
+.qc span{font-size:16px;color:var(--sub)}
+#heroResults{text-align:left;max-width:980px;margin:28px auto 0}
+#heroResults:empty{display:none}
+.ans-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:18px}
+.ans-card .lbl{font-size:16px;font-weight:800;color:var(--acc);margin-bottom:6px;display:flex;justify-content:space-between}
+.ans-card .lbl button{border:0;background:none;color:var(--sub);font-size:13px}
+.answer{white-space:pre-wrap;line-height:1.75}
+.answer.wait{color:var(--sub)}
+.refine{font-size:13px;color:var(--sub);margin-bottom:8px}
+.used{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px}
+.used a{border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 8px;text-decoration:none}
+.gobox{display:flex;flex-direction:column;gap:4px;margin-top:16px;padding:16px 20px;border-radius:18px;background:var(--acc-soft);text-decoration:none;color:var(--ink);text-align:left;border:1px solid transparent;transition:border-color .15s,transform .15s}
+.gobox:hover{border-color:var(--acc);transform:translateY(-2px)}
+.gobox small{font-size:14px;color:var(--sub)}
+.gobox span{font-size:17px;line-height:1.55}
+.gobox b{align-self:flex-end;margin-top:6px;background:var(--acc);color:var(--acc-ink);font-size:15px;padding:6px 16px;border-radius:14px}
+.alt{margin-top:12px;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center}
+.alt a{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--acc)}
+.g-hit{display:block;padding:10px 4px 12px;text-decoration:none;color:var(--ink)}
+.g-hit .crumbs{font-size:13px;color:var(--sub)}
+.g-hit b{display:block;font-size:20px;color:var(--ink);font-weight:700;line-height:1.4}
+.g-hit:hover b{text-decoration:underline}
+.g-hit small{display:block;color:var(--sub);line-height:1.55;font-size:16px}
+.g-count{font-size:13px;color:var(--sub);margin:0 4px 4px}
+
+/* ===== 홈: 운영 지도 ===== */
+.map{max-width:980px;margin:70px auto 0;padding:56px 36px 40px;background:var(--acc-soft);border-radius:40px}
+.maphead{text-align:center}
+.maphead h2{border:0;margin:0;font-size:48px;font-weight:400;padding:0;letter-spacing:-.02em}
+.maphead p{color:var(--sub);margin:8px 0 26px;font-size:20px}
+.flow{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:4px 2px 12px}
+.fs{flex:1;min-width:110px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center}
+.fs:hover{border-color:var(--ink)}
+.fs i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);font-weight:800;font-size:14px}
+.fs b{font-size:20px}
+.fs small{color:var(--sub);font-size:14px;line-height:1.3}
+.fs.start{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fs.start i{background:var(--acc-ink);color:var(--acc)}
+.fs.start small{color:var(--acc-ink);opacity:.85}
+.arr{flex:none;width:14px;height:14px;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg)}
+.tl{list-style:none;padding:0;margin:26px 0 0;position:relative}
+.tl:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:var(--pink)}
+.st{position:relative;display:flex;gap:16px;margin-bottom:18px;scroll-margin-top:70px}
+.dot{flex:none;width:40px;height:40px;border-radius:50%;background:var(--panel);border:2px solid var(--acc);color:var(--ink);display:grid;place-items:center;font-weight:800;z-index:1}
+#st1 .dot{background:var(--acc);color:var(--acc-ink)}
+.stc{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:var(--shadow)}
+.sth{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sth h3{margin:0;font-size:24px;font-weight:700}
+.when{font-size:14px;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:2px 9px;border-radius:10px}
+.here{font-size:14px;font-weight:700;color:var(--acc-ink);background:var(--acc);padding:2px 9px;border-radius:10px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.chk{list-style:none;padding:0;margin:10px 0 0}
+.chk li{position:relative;padding:3px 0 3px 26px}
+.chk li{font-size:20px}.chk li:before{content:"";position:absolute;left:2px;top:11px;width:15px;height:15px;border:2px solid var(--line);border-radius:4px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.go a{font-size:16px;text-decoration:none;padding:4px 14px;border-radius:16px;border:1px solid var(--acc);color:var(--acc)}
+.go a:hover{background:var(--acc);color:var(--acc-ink)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:12px 0 4px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.mini div{padding:10px;background:var(--bg);border-right:1px solid var(--line);line-height:1.4}
+.mini div:last-child{border-right:0}
+.mini b{display:block;color:var(--acc)}
+.mini span{font-size:16px;color:var(--sub)}
+.note{background:var(--warn);border:2px solid var(--warn-line);border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+.sos{display:flex;flex-direction:column;margin:8px 0 0 56px;padding:14px 18px;border-radius:16px;border:2px dashed var(--acc);text-decoration:none;color:var(--ink)}
+.sos b{color:var(--acc)}
+.sos span{font-size:16px;color:var(--sub)}
+.legend{text-align:center;color:var(--sub);font-size:14px;margin-top:30px}
+
+/* ===== 안쪽 페이지: 아래 묻기 바 ===== */
+.askbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(transparent,var(--bg) 30%);padding:22px 16px 14px}
+.askbox{max-width:720px;margin:0 auto}
+.askrow{display:flex;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:28px;padding:5px 5px 5px 16px;box-shadow:var(--shadow)}
+.askrow:focus-within{border-color:var(--acc)}
+.askrow svg{width:18px;height:18px;fill:none;stroke:var(--sub);stroke-width:2;flex:none}
+#q{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--ink);outline:none}
+.askrow button{border:0;border-radius:22px;padding:7px 16px;font-size:16px;white-space:nowrap;background:var(--acc-soft);color:var(--ink)}
+.askrow button.primary{background:var(--acc);color:var(--acc-ink)}
+.askrow button[hidden]{display:none}
+#results{display:none;max-height:60vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+#results.open{display:block}
+.rclose{float:right;border:0;background:none;color:var(--sub);font-size:13px}
+
+@media (max-width:820px){
+ table{display:block;overflow-x:auto}
+
+ .lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+ .lib{margin-top:70px}
+ .libhead p{text-align:left}
+ .cl b{font-size:21px}
+ .back p{font-size:16px;margin-top:12px}
+ .back{padding:16px 14px}
+
+ #menuBtn{display:block}
+ nav{display:none}
+ main{padding:20px 16px 200px}
+ body{font-size:18px}
+ .page>h1{font-size:32px}
+ .lead{font-size:20px}
+ .hero{padding-top:76px}
+ .hero:before{width:100%}
+ .bubble{padding:70px 18px 22px;border-radius:30px}
+ .ava{width:118px;height:118px;top:-59px;border-width:5px}
+ .h1{font-size:36px}
+ .p1{font-size:18px}
+ .qbox{margin-top:22px;padding:14px 14px 10px 16px}
+ #hq{font-size:20px}
+ .send{padding:10px 20px;font-size:16px}
+ .cats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px}
+ .cats button{flex:none;font-size:16px;padding:8px 14px}
+ .qcards{grid-template-columns:1fr 1fr;row-gap:30px}
+ .map{padding:36px 14px 24px;border-radius:28px}
+ .ttl{display:none}
+ .brand img{height:18px}
+ .brand img.q10{height:19px}
+ .maphead h2{font-size:32px}
+ .chk li{font-size:18px}
+ .mini{grid-template-columns:1fr 1fr}
+ .mini div:nth-child(2){border-right:0}
+ .mini div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .sos{margin-left:0}
+ .tl:before{left:15px}
+ .dot{width:32px;height:32px;font-size:14px}
+ .st{gap:10px}
+ .stc{padding:14px}
+ .pager{grid-template-columns:1fr}
+ .pager .nx{text-align:left}
+}
+
+/* ===== 타이포그래피 정리: 크기 단계 고정, 행간·자간 통일, 어절 단위 줄바꿈 ===== */
+:root{--t-xs:13px;--t-sm:15px;--t-base:18px;--t-md:20px;--t-lg:26px;--t-xl:40px}
+html,body{font-size:var(--t-base);line-height:1.75;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,td,.lead,.answer,.gobox span,.ld,.qc span,.g-hit small,.warn,.note{text-wrap:pretty}
+h1,h2,h3,.h1,.p1,.pop-h,.qc b,.qc span,.maphead p,.back p,.fs small,.ld{text-wrap:balance}
+.page>h1{font-size:var(--t-xl);font-weight:700;line-height:1.3;letter-spacing:-.03em;margin:0 0 10px}
+.lead{font-size:var(--t-md);line-height:1.6;letter-spacing:-.015em;margin:0 0 32px}
+.page>h2{font-size:var(--t-lg);font-weight:700;line-height:1.35;letter-spacing:-.025em;margin:48px 0 14px;padding-top:16px}
+.page>h3{font-size:var(--t-md);font-weight:700;line-height:1.45;letter-spacing:-.02em;margin:30px 0 8px}
+.page>p{margin:0 0 14px}
+.page :is(ul,ol):not([class]){padding-left:1.3em;margin:0 0 16px}
+.page :is(ul,ol):not([class])>li{margin:0 0 8px;padding-left:2px}
+.page :is(ul,ol):not([class])>li::marker{color:var(--acc)}
+table{font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums;margin:14px 0 20px}
+th,td{padding:12px 14px;vertical-align:top}
+th{font-size:var(--t-sm);font-weight:700;letter-spacing:0;color:var(--ink)}
+td b{font-weight:700}
+.calc,.calc-out{font-variant-numeric:tabular-nums}
+.src,.tag{font-size:12.5px;line-height:1.6;letter-spacing:0;margin-left:3px;vertical-align:.12em}
+nav a{font-size:var(--t-sm);line-height:1.45;padding:7px 10px}
+nav h4{font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.crumb{font-size:var(--t-xs)}
+.warn,.note{line-height:1.7}
+.answer{white-space:pre-line;font-size:var(--t-md);line-height:1.7;letter-spacing:-.015em}
+.gobox span{font-size:16.5px;line-height:1.65}
+.qc{line-height:1.5}
+.qc b{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.qc span{font-size:var(--t-sm);line-height:1.55}
+.ld{font-size:14px;line-height:1.6}
+.g-hit b{font-size:var(--t-md);line-height:1.45}
+.g-hit small{font-size:var(--t-sm);line-height:1.6}
+.chk li{font-size:var(--t-base);line-height:1.6}
+.chk li:before{top:calc(3px + .8em - 9.5px)}
+.fs b{font-size:18px;letter-spacing:-.02em}
+.nb{white-space:nowrap}
+@media (max-width:820px){
+ :root{--t-base:16.5px;--t-md:18px;--t-lg:22px;--t-xl:30px}
+ table{font-size:15px}
+ th,td{padding:10px 11px}
+ .page>h2{margin-top:38px}
+}
+
+/* 제목 굵기 */
+.h1{font-weight:600;letter-spacing:-.04em}
+.page>h1,.page>h2,.page>h3,.pop-h,.sth h3,.qc b{font-weight:600}
+.hi{font-weight:500}
+.hi[lang=ja]{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.02em}
+
+/* ===== UI 보완: 대비·안내 흐름·폰 화면 ===== */
+#hq::placeholder{color:#86636F;opacity:1}
+.here{animation:none}
+.tag.qsm{white-space:normal}
+.src,.tag{font-size:13px}
+nav h4{font-size:13px}
+.calc-out .ok small{color:var(--ink)}
+:is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#hq:focus-visible,#q:focus-visible{outline:none}
+/* 질문 칸: 한 줄 + 옆 버튼 */
+.hero{padding:96px 0 0}
+.bubble{padding:88px 48px 40px}
+.h1{font-size:56px;line-height:1.2}
+.p1{font-size:20px;line-height:1.55;margin-top:12px}
+.qbox{display:flex;align-items:center;gap:12px;margin-top:28px;padding:12px 12px 12px 22px;border-color:var(--line)}
+#hq{flex:1;min-width:0;width:auto;font-size:20px;line-height:1.5;padding:6px 0;field-sizing:content;max-height:8em}
+.qbar{margin:0}
+.send{white-space:nowrap}
+/* 지금 어떤 상황이에요? */
+.now{margin:52px auto 0}
+.now .pop-h,.pop .pop-h{margin:0 0 18px;font-size:var(--t-lg);line-height:1.35;letter-spacing:-.025em}
+.nowg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nowg a{display:flex;flex-direction:column;gap:2px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);text-decoration:none;color:var(--ink)}
+.nowg a:last-child{border-left-color:var(--qsm)}
+.nowg a:hover{border-color:var(--acc);background:var(--acc-soft)}
+.nowg a:last-child:hover{border-color:var(--qsm)}
+.nowg b{font-size:18px;font-weight:600;line-height:1.45;letter-spacing:-.02em}
+.nowg span{font-size:15px;line-height:1.5;color:var(--sub)}
+.pop{margin-top:60px}
+.pop .cats{margin:0 0 42px;gap:8px}
+.cats button{font-size:16px;padding:7px 16px;box-shadow:none}
+.cats button em{font-size:18px}
+/* 라이브러리 설명: 배지 한 줄, 글 한 줄 */
+.ld{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:15px}
+.ld .t{display:none}
+.lt{font-size:13px}
+.incl a{font-size:15px;padding:5px 0}
+@media (hover:none){.ld .t{display:block}.ld .d,.hv{display:none}}
+/* 첫 주 체크: 눌러서 표시 */
+.chk:not(.todo) li{padding-left:18px}
+.chk:not(.todo) li:before{left:3px;top:calc(3px + .8em - 3px);width:6px;height:6px;border:0;background:var(--acc);border-radius:50%}
+.todo label{cursor:pointer}
+.todo li{padding-left:30px}
+.todo li:before{display:none}
+.todo input{position:absolute;left:0;top:calc(3px + .8em - 10px);width:20px;height:20px;margin:0;accent-color:var(--acc);cursor:pointer}
+.todo input:checked+span{color:var(--sub);text-decoration:line-through}
+.prog{font-size:14px;color:var(--sub);margin-left:auto;font-variant-numeric:tabular-nums}
+/* 긴 페이지 안 목차 */
+.toc{margin:0 0 28px;padding:14px 18px;background:var(--panel);border:1px solid var(--line)}
+.toc summary{cursor:pointer;font-size:15px;font-weight:600}
+.toc div{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.toc a{font-size:15px;line-height:1.5;padding:4px 0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media (max-width:1100px) and (min-width:821px){.nowg{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){
+ .hero{padding-top:72px}
+ .bubble{padding:68px 18px 20px}
+ .h1{font-size:32px}
+ .p1{font-size:16.5px}
+ .qbox{flex-direction:column;align-items:stretch;gap:8px;padding:12px;margin-top:20px}
+ #hq{font-size:17px;padding:4px 4px;flex:none}
+ .qbar,.send{width:100%}
+ .now{margin-top:40px}
+ .nowg{grid-template-columns:1fr;gap:8px}
+ .nowg a{padding:13px 16px}
+ .nowg b{font-size:17px}
+ .pop{margin-top:48px}
+ .pop .cats{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:6px;overflow:visible;padding:0}
+ .cats button{font-size:15px;padding:7px 11px;gap:4px}
+ .cats button em{font-size:15px}
+ .qcards{gap:30px 10px}
+ .qc{padding:32px 10px 16px}
+ .qc b{font-size:17px}
+ .cl{padding:12px 12px 14px}
+ .cl .sm{font-size:13px;white-space:normal}
+ .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;padding:0}
+ .arr,.fs small{display:none}
+ .fs{min-width:0;padding:10px 2px}
+ .fs b{font-size:16px}
+ .maphead p{font-size:17px;line-height:1.55}
+ .sth{gap:6px 8px}
+ .sth h3{flex-basis:100%;order:3;font-size:20px;line-height:1.4}
+ .prog{order:2}
+ .crow{flex-direction:column;gap:10px}
+ .crow label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .crow label input{margin-left:auto}
+ .crow label small{font-weight:400}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+.calc-out .ok{background:var(--panel);box-shadow:inset 0 0 0 2px var(--acc)}
+:root[data-theme="dark"] #hq::placeholder{color:#C9A5B1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hq::placeholder{color:#C9A5B1}
+:root:not([data-theme="light"]) .brand img:first-child{filter:invert(1)}}
+
+.serp{list-style:none;margin:14px 0 16px;padding:0;max-width:560px;border:1px solid var(--line);background:var(--panel)}
+.page .serp li{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;line-height:1.5}
+.page .serp li:last-child{border-bottom:0}
+.serp small{font-size:14px;color:var(--sub)}
+.page .serp .me{background:var(--acc);color:var(--acc-ink)}
+.serp .me small{color:inherit}
+
+/* ===== 둥근 첫 화면: 상자 없이 가운데 제목 + 알약 검색창 ===== */
+.hero{padding:44px 0 0}
+.hero:before{display:none}
+.bubble{background:none;border:0;box-shadow:none;padding:0;max-width:760px}
+.ava{position:static;transform:none;display:block;margin:0 auto 18px;width:112px;height:112px;border:5px solid var(--panel)}
+.ava.mark{border:0;box-shadow:none;background:none;width:88px;height:88px}
+.hi{font-size:15px;margin-bottom:10px}
+.h1{font-size:52px}
+.p1{font-size:18px;margin-top:10px}
+.qbox{border-radius:34px;background:var(--panel);border:1px solid var(--line);padding:8px 8px 8px 22px;margin-top:26px;box-shadow:0 2px 6px rgba(120,80,95,.10),0 10px 30px rgba(120,80,95,.10)}
+.qbox:hover,.qbox:focus-within{border-color:var(--acc);box-shadow:0 3px 8px rgba(120,80,95,.14),0 14px 36px rgba(120,80,95,.14)}
+.qi{width:22px;height:22px;flex:none;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round}
+#hq{font-size:18px}
+.send{display:flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:600;box-shadow:none}
+.send svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nowg a{border:1px solid var(--line);border-radius:24px;padding:20px 18px;align-items:center;text-align:center;gap:4px}
+.nowg a:last-child{border-left-color:var(--line)}
+.nowg i{font-style:normal;font-size:24px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);margin-bottom:8px}
+.nowg a:hover,.nowg a:last-child:hover{border-color:var(--acc);background:var(--panel);transform:translateY(-2px)}
+.nowg a,.qc{transition:transform .15s,border-color .15s}
+.cats button{border-radius:999px}
+.face,.sw{border-radius:0}
+.face{border-radius:14px;overflow:hidden}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{border:0;border-bottom:1px solid var(--line)}
+tr:last-child>td{border-bottom:0}
+.page>h2{border-top:0;padding-top:0;margin-top:56px}
+.warn,.note{border-width:1px;border-radius:16px;padding:14px 18px}
+.toc,.serp{border-radius:16px}.serp{overflow:hidden}
+.calc{border-radius:24px;padding:22px}.calc input,.calc select{border-radius:12px}.cpn,.calc-out div{border-radius:16px}
+nav a{border-radius:999px;padding:7px 14px}
+.gobox b,.src,.tag,.crumb span,.hi,.go a,#cpAdd{border-radius:999px}
+/* 답 카드 */
+.ans-card{border-radius:28px;padding:28px 30px 24px}
+.answer{white-space:normal}
+.answer p{margin:0}
+.a1{font-size:22px;font-weight:600;line-height:1.55;letter-spacing:-.025em}
+.a2{font-size:17px;line-height:1.7;margin-top:8px !important;color:var(--ink)}
+.how{margin-top:20px;padding:18px 20px;border-radius:20px;background:var(--acc-soft)}
+.how-t{font-size:15px;font-weight:600;color:var(--acc)}
+.how ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:h}
+.page .how .hol li{margin:0}
+.page .how .hol li,.how li{counter-increment:h;position:relative;padding:5px 0 5px 38px;font-size:16.5px;line-height:1.6}
+.how li:before{content:counter(h);position:absolute;left:0;top:6px;width:25px;height:25px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1}
+.terms{margin-top:14px;font-size:15px}
+.terms summary{cursor:pointer;color:var(--sub);padding:4px 0}
+.terms dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.terms dt{font-weight:600}.terms dd{margin:0;color:var(--sub)}
+.gobox{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;background:none;border:1px solid var(--line);border-radius:20px;padding:14px 16px 14px 20px}
+.gobox span{font-size:15.5px}.gobox small{display:block;font-size:13px}
+.gobox b{align-self:center;margin:0;flex:none;font-weight:600;padding:8px 16px}
+/* 실수 순서·발송 흐름 */
+.cards{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:c}
+.cards li{counter-increment:c;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:4px;line-height:1.55}
+.cards li:before{content:counter(c);width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:15px;font-weight:600;margin-bottom:6px}
+.cards b{font-weight:600}.cards span{font-size:15px;color:var(--sub)}
+.flowline{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 18px}
+.flowline span{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 15px;font-size:15px}
+.flowline span:not(:last-child):after{content:"→";position:absolute;right:-21px;color:var(--acc)}
+.foot{max-width:860px;margin:60px auto 0;font-size:13px;line-height:1.7;color:var(--sub);text-align:center}
+.brand>b{font-weight:600;font-size:18px}
+@media (max-width:820px){
+ .hero{padding-top:26px}
+ .ava{width:92px;height:92px;margin-bottom:14px}.ava.mark{width:72px;height:72px}
+ .h1{font-size:33px}.p1{font-size:16px}
+ .qbox{flex-direction:row;align-items:center;gap:8px;padding:6px 6px 6px 16px;margin-top:20px}
+ .qi{width:20px;height:20px}
+ #hq{flex:1;font-size:16px;padding:4px 0}
+ .qbar,.send{width:auto}
+ .send{width:46px;height:46px;padding:0;justify-content:center}.send span{display:none}.send svg{display:block}
+ .nowg{grid-template-columns:1fr 1fr;gap:10px}
+ .nowg a{padding:16px 10px}.nowg i{width:44px;height:44px;font-size:21px;margin-bottom:4px}
+ .nowg b{font-size:16px}.nowg span{font-size:14px}
+ .ans-card{border-radius:24px;padding:20px 18px 18px}
+ .a1{font-size:19px}.a2{font-size:16px}
+ .how{padding:14px 14px}.how li{font-size:15.5px;padding-left:34px}
+ .terms dl{grid-template-columns:1fr;gap:2px}.terms dd{margin-bottom:8px}
+ .gobox{padding:12px 12px 12px 16px;gap:10px}
+ .cards{grid-template-columns:1fr 1fr;gap:10px}.cards li{padding:14px}
+ table{overflow-x:auto}
+ .calc{padding:16px}
+}
+
+/* ===== 펼쳐지는 목차 ===== */
+nav .nhome{font-weight:600;margin-bottom:6px}
+.ng{margin:2px 0}
+.nt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:10px 12px;border-radius:16px;font-size:16px;font-weight:600;line-height:1.4}
+.nt:hover{background:var(--acc-soft)}
+.nt i{font-style:normal;font-size:17px}
+.nt span{flex:1}
+.nt small{font-size:13px;font-weight:500;color:var(--sub)}
+.nt:after{content:"";width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.ng.open .nt:after{transform:translateY(2px) rotate(225deg)}
+.nb-w{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ease,visibility .28s}
+.ng.open .nb-w{grid-template-rows:1fr;visibility:visible}
+.nb-w>div{overflow:hidden;min-height:0;margin-left:20px;border-left:2px solid var(--line);padding-left:8px}
+nav .nb-w a{margin:2px 0;padding:8px 12px}
+nav .nsub{margin:2px 0 8px 12px}
+nav .nsub a{font-size:14px;color:var(--sub);padding:5px 12px;line-height:1.5}
+nav .nsub a.cur{color:var(--acc);font-weight:600}
+body.menu nav{left:auto;right:0;width:min(320px,88vw);border-right:0;border-left:1px solid var(--line);border-radius:24px 0 0 24px;box-shadow:-8px 0 30px rgba(60,40,48,.18);padding-bottom:60px}
+body.menu.home nav{display:block}
+/* ===== 질문 게시판 ===== */
+.pop .pop-h{margin-bottom:4px}
+.pop-s{text-align:center;color:var(--sub);font-size:16px;margin:0 0 20px}
+.pop .cats{margin-bottom:20px}
+.board{max-width:820px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.post+.post{border-top:1px solid var(--line)}
+.post-q{display:grid;grid-template-columns:108px 1fr auto;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:17px 22px;border-radius:0}
+.post-q:hover,.post.open .post-q{background:var(--acc-soft)}
+.post-q:focus-visible{outline-offset:-3px}
+.post-c{font-size:14px;color:var(--sub);white-space:nowrap}
+.post-t{font-size:17px;font-weight:500;line-height:1.5;letter-spacing:-.02em}
+.post.open .post-t{font-weight:600}
+.post-v{width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.post.open .post-v{transform:translateY(2px) rotate(225deg)}
+.post-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility .3s}
+.post.open .post-a{grid-template-rows:1fr;visibility:visible}
+.post-a>div{overflow:hidden;min-height:0}
+.reply{display:flex;gap:14px;padding:20px 22px 24px}
+.reply .face-s{width:42px;height:42px;margin:0;border:2px solid var(--line);flex:none;box-shadow:none}
+.reply .face-s.mark{border:0}
+.reply-b{flex:1;min-width:0}
+.reply-n{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.reply .ans-card{border:0;box-shadow:none;padding:0;margin:0;background:none;border-radius:0}
+.reply .a1{font-size:19px}
+.reply .a2{font-size:16.5px}
+.more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--acc);font-weight:600;font-size:16px;padding:15px;border-radius:0}
+.more:hover{background:var(--acc-soft)}
+.askme{display:block;margin:18px auto 0;border:1px solid var(--acc);background:none;color:var(--acc);font-size:16px;font-weight:500;padding:10px 22px;border-radius:999px}
+.askme:hover{background:var(--acc);color:var(--acc-ink)}
+@media (max-width:820px){
+ .pop .cats{display:flex;flex-wrap:wrap;justify-content:center}
+ .post-q{grid-template-columns:1fr auto;gap:2px 10px;padding:14px 16px}
+ .post-c{grid-column:1;font-size:13px}.post-t{grid-column:1;font-size:16px}.post-v{grid-column:2;grid-row:1/3}
+ .reply{gap:10px;padding:16px 14px 20px}.reply .face-s{width:34px;height:34px}
+ .reply .a1{font-size:17.5px}.reply .a2{font-size:16px}
+}
+.ig{font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.ig:hover{text-decoration:underline}
+@media (max-width:820px){.ig{font-size:14px}.top{gap:10px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#home" aria-label="처음으로"><b>큐텐 운영 가이드</b></a><a class="ig" href="https://www.instagram.com/daelliya/" target="_blank" rel="noopener">@daelliya</a><button id="menuBtn" aria-label="목차 열기" aria-expanded="false" aria-controls="nav">☰ 목차</button></header>
+<div class="wrap">
+<nav id="nav" aria-label="목차"><a class="nhome" href="#home/home-map" data-p="map">🗺️ 운영 지도</a><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng0"><i>🌱</i><span>처음 왔어요</span><small>3</small></button><div class="nb-w" id="ng0"><div><a href="#day1" data-p="day1">처음 하루에 할 일</a><a href="#words" data-p="words">용어 사전</a><a href="#where" data-p="where">어디서 보나</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng1"><i>📦</i><span>매일·매주</span><small>3</small></button><div class="nb-w" id="ng1"><div><a href="#orders" data-p="orders">주문·정산·CS</a><a href="#inapp" data-p="inapp">인앱 광고란?</a><a href="#powerrank" data-p="powerrank">파워랭크업</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng2"><i>🎉</i><span>행사 준비</span><small>3</small></button><div class="nb-w" id="ng2"><div><a href="#price" data-p="price">판매가·참고가 설정</a><a href="#megawari" data-p="megawari">메가와리·메가포 일정</a><a href="#shop" data-p="shop">샵소재 바꾸기</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng3"><i>🆘</i><span>급할 때</span><small>2</small></button><div class="nb-w" id="ng3"><div><a href="#mistakes" data-p="mistakes">실수했을 때</a><a href="#small" data-p="small">자잘한 숫자 모음</a></div></div></div></nav>
+<main id="main"><article class="page" id="p-home" data-title="큐텐 운영 도우미" hidden>
+<section class="hero">
+<div class="bubble">
+<img class="ava" src="data:image/png;base64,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" alt="고민하는 곰돌이">
+<p class="hi" lang="ja">ようこそ、Qoo10へ</p>
+<h1 class="h1">무엇이든 물어보세요</h1>
+<p class="p1">큐텐 운영하다 막히는 걸 적으면, 바로 찾아 답해 줄게요</p>
+<form class="qbox" id="heroForm" autocomplete="off">
+<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<textarea id="hq" rows="1" placeholder="예: 참고가는 판매가의 얼마로 해요?" aria-label="질문"></textarea>
+<div class="qbar"><button type="submit" class="send" aria-label="물어보기"><span>물어보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</form>
+</div>
+<div id="heroResults" aria-live="polite"></div>
+<div class="now"><h2 class="pop-h" id="home-now">지금 어떤 상황이에요?</h2><div class="nowg">
+<a href="#day1"><i>🌱</i><b>오늘 처음 맡았어요</b><span>첫날 따라 할 7가지</span></a>
+<a href="#megawari"><i>📅</i><b>행사가 다가와요</b><span>언제 뭘 할지 날짜표</span></a>
+<a href="#where"><i>📊</i><b>숫자를 찾아야 해요</b><span>매출·광고비 보는 메뉴</span></a>
+<a href="#mistakes"><i>🆘</i><b>실수한 것 같아요</b><span>실수별 결과와 대처법</span></a>
+</div></div>
+<div class="pop"><h2 class="pop-h" id="home-pop">자주 묻는 질문</h2><p class="pop-s">질문을 누르면 바로 아래에 답이 달려요</p><div class="cats" id="tabs"></div><div class="board" id="qcards"></div><button type="button" class="askme" id="askMe">찾는 질문이 없어요. 직접 물어볼래요</button></div>
+</section>
+
+<section class="lib" id="lib"><div class="libhead"><h2 id="home-lib" class="giant">LIBRARY</h2><p>큐텐 운영에 필요한 걸 8권으로 묶었어요.<span class="hv"><br>표지에 마우스를 올리면 언제 보면 되는지 나와요.</span></p></div><div class="lgrid" id="lgrid"><div class="lc" style="--c:#E2C1C0;--t:#2B2326"><a class="chip" href="#day1"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>처음 시작</b><span class="sm">QT-01 · Start Here</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>큐텐을 처음 맡아서 어디부터 봐야 할지 모를 때</p><span class="open">처음 시작 열기 →</span></div></div></a><p class="ld"><span class="lt when">첫 주</span><span class="d">첫날 할 일, 용어, QSM 메뉴 지도</span><span class="t">큐텐을 처음 맡아서 어디부터 봐야 할지 모를 때</span></p><div class="incl"><a href="#day1">처음 하루에 할 일</a><a href="#words">용어 사전</a></div></div><div class="lc" style="--c:#8C9E92;--t:#2B2326"><a class="chip" href="#where"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>어디서 보나</b><span class="sm">QT-02 · Data &amp; Reports</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>보고서에 넣을 숫자가 QSM 어디에 있는지 찾을 때</p><span class="open">어디서 보나 열기 →</span></div></div></a><p class="ld"><span class="lt when">매일</span><span class="d">매출·유입·광고비를 어느 화면에서 보는지</span><span class="t">보고서에 넣을 숫자가 QSM 어디에 있는지 찾을 때</span></p></div><div class="lc" style="--c:#CB9580;--t:#2B2326"><a class="chip" href="#price"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>판매가격</b><span class="sm">QT-03 · Price &amp; Coupons</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>타임세일을 하한가에서 얼마나 녹일 수 있는지, 쿠폰이 어떻게 붙는지 볼 때</p><span class="open">판매가격 열기 →</span></div></div></a><p class="ld"><span class="lt when">행사 전</span><span class="d">가격 규칙 5개 + 하한가·샵쿠폰 계산기</span><span class="t">타임세일을 하한가에서 얼마나 녹일 수 있는지, 쿠폰이 어떻게 붙는지 볼 때</span></p></div><div class="lc" style="--c:#557D5D;--t:#FFFFFF"><a class="chip" href="#megawari"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>메가와리</b><span class="sm">QT-04 · Mega Sale</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>메가와리·메가포가 다가와서 언제 뭘 해야 할지 볼 때</p><span class="open">메가와리 열기 →</span></div></div></a><p class="ld"><span class="lt when">분기</span><span class="d">행사일부터 거꾸로 세는 할 일 표</span><span class="t">메가와리·메가포가 다가와서 언제 뭘 해야 할지 볼 때</span></p></div><div class="lc" style="--c:#C1A9AD;--t:#2B2326"><a class="chip" href="#inapp"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>광고</b><span class="sm">QT-05 · Ads · Qcash</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>광고를 걸거나 광고비·ROAS를 확인할 때</p><span class="open">광고 열기 →</span></div></div></a><p class="ld"><span class="lt when">매주</span><span class="d">인앱 광고, 파워랭크업, 성과 보는 곳</span><span class="t">광고를 걸거나 광고비·ROAS를 확인할 때</span></p><div class="incl"><a href="#inapp">인앱 광고란?</a><a href="#powerrank">파워랭크업</a></div></div><div class="lc" style="--c:#CCB97E;--t:#2B2326"><a class="chip" href="#shop"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>상품·샵소재</b><span class="sm">QT-06 · Listing &amp; Shop</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>상품·옵션을 올리거나 샵 커버·배너를 바꿀 때</p><span class="open">상품·샵소재 열기 →</span></div></div></a><p class="ld"><span class="lt when">수시로</span><span class="d">사이즈, Q스페셜, 등록 한도 숫자</span><span class="t">상품·옵션을 올리거나 샵 커버·배너를 바꿀 때</span></p><div class="incl"><a href="#shop">샵소재 바꾸기</a><a href="#small">자잘한 숫자 모음</a></div></div><div class="lc" style="--c:#884C5E;--t:#FFFFFF"><a class="chip" href="#orders"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>주문·CS</b><span class="sm">QT-07 · Orders &amp; CS</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>주문 처리·캔슬·고객 문의 답변이 필요할 때</p><span class="open">주문·CS 열기 →</span></div></div></a><p class="ld"><span class="lt when">매일</span><span class="d">발송, 캔슬, 반품, 정산 순서</span><span class="t">주문 처리·캔슬·고객 문의 답변이 필요할 때</span></p></div><div class="lc" style="--c:#6868AB;--t:#FFFFFF"><a class="chip" href="#mistakes"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>실수했을 때</b><span class="sm">QT-08 · SOS</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>가격·쿠폰·키워드를 잘못 건드린 것 같을 때 바로</p><span class="open">실수했을 때 열기 →</span></div></div></a><p class="ld"><span class="lt when">언제든</span><span class="d">되돌릴 수 없는 실수와 대처법</span><span class="t">가격·쿠폰·키워드를 잘못 건드린 것 같을 때 바로</span></p></div></div></section>
+<section class="map" id="map">
+<div class="maphead"><h2 id="home-map">큐텐 운영 지도</h2><p>운영을 맡으면 이 순서로 일이 돌아가요. 칸을 누르면 해당 설명으로 가요.</p></div>
+<div class="flow">
+<a href="#home/st1" class="fs start"><i>1</i><b>시작</b><small>첫 주</small></a><span class="arr"></span>
+<a href="#home/st2" class="fs"><i>2</i><b>매일</b><small>주문·매출·입찰</small></a><span class="arr"></span>
+<a href="#home/st3" class="fs"><i>3</i><b>매주</b><small>광고·상품 점검</small></a><span class="arr"></span>
+<a href="#home/st4" class="fs"><i>4</i><b>매월</b><small>메가포</small></a><span class="arr"></span>
+<a href="#home/st5" class="fs"><i>5</i><b>분기</b><small>메가와리</small></a>
+</div>
+
+<ol class="tl">
+<li class="st" id="st1"><div class="dot">1</div><div class="stc">
+<div class="sth"><span class="when">첫 주</span><h3 id="home-s1">시작 — 고치지 말고 익히기</h3><span class="here">여기서 시작</span></div>
+<ul class="chk todo"><li>QSM 왼쪽 메뉴 10개 눌러 보기</li><li>자주 듣는 말 20개 알기 (참고가·히가와리·Qcash…)</li><li>매출·광고·정산을 어느 화면에서 보는지 알기</li><li>막히면 묻는 순서 외우기</li></ul>
+<div class="go"><a href="#day1">처음 하루에 할 일 →</a><a href="#words">용어 사전 →</a><a href="#where">어디서 보나 →</a></div></div></li>
+
+<li class="st" id="st2"><div class="dot">2</div><div class="stc">
+<div class="sth"><span class="when">매일</span><h3 id="home-s2">주문 보내고, 숫자 보고, 입찰하기</h3></div>
+<ul class="chk"><li>새 주문 확인 → 입금일부터 <b>3영업일 안에 발송</b>, 송장번호 입력 <a class="src" href="https://article-university.qoo10.jp/entry/84" target="_blank" rel="noopener">근거</a></li><li>어제 매출 확인: Analytics → 거래현황</li><li>키워드 광고(플러스 전시)는 <b>당일 17:50</b> 입찰 마감 <a class="src" href="https://article-university.qoo10.jp/entry/43" target="_blank" rel="noopener">근거</a></li><li>고객 문의·리뷰 확인: 문의/기타</li></ul>
+<div class="go"><a href="#where">어디서 보나 →</a><a href="#inapp">인앱 광고 →</a><a href="#orders">주문·정산·CS →</a></div></div></li>
+
+<li class="st" id="st3"><div class="dot">3</div><div class="stc">
+<div class="sth"><span class="when">매주</span><h3 id="home-s3">광고 성과 보고 손보기</h3></div>
+<ul class="chk"><li>AD Analytics → 요약·ROAS 비교로 광고별 성과 확인</li><li>성과 좋은 상품은 파워랭크업 추가 검토 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li><li>팔로워에게 쿠폰 PUSH (주 1회 무료) <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a></li><li>상품명 앞부분에 핵심 정보, 검색어 10개 채우기 <a class="src" href="https://article-university.qoo10.jp/entry/43" target="_blank" rel="noopener">근거</a></li></ul>
+<div class="go"><a href="#inapp">인앱 광고 →</a><a href="#powerrank">파워랭크업 →</a></div></div></li>
+
+<li class="st" id="st4"><div class="dot">4</div><div class="stc">
+<div class="sth"><span class="when">매월</span><h3 id="home-s4">메가포 — 매달 열리는 포인트 세일</h3></div>
+<ul class="chk"><li>신청: 프로모션 → MEGA POINT 프로모션 <span class="tag qsm">QSM 도움말 959</span></li><li>가격 모니터링 기간엔 가격 올리지 않기 <a class="src" href="https://article-university.qoo10.jp/entry/72" target="_blank" rel="noopener">근거</a></li><li>공동구매 해제 확인 <a class="src" href="https://article-university.qoo10.jp/entry/72" target="_blank" rel="noopener">근거</a></li><li>끝나면 정산 확인 (포인트 환원분 차감) <a class="src" href="https://article-university.qoo10.jp/entry/151" target="_blank" rel="noopener">근거</a></li></ul>
+<div class="go"><a href="#price">판매가·참고가 설정 →</a><a href="#megawari">메가포 일정 →</a></div></div></li>
+
+<li class="st" id="st5"><div class="dot">5</div><div class="stc">
+<div class="sth"><span class="when">분기 (연 4회)</span><h3 id="home-s5">메가와리 — 가장 큰 세일, 3개월 전부터</h3></div>
+<div class="mini">
+<div><b>D-90</b><span>상품 기획·재고 확보, 참가 조건 채우기</span></div>
+<div><b>D-30</b><span>신청·제외 상품, 가격 모니터링, 광고 신청</span></div>
+<div><b>기간 중</b><span>3일 안 발송, 가격 인상 금지, 광고 추가</span></div>
+<div><b>종료 후</b><span>분석, 쿠폰 PUSH, 정산 확인</span></div>
+</div>
+<p class="note">20% 딱지가 안 붙는 일이 있어요. <b>행사 전에 상품 구매기록부터</b> 확인하세요 </p>
+<div class="go"><a href="#megawari">메가와리 일정표 →</a><a href="#price">가격 규칙 →</a><a href="#inapp">행사 광고 →</a></div></div></li>
+</ol>
+
+<a class="sos" href="#mistakes"><b>실수했나요?</b><span>더 바꾸지 말고 캡처부터. 실수별 대처법 보기 →</span></a>
+<p class="legend"><a class="src" href="#home">근거</a> 큐텐대학 원문 &nbsp; <span class="tag qsm">QSM 도움말 n</span> QSM 안 도움말</p>
+</section>
+</article><article class="page" id="p-day1" data-title="처음 하루에 할 일" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>처음 하루에 할 일</h1><p class="lead">첫날은 고치지 말고 둘러보기만 하세요. 아래 7가지를 순서대로 해 보면 됩니다.</p>
+<ol class="steps">
+<li><b>QSM에 들어가서 왼쪽 메뉴 10개를 눌러 본다.</b>
+<table><tr><th>메뉴</th><th>여기서 하는 일</th></tr>
+<tr><td>기본정보</td><td>샵 정보, 판매자 등급, 출금 계좌·주기</td></tr>
+<tr><td>셀러샵 관리</td><td>샵 페이지 꾸미기(배경·배너·카테고리)</td></tr>
+<tr><td>상품관리</td><td>상품 조회/수정, 등록, 배송비, 세트상품, 재고</td></tr>
+<tr><td>프로모션</td><td>광고(플러스 전시·파워 랭크업·Mega AD…), 타임세일 할인 설정, 공동구매</td></tr>
+<tr><td>혜택관리</td><td>단골고객 쿠폰(샵쿠폰), 쿠폰 Push 발송</td></tr>
+<tr><td>배송/취소/미수취</td><td>주문 확인, 발송 처리, 취소·반품</td></tr>
+<tr><td>정산관리</td><td>판매진행내역(정산), Q Account(잔액·출금)</td></tr>
+<tr><td>Analytics</td><td>매출·유입·전환 분석 (새 창)</td></tr>
+<tr><td>AD Analytics</td><td>광고 성과 분석 (새 창)</td></tr>
+<tr><td>문의/기타</td><td>고객 문의, 리뷰, 공지, 큐텐에 문의하기</td></tr></table>
+<small>2026년 12월 QSM 메뉴 기준 </small></li>
+<li><b>어제 매출을 찾아본다.</b> Analytics → 거래현황에서 거래금액·거래량. 오늘 실시간 판매수는 상품관리 → 상품 조회/수정. <a href="#where">어디서 보나</a></li>
+<li><b>상품 하나를 열어 본다.</b> 상품 조회/수정에서 판매가·옵션·재고·상세페이지를 확인. 검색할 땐 <b>판매중지 상품까지 전체 상태</b>로 검색해요. 판매중지 상품이 검색에서 빠져 "미등록"으로 착각하기 쉬워요 </li>
+<li><b>지금 돌고 있는 광고를 본다.</b> 프로모션 → 광고 현황. 성과는 AD Analytics → 요약(광고비·광고매출·ROAS). <a href="#inapp">인앱 광고란?</a></li>
+<li><b>다음 행사 날짜를 확인한다.</b> 메가와리는 연 4회, 메가포는 매월 <a class="src" href="https://university.qoo10.jp/entry-guide/" target="_blank" rel="noopener">근거</a>. 행사 1~2주 전 7일간은 <b>가격 모니터링 기간</b>이라 가격을 올리면 안 돼요 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a>. <a href="#megawari">일정표</a></li>
+<li><b>막히면 묻는 순서를 외운다.</b> ① 이 사이트 아래 검색 ② 큐텐대학·QSM 도움말(문의/기타 → J・QSM Help) ③ 큐텐에 문의하기: 화면 왼쪽 위 아이콘 / 오른쪽 주황색 Q&A / 오른쪽 아래 CHAT(9:30~12:00) <span class="tag qsm">QSM 도움말 1010</span></li>
+<li><b>처음부터 지킬 원칙 2가지</b>
+<ul><li>배송코드·재고·옵션가 같은 사소한 값도 <b>확인된 자료</b>와 대조한 뒤에 바꾼다. 어림짐작으로 넣지 않기 </li>
+<li>가격 인상은 <b>모니터링 기간 전에 한 번에</b> 끝낸다 </li></ul></li>
+</ol>
+<div class="pager"><a class="pv" href="#home"><small>처음</small>운영 지도</a><a class="nx" href="#words"><small>다음 단계</small>용어 사전</a></div></article><article class="page" id="p-words" data-title="용어 사전" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>용어 사전</h1><p class="lead">큐텐 운영하면서 자주 나오는 말만 모았어요.</p>
+<table class="dict">
+<tr><th>용어</th><th>뜻</th></tr>
+<tr><td>QSM / J・QSM</td><td>큐텐 판매자 관리 화면. 상품 등록부터 발송·정산까지 여기서 다 해요 <a class="src" href="https://university.qoo10.jp/faq/" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>판매가</td><td>상품의 기본 가격. 정산 화면에선 「체결가격」이라고 나와요 <span class="tag qsm">QSM 도움말 962</span></td></tr>
+<tr><td>하한가</td><td>이 가격 아래로는 팔지 않기로 정한 최저 가격. 할인과 쿠폰을 다 뺀 뒤에도 이 밑으로 내려가면 안 돼요</td></tr>
+<tr><td>최종 체감가</td><td>타임세일·행사 쿠폰·샵쿠폰을 모두 뺀, 손님이 실제로 내는 가격</td></tr>
+<tr><td>스킴</td><td>행사 때 쓸 판매가·참고가·할인율·쿠폰 조건을 정리한 계획표. 행사마다 새로 짜요</td></tr>
+<tr><td>참고가 (参考価格)</td><td>할인 전 가격처럼 보여 주는 값. 앱에선 참고가 대비 할인율로 표시돼요 <a class="src" href="https://article-university.qoo10.jp/entry/69" target="_blank" rel="noopener">근거</a>. <a href="#price">설정 규칙</a></td></tr>
+<tr><td>타임세일 / 데일리딜</td><td>판매가에서 바로 깎아 주는 할인(일본어 タイムセール / 今日の特価=오늘의 특가). 판매가의 1% 이상이어야 등록돼요 <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>히가와리 (日替わり)</td><td>행사 중 하루씩 돌아가며 한 라인만 추가 할인하는 것. 대상·금액은 스킴마다 달라요. 타임세일로 걸고 1인 1개로 제한해요 </td></tr>
+<tr><td>샵쿠폰 / 단골고객 쿠폰</td><td>판매자가 부담하는 쿠폰. 행사용 샵쿠폰(조건·할인율은 행사 스킴마다 달라요)은 혜택관리 → 「단골고객 쿠폰」으로 만들어요 </td></tr>
+<tr><td>메가와리 (メガ割)</td><td>연 4회 큰 세일. 20% 쿠폰을 큐텐과 판매자가 같이 부담, 사전 신청 필요 <a class="src" href="https://university.qoo10.jp/faq/" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>메가포 (メガポ)</td><td>매월 열리는 포인트 환원 세일 <a class="src" href="https://university.qoo10.jp/entry-guide/" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>카트쿠폰</td><td>큐텐이 부담하는 쿠폰. 메가쿠폰과는 같이 못 써요 <span class="tag qsm">QSM 도움말 375</span></td></tr>
+<tr><td>가격 모니터링 / 어뷰즈</td><td>행사 전 기준 기간보다 가격을 올리면 행사에서 빠지는 규칙. 올리는 걸 "어뷰즈"라고 불러요 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>20% 딱지</td><td>메가와리 때 상품에 붙는 20% 쿠폰 표시. 이게 없으면 손님이 그 상품에 메가와리 쿠폰을 못 써요</td></tr>
+<tr><td>ROAS</td><td>광고비 대비 광고 매출. 광고비 1만 엔으로 2만 엔이 팔렸으면 200%</td></tr>
+<tr><td>구매전환율</td><td>상품을 본 사람 중 실제로 산 사람의 비율</td></tr>
+<tr><td>Q랭크포인트</td><td>주문수·매출·리뷰·배송속도·취소율을 합친 상품 점수. 높을수록 검색 결과에서 앞에 나와요 <a class="src" href="https://article-university.qoo10.jp/entry/51" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>Qcash (Q캐시)</td><td>광고비 낼 때 쓰는 충전금 <a class="src" href="https://university.qoo10.jp/faq/" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>Q Account</td><td>정산금이 들어오는 계좌. 여기서 출금(주 1회·격주·월 1회) <a class="src" href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>인앱 광고</td><td>큐텐 사이트·앱 안에서 돌리는 광고를 부르는 말(META·X 같은 외부 광고와 구분) </td></tr>
+<tr><td>플러스 전시 = 키워드플러스</td><td>키워드 검색 결과 맨 위 광고. 일본어 プラス展示 / キーワードプラス <a class="src" href="https://article-university.qoo10.jp/entry/2025/12/22/101811" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>파워랭크업</td><td>검색·카테고리 결과에서 일반 상품보다 위에 보이는 정액 광고 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>스마트세일즈</td><td>팔렸을 때만 수수료(5~30%)를 내는 성과형 광고 <a class="src" href="https://article-university.qoo10.jp/entry/51" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>Mega AD</td><td>메가와리·메가포 때 앱 「今日のメガ割」 탭에 나오는 광고 <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>공동구매</td><td>몇 개 이상 사면 할인. 공동구매가 걸린 상품은 메가와리 딱지가 안 붙을 수 있어요 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>캔슬율</td><td>판매자 사정 취소 비율. 10%를 넘으면 메가와리 참가가 제한돼요 <a class="src" href="https://article-university.qoo10.jp/entry/12" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>판매수수료</td><td>뷰티 카테고리 10%. 메가와리 대상 주문은 +1% <a class="src" href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">근거</a></td></tr>
+</table>
+<div class="pager"><a class="pv" href="#day1"><small>이전</small>처음 하루에 할 일</a><a class="nx" href="#where"><small>다음 단계</small>어디서 보나</a></div></article><article class="page" id="p-where" data-title="어디서 보나" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>어디서 보나</h1><p class="lead">"이거 어디서 봐요?"에 대한 답이에요.</p>
+<table>
+<tr><th>보고 싶은 것</th><th>가는 곳</th><th>보이는 숫자</th></tr>
+<tr><td>어제·이번 달 매출</td><td>Analytics → 거래현황</td><td>거래금액, 거래량</td></tr>
+<tr><td>잘 팔린 상품·검색어</td><td>Analytics → 요약</td><td>상품 Top10, 검색어 Top10, 신규 팔로워</td></tr>
+<tr><td>샵 유입·구매전환</td><td>Analytics → 유입/전환</td><td>유입수, 장바구니, 구매전환율</td></tr>
+<tr><td>신규·재구매 고객</td><td>Analytics → 고객현황</td><td>신규/기존 고객 수</td></tr>
+<tr><td>오늘 실시간 판매수</td><td>상품관리 → 상품 조회/수정</td><td>오늘·어제·지난주 판매수, PV</td></tr>
+<tr><td><b>광고 구매전환</b></td><td>AD Analytics → 유입/전환</td><td>노출, 클릭, 카트, 구매수, 구매 전환율</td></tr>
+<tr><td>광고비·광고매출·ROAS</td><td>AD Analytics → 요약</td><td>광고비(Qcash), 광고 매출, ROAS</td></tr>
+<tr><td>광고 종류별 ROAS</td><td>AD Analytics → ROAS 비교</td><td>키워드플러스·파워랭크업·Mega AD 등</td></tr>
+<tr><td>광고 키워드 성과</td><td>AD Analytics → 키워드랭킹</td><td>키워드별 성과</td></tr>
+<tr><td>엑셀로 받기</td><td>AD Analytics → 보고서 다운로드</td><td>기간·상품 지정</td></tr>
+<tr><td>지금 돌고 있는 광고</td><td>프로모션 → 광고 현황</td><td>신청·진행 현황</td></tr>
+<tr><td>정산 내역</td><td>정산관리 → 판매진행내역</td><td>정산 예정·완료</td></tr>
+<tr><td>과거 판매가(어뷰즈 확인용)</td><td>정산관리 → 판매진행내역 → 판매상세내역</td><td>체결가격, 판매자할인금액 <span class="tag qsm">QSM 도움말 962</span></td></tr>
+<tr><td>출금·잔액</td><td>정산관리 → 판매자 Q Account</td><td>보유 금액, 출금 예정일</td></tr>
+<tr><td>리뷰</td><td>문의/기타 → 리뷰조회/댓글관리</td><td>리뷰 내용, 댓글</td></tr>
+<tr><td>메가와리 주문 이력(딱지 조건)</td><td>배송/취소/미수취 → 배송관리 「배송중/배송완료」 탭</td><td>상품 주문 이력 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></td></tr>
+</table>
+<p><small>2026년 12월 QSM에서 확인한 경로예요. 메뉴 이름은 바뀔 수 있어요.</small></p>
+<div class="pager"><a class="pv" href="#words"><small>이전</small>용어 사전</a><a class="nx" href="#orders"><small>다음 단계</small>주문·정산·CS</a></div></article><article class="page" id="p-orders" data-title="주문·정산·CS" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>2단계 매일</span></div><h1>주문·정산·CS</h1><p class="lead">주문이 들어온 뒤 할 일을 순서대로 모았어요. 메뉴 이름은 한국어 QSM 화면 기준이에요.</p>
+<h2 id="orders-s1">발송하는 법</h2>
+<div class="flowline"><span>신규주문</span><span>배송 준비</span><span>배송중</span><span>배송완료</span><span>정산</span></div>
+<ol><li><b>상품을 먼저 실제로 보낸다.</b> 보내기 전에 발송처리부터 하면 판매·정산이 멈출 수 있어요 <span class="tag qsm">QSM 도움말 398</span></li>
+<li>배송/취소/미수취 → 배송관리 → 「배송 요청(상세보기)」 탭 <span class="tag qsm">QSM 도움말 219</span></li>
+<li>「배송 준비」 숫자를 누르고 주문을 더블클릭 <span class="tag qsm">QSM 도움말 219</span></li>
+<li>「발송 처리(일괄 발송)」 탭에서 택배사를 고르고 송장번호 입력 → 「발송 확인」 <span class="tag qsm">QSM 도움말 219</span></li>
+<li>「배송중/배송완료」 탭에서 주문번호로 검색해 「배송중」으로 바뀌었는지 확인 <span class="tag qsm">QSM 도움말 397</span></li></ol>
+<p class="note">기한은 상품에 정해 둔 발송가능일(보통 입금일부터 3영업일)이에요 <a class="src" href="https://article-university.qoo10.jp/entry/84" target="_blank" rel="noopener">근거</a>. 넘기면 배송지연 패널티로 프로모션·판매가 제한될 수 있어요 <a class="src" href="https://article-university.qoo10.jp/entry/22" target="_blank" rel="noopener">근거</a>.</p>
+<h2 id="orders-s2">취소(캔슬) 처리</h2>
+<table><tr><th>누구 사정</th><th>하는 순서</th></tr>
+<tr><td><b>고객이 요청</b></td><td>취소/반품/미수취 → 「취소요청」 숫자 → 주문 더블클릭 → 사유 확인 → 「취소처리」 <span class="tag qsm">QSM 도움말 225</span></td></tr>
+<tr><td><b>판매자 사정</b> (품절 등)</td><td>배송관리에서 주문 선택 → 고객에게 쪽지로 먼저 안내 → 「취소처리」 탭에서 사유 선택 → 「확인」 <span class="tag qsm">QSM 도움말 224</span><br>캔슬율에 잡혀요. 피하려고 고객에게 취소 요청을 누르게 하면 제한 조치를 받아요 <a class="src" href="https://article-university.qoo10.jp/entry/60" target="_blank" rel="noopener">근거</a></td></tr></table>
+<h2 id="orders-s3">반품·교환</h2>
+<ol><li>취소/반품/미수취에서 「반품 신청」 숫자 → 더블클릭 → 사유와 고객 메시지 확인 <span class="tag qsm">QSM 도움말 226</span></li>
+<li>「반품 요청 접수/승인」 → 상태가 「반품중」으로 바뀜 <span class="tag qsm">QSM 도움말 226</span></li>
+<li>상품이 돌아오면 상태를 확인하고 「수거 완료/전액 환불」 <span class="tag qsm">QSM 도움말 226</span></li></ol>
+<p>요청이 오면 <b>24시간 안에</b> 답하세요. 클레임이 쌓이면 정산이 진행되지 않아요 <span class="tag qsm">QSM 도움말 429</span>. 고객은 배송완료일부터 7일까지 신청할 수 있어요 <span class="tag qsm">QSM 도움말 445</span>.</p>
+<h2 id="orders-s4">고객 문의·리뷰</h2>
+<ul><li><b>문의 답변:</b> 문의/기타 → 고객 문의관리 → 문의 더블클릭 → 오른쪽 「답변」에 입력 <span class="tag qsm">QSM 도움말 297</span>. 「처리 완료」로 바꾸면 되돌릴 수 없어요 <span class="tag qsm">QSM 도움말 272</span></li>
+<li><b>리뷰 보기:</b> 문의/기타 → 리뷰조회/댓글관리. 리뷰는 판매자가 지울 수 없어요 <span class="tag qsm">QSM 도움말 523</span></li></ul>
+<h2 id="orders-s5">정산은 언제 들어오나</h2>
+<p><b>배송완료일</b>이 기준이에요. 등급별 날짜가 지난 뒤 첫 수요일에 Q Account로 들어와요 <a class="src" href="https://article-university.qoo10.jp/entry/52" target="_blank" rel="noopener">근거</a>.</p>
+<table><tr><th>샵 등급</th><th>기다리는 날</th><th>예: 6일에 배송완료</th></tr>
+<tr><td>일반 셀러</td><td>15일</td><td>26일(수)</td></tr>
+<tr><td>우수 셀러</td><td>10일</td><td>19일(수)</td></tr>
+<tr><td>파워 셀러</td><td>5일</td><td>12일(수)</td></tr></table>
+<ul><li><b>통장으로 출금:</b> 7일마다·14일마다·매월 마지막 수요일 중에 골라요. 처음 설정은 매월 마지막 수요일이에요 <a class="src" href="https://article-university.qoo10.jp/entry/52" target="_blank" rel="noopener">근거</a>. 출금할 때마다 수수료 150엔 <a class="src" href="https://article-university.qoo10.jp/entry/54" target="_blank" rel="noopener">근거</a></li>
+<li><b>금액 보기:</b> 정산관리 → 판매진행내역에서 검색 조건을 「정산일」로</li>
+<li><b>잔액 보기:</b> 정산관리 → 판매자 Q Account</li>
+<li>발송처리를 안 하면 배송완료가 안 되고, 그러면 정산도 안 돼요 <span class="tag qsm">QSM 도움말 261</span></li></ul>
+<h2 id="orders-s6">수수료는 얼마나 떼나</h2>
+<ul><li>판매수수료: 카테고리마다 6~10% <a class="src" href="https://article-university.qoo10.jp/entry/54" target="_blank" rel="noopener">근거</a>, 뷰티는 10% <a class="src" href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">근거</a></li>
+<li>메가와리 대상 주문 +1% <a class="src" href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">근거</a>, 예약 발송 상품 +2%, 출금 계좌나 출고지가 일본 밖이면 +2% <a class="src" href="https://article-university.qoo10.jp/entry/54" target="_blank" rel="noopener">근거</a></li></ul>
+
+<div class="pager"><a class="pv" href="#where"><small>이전</small>어디서 보나</a><a class="nx" href="#inapp"><small>다음 단계</small>인앱 광고란?</a></div></article><article class="page" id="p-price" data-title="판매가·참고가 설정" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>판매가·참고가 설정</h1><p class="lead">가격은 실수하면 행사에서 빠지는 가장 중요한 영역이에요. 규칙은 5개만 기억하세요.</p>
+<div class="calc" id="calc">
+<div class="crow">
+<label>판매가 <input id="cp" type="number" inputmode="numeric" min="1" value="2980"> 엔</label>
+<label>하한가 <input id="cf" type="number" inputmode="numeric" min="0" value="2000"> 엔</label>
+<label>행사 쿠폰 <small>(행사 없으면 0)</small> <input id="cm" type="number" inputmode="numeric" min="0" max="50" value="20" class="sm"> %</label>
+<label>타임세일 <input id="ct" type="number" inputmode="numeric" min="0" value="0"> 엔 할인</label>
+</div>
+<div class="cpn"><b>이번 스킴 샵쿠폰</b><small>조건·할인은 행사마다 바뀌어요. 이번 스킴표에 있는 대로 「몇 엔 이상 → 몇 % 또는 몇 엔 할인」을 줄마다 넣으세요. 최소금액이 없으면 1엔. 여러 개면 손님이 받을 수 있는 것 중 할인이 가장 큰 걸로 계산해요.</small>
+<div id="cpRows"></div><button type="button" id="cpAdd">+ 쿠폰 조건 추가</button></div>
+<div class="calc-out" id="calcOut"></div>
+<small>순서: 판매가 → 타임세일 → 행사 쿠폰(타임세일 적용가 기준, 반올림) → 샵쿠폰(행사 쿠폰 적용 후 금액으로 문턱 판단). 샵쿠폰 할인액 반올림은 추정이에요. 참고가 ×1.3은 큐텐 규칙이 아니라 예시예요. 실제 등록 전에는 내 가격표와 꼭 대조하세요.</small>
+</div>
+<h2 id="price-s1">규칙 1. 참고가는 스킴대로, 없으면 지난 행사와 같게</h2>
+<ul><li>앱에선 참고가 대비 할인율이, PC에선 판매가 대비 할인액이 보여요 <a class="src" href="https://article-university.qoo10.jp/entry/69" target="_blank" rel="noopener">근거</a>. 큐텐대학에 참고가 세부 규칙 글은 없어요.</li>
+<li>참고가는 행사 스킴에 정해진 대로 넣어요. 스킴에 따로 없으면 지난 메가와리 참고가와 같게 두고, <b>그것도 없거나 판매가보다 낮으면 판매가 × 1.3</b>으로 넣어요 </li></ul>
+<h2 id="price-s2">규칙 2. 가격 인상은 모니터링 기간 전에 한 번에</h2>
+<ul><li>보통 행사 시작 1~2주 전의 7일간 가격이 기준이에요. 행사 때 이보다 비싸면 그 상품은 즉시 빠지고 다시 못 들어가요 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></li>
+<li>걸어 두었던 타임세일을 지워서 최종가가 오르는 것도 인상이에요 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a>. 옵션가를 올리는 것도 인상이에요 </li>
+<li>내리는 건 괜찮아요. 샵쿠폰 금액 조정도 괜찮아요. 단, 판매가 자체를 올리고 쿠폰으로 메우면 위반이에요 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a> <a class="src" href="https://article-university.qoo10.jp/entry/01" target="_blank" rel="noopener">근거</a></li>
+<li>꼭 올려야 하면 큐텐 MD에게 <b>어뷰즈 사전예외 신청</b>을 하고, 승인 전엔 QSM 가격을 바꾸지 않아요. 대상 상품은 한 번에 모아서 보내요 </li></ul>
+<h2 id="price-s3">규칙 3. 타임세일 할인은 판매가의 1% 이상</h2>
+<ul><li>판매가보다 1% 이상 깎아야 등록돼요 <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a>. 그래서 판매가가 높을수록 최소 할인액도 커져요(판매가 1만 엔이면 100엔 이상). 히가와리 금액을 정할 때 먼저 확인하세요 </li>
+<li>등록 위치: 프로모션 → 「타임세일 & 데일리딜 할인 설정」. 상품 단위라 그 상품의 모든 옵션에 같이 걸려요. 1인당 1개로 제한해서 걸어요 </li></ul>
+<h2 id="price-s4">규칙 4. 옵션가는 판매가의 −50% ~ +50%</h2>
+<ul><li>옵션 추가금은 판매가의 ±50% 안이어야 해요 <span class="tag qsm">QSM 도움말 55·38</span></li>
+<li>마이너스 옵션보다 <b>제일 싼 구성을 대표가로 두고 플러스 옵션</b>으로 짜는 게 행사 때 관리가 쉬워요 </li></ul>
+<h2 id="price-s5">규칙 5. 쿠폰은 어떤 가격에 붙나</h2>
+<ul><li>메가쿠폰(20%)과 SHOP 상품쿠폰은 타임세일이 적용된 가격 기준, SHOP 카트쿠폰은 메가쿠폰 적용 후 금액 기준이에요 <span class="tag qsm">QSM 도움말 375</span></li>
+<li>메가쿠폰 할인액은 반올림해요(2,514엔 → 251엔) <span class="tag qsm">QSM 도움말 375</span></li>
+<li>샵쿠폰 조건(몇 엔 이상·몇 % 또는 몇 엔 할인)은 <b>행사 스킴마다 달라요</b>. 고정값으로 외우지 말고 그때 스킴표대로 만들고, 위 계산기에도 그대로 넣어 확인해요 </li>
+<li>샵쿠폰 사용 문턱은 행사 쿠폰(메가와리 20% 등)이 적용된 <b>후</b> 금액으로 판단해요. 최소금액이 없으면 1엔으로 넣어요 </li></ul>
+
+<div class="pager"><a class="pv" href="#powerrank"><small>이전</small>파워랭크업</a><a class="nx" href="#megawari"><small>다음 단계</small>메가와리·메가포 일정</a></div></article><article class="page" id="p-megawari" data-title="메가와리·메가포 일정" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>메가와리·메가포 일정</h1><p class="lead">행사일(D)부터 거꾸로 세서 언제 무엇을 하는지 보는 표예요.</p>
+<table class="cmp"><tr><th></th><th>메가와리</th><th>메가포</th></tr>
+<tr><td>언제</td><td>연 4회 큰 세일</td><td>매월</td></tr>
+<tr><td>혜택</td><td>20% 쿠폰(큐텐·판매자 공동 부담)</td><td>포인트 환원</td></tr>
+<tr><td>신청 경로</td><td>프로모션 → 메가할인 프로모션 → 「신청」「동의」 체크 → 저장 → 「신청완료」 확인 <span class="tag qsm">QSM 도움말 208</span></td><td>프로모션 → MEGA POINT 프로모션 → 「신청」「동의」 → 저장 <span class="tag qsm">QSM 도움말 959</span></td></tr>
+<tr><td>수수료</td><td>대상 주문 +1% <a class="src" href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">근거</a></td><td>원문 확인 안 됨</td></tr></table>
+<h2 id="megawari-s1">D-역산 할 일</h2>
+<table>
+<tr><th>시점</th><th>할 일</th></tr>
+<tr><td><b>D-90 ~ D-30</b></td><td>지난 행사 분석, 세트·한정 상품 기획, 재고 확보 <a class="src" href="https://article-university.qoo10.jp/entry/39" target="_blank" rel="noopener">근거</a><br>참가 조건(전 분기 주문 실적·캔슬율) 채우기 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td><b>D-30 ~ D-1</b></td><td>메가와리 신청, 제외 상품 처리, 공동구매 해제, 「販売可能」 상태 확인 — 모두 신청 마감까지 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a><br><b>가격 모니터링 기간</b>(보통 시작 1~2주 전 7일) 가격 유지 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a><br>모니터링 마지막 날: 스킴 최종 확인 · 특가/기획세트 등록과 딱지 확인 · 인앱 광고·쿠폰 미리 걸기 <br>상품명 앞에 핵심 정보, 검색어 10개 입력 <a class="src" href="https://article-university.qoo10.jp/entry/43" target="_blank" rel="noopener">근거</a><br>Mega AD는 약 10일 전부터, 타임세일은 게재 10일 전 10시부터, 플러스 전시는 당일 17:50까지 입찰 <a class="src" href="https://article-university.qoo10.jp/entry/43" target="_blank" rel="noopener">근거</a><br>팔로워 전용 샵쿠폰 등록 <a class="src" href="https://article-university.qoo10.jp/entry/66" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td><b>행사 중</b></td><td>발송 가능일(보통 3일) 안에 발송, 가격 인상 금지 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a><br>파워랭크업·스마트세일즈 추가 <a class="src" href="https://article-university.qoo10.jp/entry/44" target="_blank" rel="noopener">근거</a><br>인앱 광고 예산은 쿠폰 발행일에 몰아서, 광고비는 매일 자정에 확인·조정 <br>옵션가가 0원으로 원복되지 않았는지 매일 확인(물류 API 자동연동 주의) <br>랭킹은 끝나면 못 보니 마지막 날 캡처 <a class="src" href="https://article-university.qoo10.jp/entry/44" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td><b>종료 후 1개월</b></td><td>판매가·참고가를 다음 행사 스킴에 맞게 다시 올리기(인상폭은 스킴마다 다름, 다음 모니터링 기간 전에) <br>Analytics로 유입·신규/재구매·검색어 분석 <a class="src" href="https://article-university.qoo10.jp/entry/45" target="_blank" rel="noopener">근거</a><br>팔로워에게 쿠폰 PUSH(주 1회 무료) <a class="src" href="https://article-university.qoo10.jp/entry/45" target="_blank" rel="noopener">근거</a><br>정산 내역 확인 <a class="src" href="https://article-university.qoo10.jp/entry/152" target="_blank" rel="noopener">근거</a></td></tr>
+</table>
+<h2 id="megawari-s2">20% 딱지가 안 붙을 때</h2>
+<div class="warn"><b>행사 전에 그 상품의 구매기록부터 확인하세요.</b> 신청했는데도 구매이력 조건을 못 채워 첫 쿠폰 기간엔 딱지가 안 붙고, 다음 쿠폰 발행일부터 붙을 수 있어요 <br>
+원문 조건: 확인 기간(약 3개월)에 주문 이력이 있을 것, 배송관리 「배송중/배송완료」 탭에서 확인 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a>. 그 밖에 제외 처리한 상품, 공동구매 상품, 마감 때 「販売可能」이 아니던 상품, 가격 인상으로 빠진 상품도 딱지가 안 붙어요 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></div>
+
+<div class="pager"><a class="pv" href="#price"><small>이전</small>판매가·참고가 설정</a><a class="nx" href="#shop"><small>다음 단계</small>샵소재 바꾸기</a></div></article><article class="page" id="p-inapp" data-title="인앱 광고란?" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>2·3단계 매일·매주</span></div><h1>인앱 광고란?</h1><p class="lead">큐텐 사이트·앱 안에서 돌리는 광고를 「인앱 광고」라고 불러요.</p>
+<p>큐텐 <b>안</b> 광고(플러스 전시·파워랭크업·Mega AD 등)를 인앱 광고라 부르고, META·X 같은 <b>바깥</b> 광고와 구분해요. 광고비는 Qcash로 내요 <a class="src" href="https://university.qoo10.jp/faq/" target="_blank" rel="noopener">근거</a></p>
+<table>
+<tr><th>광고</th><th>어디에 보이나</th><th>돈 내는 방식</th><th>언제 쓰나</th></tr>
+<tr><td><b>플러스 전시</b><br>(키워드플러스)</td><td>키워드 검색 결과 맨 위, 키워드당 10상품 <a class="src" href="https://article-university.qoo10.jp/entry/13" target="_blank" rel="noopener">근거</a></td><td>입찰. 당일 17:50 마감, 18:00부터 24시간 게재 <a class="src" href="https://article-university.qoo10.jp/entry/43" target="_blank" rel="noopener">근거</a>. 키워드에 따라 하루 100엔부터 <a class="src" href="https://article-university.qoo10.jp/entry/24" target="_blank" rel="noopener">근거</a></td><td>주력 상품, 신상품 <a class="src" href="https://article-university.qoo10.jp/entry/2025/12/22/101811" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td><b>파워랭크업</b></td><td>검색·카테고리 결과에서 키워드 광고 아래 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></td><td>정액. 2일 200엔 ~ 90일 9,000엔 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></td><td>주력 외 상품, 행사 기간 추가 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a> <a href="#powerrank">자세히</a></td></tr>
+<tr><td><b>스마트세일즈</b></td><td>검색 결과·카테고리·다른 샵 상품 하단 <a class="src" href="https://article-university.qoo10.jp/entry/51" target="_blank" rel="noopener">근거</a></td><td>팔리면 수수료 5~30%(직접 설정) <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a></td><td>광고비 위험 없이 노출 늘릴 때</td></tr>
+<tr><td><b>타임세일 / 데일리딜</b></td><td>타임세일·오늘의 특가 코너 <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a></td><td>프레임당 2,000~6,000엔 <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a></td><td>하루 한정 할인 띄울 때</td></tr>
+<tr><td><b>Mega AD</b></td><td>메가와리·메가포 때 앱 「今日のメガ割」 탭 <a class="src" href="https://article-university.qoo10.jp/entry/98" target="_blank" rel="noopener">근거</a></td><td>1상품 1일 3,000엔(2023 글) <a class="src" href="https://article-university.qoo10.jp/entry/04" target="_blank" rel="noopener">근거</a></td><td>행사 기간</td></tr>
+</table>
+<h2 id="inapp-s1">성과는 어디서 보나</h2>
+<ul><li>AD Analytics → 요약: 광고비, 광고 매출, ROAS. → ROAS 비교: 광고 종류별. → 유입/전환: 클릭·카트·구매 전환율 </li></ul>
+<h2 id="inapp-s2">놓치기 쉬운 것</h2>
+<ul><li>행사 땐 인앱 광고 예산을 <b>쿠폰 발행일</b>에 몰아서 써요 </li>
+<li><b>플러스 전시 입찰가는 엔(円)이에요.</b> 예산표를 원화로 쓰고 있다면, 원화 숫자를 그대로 입찰 칸에 넣지 않게 주의하세요. 넣기 전에 「엔인지」 한 번 더 확인 </li>
+<li><b>같은 키워드에 상품코드가 여러 개 걸리지 않게</b> 해요. 한 키워드에 내 상품 여러 개가 같이 입찰되면 서로 경쟁해 광고비가 새요. 등록·수정 뒤 키워드로 다시 검색해서 그 키워드에 걸린 상품코드가 하나인지 확인 </li>
+<li>키워드 입찰 수정은 행을 더블클릭. 여러 개 취소할 땐 <b>하나 취소할 때마다 다시 검색</b>해서 확인해요. 목록이 밀려 엉뚱한 키워드를 취소하기 쉬워요 </li></ul>
+
+<div class="pager"><a class="pv" href="#orders"><small>이전</small>주문·정산·CS</a><a class="nx" href="#powerrank"><small>다음 단계</small>파워랭크업</a></div></article><article class="page" id="p-powerrank" data-title="파워랭크업" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>3단계 매주</span></div><h1>파워랭크업</h1><p class="lead">상품을 검색·카테고리 결과 위쪽에 띄우는 정액제 광고예요.</p>
+<h2 id="powerrank-s1">어디에 노출돼요</h2>
+<p><b>검색 결과</b>와 <b>카테고리 페이지</b> 두 곳이에요 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a>. 검색 결과는 위에서부터 이 순서로 나와요 <a class="src" href="https://article-university.qoo10.jp/entry/20" target="_blank" rel="noopener">근거</a></p>
+<ol class="serp"><li><b>플러스 전시 (키워드 광고)</b><small>맨 위, 키워드당 10상품까지</small></li>
+<li class="me"><b>파워랭크업</b><small>플러스 전시 바로 아래 (스마트세일즈도 이 구간)</small></li>
+<li><b>일반 상품</b><small>광고 없이 나오는 상품</small></li></ol>
+<ul><li>파워랭크업끼리는 Q랭크포인트(주문수·매출·리뷰·배송속도·취소율 종합)가 높은 상품이 먼저 나와요 <a class="src" href="https://article-university.qoo10.jp/entry/51" target="_blank" rel="noopener">근거</a></li>
+<li>모바일·앱에서는 화면 아래쪽에 보이는 경우가 많아요 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li></ul>
+<h2 id="powerrank-s2">얼마예요</h2>
+<ul><li>상품 1개, 기간으로만 내요: <b>2일 200엔, 7일 700엔, 최대 90일 9,000엔</b>. 클릭이 늘어도 똑같아요 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li>
+<li>게재 수 상한이 없고 <a class="src" href="https://article-university.qoo10.jp/entry/51" target="_blank" rel="noopener">근거</a>, 신청한 날 바로 나와요 <a class="src" href="https://article-university.qoo10.jp/entry/44" target="_blank" rel="noopener">근거</a>. 할인을 걸 필요도 없어요 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li></ul>
+<h2 id="powerrank-s3">언제 쓰나</h2>
+<ul><li>주력 상품은 키워드 광고, 그 밖의 상품 중 키워드 입찰가가 100엔 이상 되는 상품은 파워랭크업이 낫다고 안내해요 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li>
+<li>메가와리 기간엔 상한 없는 광고라 추가로 걸기 좋아요 <a class="src" href="https://article-university.qoo10.jp/entry/44" target="_blank" rel="noopener">근거</a></li></ul>
+<h2 id="powerrank-s4">신청하는 법</h2>
+<ol><li>QSM 프로모션 → 파워 랭크업 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li>
+<li>「パワーランクアップ申請」 탭에서 상품명이나 상품번호로 검색 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li>
+<li>광고할 상품 체크 → 기간 선택. 예약은 45일 앞까지, 자동연장 OFF면 연장 안 돼요 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li>
+<li>오른쪽 아래 「申請」 → 확인 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li></ol>
+
+<div class="pager"><a class="pv" href="#inapp"><small>이전</small>인앱 광고란?</a><a class="nx" href="#price"><small>다음 단계</small>판매가·참고가 설정</a></div></article><article class="page" id="p-shop" data-title="샵소재 바꾸기" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>샵소재 바꾸기</h1><p class="lead">셀러샵 커버·배너·Q스페셜을 바꿀 때 사이즈와, PC·모바일에 제대로 붙었는지 확인하는 법이에요.</p>
+<h2 id="shop-s1">사이즈 한눈에</h2>
+<table>
+<tr><th>자리</th><th>모바일</th><th>PC</th><th>근거</th></tr>
+<tr><td>셀러샵 커버 이미지 (맨 위)</td><td><b>750 × 180</b></td><td><b>980 × 150</b></td><td><a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a> <span class="tag qsm">QSM 도움말 25</span></td></tr>
+<tr><td>셀러샵 로고</td><td colspan="2">220 × 220 (셀러샵·상품 상세에 같이 보임)</td><td><span class="tag qsm">QSM 도움말 25</span></td></tr>
+<tr><td>메인 자유 영역 (이미지/HTML)</td><td>HTML로 넣으면 Seller Shop Bar 아래. 「모바일 표시 방식」 ON</td><td>배너 권장 686 × 686, 셀러샵 정보 아래</td><td><span class="tag qsm">QSM 도움말 26</span> <a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>주목상품 배너</td><td colspan="2">686 × 300 + 상품 6~30개(6개씩 한 페이지). PC는 상품을 따로 등록</td><td><span class="tag qsm">QSM 도움말 26</span></td></tr>
+<tr><td>상품 대표·추가 이미지</td><td colspan="2">권장 800 × 800 (최소 600 × 600), 추가 최대 50장</td><td><span class="tag qsm">QSM 도움말 54</span></td></tr>
+<tr><td>상세 편집도구 이미지</td><td colspan="2">가로 최대 820px, 1장 1MB. 상세 이미지 폭은 그 상품의 기존 상세 이미지 폭에 맞춰요 </td><td><span class="tag qsm">QSM 도움말 56</span></td></tr>
+</table>
+<p class="note">설정한 크기와 실제 화면 크기가 달라 보일 수 있어요. 기기·해상도, 이미지와 표시 영역의 비율이 다르면 자동으로 늘거나 잘려요 <span class="tag qsm">QSM 도움말 25</span>. 그래서 <b>글자·가격은 가운데에</b> 두고 가장자리는 비워 두세요.</p>
+
+<h2 id="shop-s2">PC에만, 모바일에만 보이는 것</h2>
+<table>
+<tr><th>항목</th><th>어디서 보이나</th><th>근거</th></tr>
+<tr><td>Q스페셜 영역 (셀러샵 메인, 최대 5개)</td><td><b>모바일만</b> — 주목상품 아래</td><td><span class="tag qsm">QSM 도움말 26</span></td></tr>
+<tr><td>스토어 메뉴바</td><td><b>PC만</b></td><td><span class="tag qsm">QSM 도움말 26</span></td></tr>
+<tr><td>상품 리스트(라인업)</td><td>PC 셀러샵에서 보임 → 「라인업 상품」 ON 유지</td><td class="srcs"><a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>샵 안 추천 검색어</td><td><b>PC만</b></td><td><a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a> <span class="tag qsm">QSM 도움말 25</span></td></tr>
+<tr><td>샵 소개·환영 메시지</td><td><b>모바일만</b></td><td><span class="tag qsm">QSM 도움말 25</span></td></tr>
+</table>
+<p>큐텐은 97% 이상이 앱/모바일이라 <b>모바일 커버부터</b> 챙기세요 <a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a>.</p>
+
+<h2 id="shop-s3">큐스페셜(Q・Special) 적용 순서</h2>
+<ol>
+<li><b>만들기:</b> 프로모션 → 「Qspecial Studio」에서 제목·설명·카테고리·광고용 배너 등록 <span class="tag qsm">QSM 도움말 202</span>. 배너 가이드를 안 지키면 Qspecial Premium 광고 노출이 승인되지 않아요 <span class="tag qsm">QSM 도움말 202</span>.</li>
+<li><b>게재기간:</b> 최대 3개월, 끝나면 자동으로 내려가요 <span class="tag qsm">QSM 도움말 202</span>. 행사 기간에 맞춰 넣으세요.</li>
+<li><b>상품·샵에 배너 붙이기:</b> 「상품 상세·셀러샵 페이지 표시」를 ON 하면 상품 페이지와 샵에 이 특집으로 가는 배너가 떠요 <span class="tag qsm">QSM 도움말 202</span>.</li>
+<li><b>셀러샵 메인에 걸기:</b> 기본정보 → 셀러샵 관리 → 메인에서 ① 기본 템플릿의 「Q스페셜(Mobile)」 영역에 넣거나(최대 5개, 모바일만) <span class="tag qsm">QSM 도움말 26</span> ② 「특집 페이지 표시 템플릿」으로 샵 메인 자체를 Q스페셜로 바꿔요 <a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a>. 마지막에 꼭 [저장].</li>
+<li><b>위쪽 디자인:</b> 페이지 상단 HTML은 전용 에디터로 편집하고 「웹/모바일 HTML 저장」을 각각 눌러요 <span class="tag qsm">QSM 도움말 203</span>.</li>
+<li><b>검색 태그:</b> 최대 20개 무료, 넘으면 1개당 200Qcash <span class="tag qsm">QSM 도움말 204</span>.</li>
+<li>만들면 Q·스페셜 번호(SID)가 붙어요. 큐텐에 문의할 땐 이 번호를 같이 적어요 <span class="tag qsm">QSM 도움말 202</span>.</li>
+</ol>
+
+<h2 id="shop-s4">바꾼 뒤 확인 (PC·폰 둘 다)</h2>
+<ul class="chk">
+<li>각 화면 아래 <b>[저장]</b>을 눌렀는지 <a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a></li>
+<li>Q스페셜은 Studio의 <b>「Go」</b>로 PC·모바일 화면을 각각 열어 본다 <span class="tag qsm">QSM 도움말 202</span></li>
+<li>PC: 셀러샵 주소를 PC 브라우저로 열어 커버(980×150)·메뉴바·상품 리스트 확인</li>
+<li>폰: 큐텐 <b>앱</b>으로 샵에 들어가 커버(750×180)·Q스페셜 영역·자유 영역이 보이는지, 글자가 잘리지 않았는지 확인</li>
+<li>상세 이미지를 넣었다면 대표이미지가 바뀌지 않았는지, 푸터 쪽에 잘못 들어가지 않았는지 확인 </li>
+<li>행사 끝나면 행사 문구(「メガ割」「??%OFF」 등)가 남은 소재를 평소 소재로 되돌린다</li>
+</ul>
+<p class="note">사이즈(비율)를 바꿔야 하면 AI로 늘리지 말고 <b>Figma에서 원본을 복제해 레이어를 다시 배치</b>해요. AI로 늘리면 문구가 깨져요 </p>
+<div class="pager"><a class="pv" href="#megawari"><small>이전</small>메가와리·메가포 일정</a><a class="nx" href="#small"><small>다음 단계</small>자잘한 숫자 모음</a></div></article><article class="page" id="p-small" data-title="자잘한 숫자 모음" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>언제든</span></div><h1>자잘한 숫자 모음</h1><p class="lead">등록하다가 "이거 몇 자까지였지?" 하고 막히는 숫자만 모았어요.</p>
+<h2 id="small-s1">상품 등록</h2>
+<table>
+<tr><th>항목</th><th>한도</th><th>근거</th></tr>
+<tr><td>검색어</td><td>최대 10개. 복합어만 넣지 말고 <b>단어 하나로도</b> 등록(완전 일치로 찾음)</td><td><span class="tag qsm">QSM 도움말 58</span> <span class="tag qsm">QSM 도움말 25</span></td></tr>
+<tr><td>프로모션 메시지</td><td>최대 20자</td><td><span class="tag qsm">QSM 도움말 51</span></td></tr>
+<tr><td>옵션 값(선택지)</td><td>최대 20개, 콤마(,)로 구분</td><td><span class="tag qsm">QSM 도움말 55</span></td></tr>
+<tr><td>조합형 옵션</td><td>최대 3단계(종류·사이즈·색상)</td><td><span class="tag qsm">QSM 도움말 55</span></td></tr>
+<tr><td>추가형 옵션 (추가구매·사은품·선물포장 등)</td><td>최대 3개 (예외 카테고리 10개)</td><td><span class="tag qsm">QSM 도움말 55</span></td></tr>
+<tr><td>텍스트 입력 옵션 이름</td><td>최대 20자</td><td><span class="tag qsm">QSM 도움말 55</span></td></tr>
+<tr><td>옵션 가격</td><td>판매가의 −50% ~ +50%</td><td><span class="tag qsm">QSM 도움말 55</span></td></tr>
+<tr><td>대표·추가 이미지</td><td>권장 800 × 800(최소 600 × 600), 추가 최대 50장</td><td><span class="tag qsm">QSM 도움말 54</span></td></tr>
+<tr><td>상세 설명 용량</td><td>텍스트 최대 1MB, 이미지 합계 최대 40MB, 편집도구 이미지 가로 최대 820px·1장 1MB</td><td><span class="tag qsm">QSM 도움말 56</span></td></tr>
+<tr><td>배송비 코드</td><td>출고지 주소 1곳당 최대 10개</td><td><span class="tag qsm">QSM 도움말 80</span></td></tr>
+<tr><td>상품번호로 한꺼번에 검색</td><td>최대 1,000개 (콤마나 엔터로 구분)</td><td><span class="tag qsm">QSM 도움말 34</span></td></tr>
+</table>
+<h2 id="small-s2">셀러샵</h2>
+<table>
+<tr><th>항목</th><th>한도</th><th>근거</th></tr>
+<tr><td>셀러샵 이름</td><td>30자 이내, 「-」 못 씀</td><td><span class="tag qsm">QSM 도움말 25</span></td></tr>
+<tr><td>샵 안 추천 검색어 (PC만)</td><td>권장 최대 40자</td><td><span class="tag qsm">QSM 도움말 25</span></td></tr>
+<tr><td>샵 공지사항</td><td>최대 30자. 샵에 들어온 사람만 보니 중요한 건 상품 상세에도</td><td><span class="tag qsm">QSM 도움말 27</span> <a class="src" href="https://article-university.qoo10.jp/entry/190" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>주목상품</td><td>6~30개 (6개씩 한 페이지)</td><td><span class="tag qsm">QSM 도움말 26</span></td></tr>
+<tr><td>셀러샵 메인 Q스페셜</td><td>최대 5개, 모바일만</td><td><span class="tag qsm">QSM 도움말 26</span></td></tr>
+<tr><td>Q스페셜 게재기간 / 검색 태그</td><td>최대 3개월 / 20개 무료, 추가 1개당 200Qcash</td><td><span class="tag qsm">QSM 도움말 202</span> <span class="tag qsm">QSM 도움말 204</span></td></tr>
+</table>
+<h2 id="small-s3">문의·데이터·정산</h2>
+<table>
+<tr><th>항목</th><th>한도</th><th>근거</th></tr>
+<tr><td>고객에게 메시지 보낼 때 첨부</td><td>최대 5개, 1개당 4MB</td><td><span class="tag qsm">QSM 도움말 273</span></td></tr>
+<tr><td>Analytics 일별 조회</td><td>한 번에 최대 31일</td><td><span class="tag qsm">QSM 도움말 939</span></td></tr>
+<tr><td>Analytics 월별 조회</td><td>최대 24개월</td><td><span class="tag qsm">QSM 도움말 939</span></td></tr>
+<tr><td>정산예정일 조회</td><td>한 번에 최대 6개월</td><td><span class="tag qsm">QSM 도움말 264</span></td></tr>
+<tr><td>키워드 광고(플러스 전시) 입찰</td><td>당일 17:50 마감. 입찰가 단위는 <b>엔</b>(원화 숫자 넣지 않기), 한 키워드에 상품코드 하나 </td><td class="srcs"><a class="src" href="https://article-university.qoo10.jp/entry/43" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>발송</td><td>입금일부터 3영업일 안</td><td class="srcs"><a class="src" href="https://article-university.qoo10.jp/entry/84" target="_blank" rel="noopener">근거</a></td></tr>
+</table>
+<div class="pager"><a class="pv" href="#shop"><small>이전</small>샵소재 바꾸기</a><a class="nx" href="#mistakes"><small>다음 단계</small>실수했을 때</a></div></article><article class="page" id="p-mistakes" data-title="실수했을 때" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>언제든</span></div><h1>실수했을 때</h1><p class="lead">자주 하는 실수와 그 결과, 그리고 대처법이에요. 실수했으면 더 바꾸지 말고 아래 순서대로 하세요.</p>
+<h2 id="mistakes-s1">실수 직후, 이 순서로</h2>
+<ol class="cards"><li><b>멈추기</b><span>더 바꾸지 말고 지금 화면을 캡처해요</span></li><li><b>알리기</b><span>무엇을, 언제, 어떤 상품인지 함께 일하는 사람에게 바로 말해요</span></li><li><b>되돌리기</b><span>원래 값으로 돌려요. 예전 판매가는 정산관리 → 판매진행내역 → 판매상세내역에 있어요 <span class="tag qsm">QSM 도움말 962</span></span></li><li><b>문의하기</b><span>큐텐 조치가 필요하면 QSM 「Qoo10에 문의하기」나 담당 MD에게</span></li></ol>
+<h2 id="mistakes-s2">큐텐 규칙상 결과가 큰 실수</h2>
+<table>
+<tr><th>실수</th><th>결과</th><th>대처</th></tr>
+<tr><td>모니터링 기간보다 가격을 올림</td><td>그 상품은 즉시 행사 제외, 재참가 불가 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></td><td>되돌릴 수 없어요. 미리 막는 게 전부 — 인상은 기간 전에, 꼭 필요하면 MD 사전예외 승인 후 </td></tr>
+<tr><td>제외할 상품을 제외 안 함</td><td>이익 적은 상품에도 판매자 부담 할인이 붙음 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></td><td>제외 기간이 지나면 못 빼요 <span class="tag qsm">QSM 도움말 377</span>. 신청 마감 전에 제외 목록 확인</td></tr>
+<tr><td>메가와리 신청기간 놓침</td><td>그 회차 참가 불가 <span class="tag qsm">QSM 도움말 212</span></td><td>신청기간 알림은 QSM 공지·메일로 와요 <span class="tag qsm">QSM 도움말 207</span></td></tr>
+<tr><td>메가포 가격 가이드라인 위반</td><td>그 회차 제외, 판매는 계속 <span class="tag qsm">QSM 도움말 961</span></td><td>프로모션 → 메가포 프로모션 → 가격설정 가이드라인 미준수 상품에서 확인 <span class="tag qsm">QSM 도움말 961</span></td></tr>
+<tr><td>판매자 사정 취소가 많음</td><td>캔슬율 10% 넘으면 메가와리 제한, 15% 넘으면 상품 500개 제한, 2분기 연속이면 계정 제한 <a class="src" href="https://article-university.qoo10.jp/entry/12" target="_blank" rel="noopener">근거</a></td><td>재고 없는 상품은 지우지 말고 재고 0. 판매자 사정 취소는 결제수수료도 판매자 부담 <a class="src" href="https://university.qoo10.jp/faq/" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>등록된 옵션의 옵션명을 고침</td><td>재고·옵션가가 초기화됨 <span class="tag qsm">QSM 도움말 39</span></td><td>바꾼 뒤 재고·옵션가를 다시 넣고 적용 <span class="tag qsm">QSM 도움말 39</span></td></tr>
+<tr><td>Mega AD 게재 중 취소</td><td>환불 안 됨(게재 전 취소만 환불) <a class="src" href="https://article-university.qoo10.jp/entry/04" target="_blank" rel="noopener">근거</a></td><td>신청 전에 상품·날짜 재확인</td></tr>
+</table>
+<h2 id="mistakes-s3">실제로 자주 나는 실수</h2>
+<table>
+<tr><th>실수</th><th>대처법</th></tr>
+<tr><td>20% 딱지가 첫 쿠폰 기간에 안 붙음(구매이력 조건)</td><td>신상품·판매 적은 상품은 신청 전에 배송관리에서 주문 이력 확인 </td></tr>
+<tr><td>키워드 여러 개를 연달아 취소하다 엉뚱한 키워드를 취소</td><td>하나 취소할 때마다 다시 검색해서 대상 확인 </td></tr>
+<tr><td>행사 중 옵션가가 0원으로 원복돼 안내가와 실제가가 다름</td><td>물류 시스템 API 자동연동을 끄고, 행사 중엔 옵션가를 매일 확인 </td></tr>
+<tr><td>샵쿠폰이 다운로드는 되는데 장바구니에서 적용 안 됨</td><td>겹치는 새 쿠폰 정리 후 상품 하나로 테스트, 새 쿠폰의 적용 시작 시각 확인 </td></tr>
+<tr><td>플러스 전시 입찰가에 원화 숫자를 넣음</td><td>입찰 단위는 엔. 넣기 전에 단위 확인, 넣은 뒤 목록에서 금액 다시 보기 </td></tr>
+<tr><td>한 키워드에 내 상품코드가 여러 개 걸림</td><td>키워드로 다시 검색해 상품코드가 하나만 걸렸는지 확인 </td></tr>
+<tr><td>판매중지 상품을 못 보고 "미등록"으로 착각</td><td>검색할 때 전체 상태로 바꿔서 다시 확인 </td></tr>
+<tr><td>어뷰즈 예외를 나눠 보냈다가 MD 마감에 막힘</td><td>QSM 판매중 전 상품을 다시 대조해 한 번에 보내기 </td></tr>
+<tr><td>상세 이미지 넣다가 대표이미지 버튼을 잘못 누름</td><td>작업 후 대표이미지가 바뀌지 않았는지 확인 </td></tr>
+<tr><td>행사가를 시트만 보고 확인</td><td>QSM 판매중 전 상품을 가격표와 전수 대조 </td></tr>
+</table>
+<div class="pager"><a class="pv" href="#small"><small>이전</small>자잘한 숫자 모음</a><a class="nx" href="#home"><small>끝</small>운영 지도로</a></div></article><footer class="foot">큐텐대학과 QSM 도움말을 바탕으로 2026년 12월에 정리한 비공식 가이드예요. Qoo10과 제휴한 자료가 아니고, 요금·메뉴는 바뀔 수 있으니 실제 화면을 꼭 확인하세요.<br>만든 사람 <a href="https://www.instagram.com/daelliya/" target="_blank" rel="noopener">@daelliya</a></footer></main>
+</div>
+<div class="askbar"><div class="askbox">
+<div id="results"></div>
+<form class="askrow" id="askForm" autocomplete="off">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="q" placeholder="여기서 바로 물어보세요" aria-label="질문">
+<button type="submit" id="btnAsk" class="primary">묻기</button>
+</form>
+</div></div>
+<script>
+(function(){
+const pages=[...document.querySelectorAll('.page')];
+const navLinks=[...document.querySelectorAll('nav a')];
+const R=document.getElementById('results'),HR=document.getElementById('heroResults');
+// 목차 펼치기: 한 번에 하나만 열린다. 보고 있는 페이지 밑에는 그 페이지 소제목이 이어진다
+const groups=[...document.querySelectorAll('.ng')];
+function openGroup(g){groups.forEach(x=>{const on=x===g;x.classList.toggle('open',on);x.querySelector('.nt').setAttribute('aria-expanded',on)})}
+groups.forEach(g=>g.querySelector('.nt').onclick=()=>openGroup(g.classList.contains('open')?null:g));
+function subNav(pid,sid,pg){
+  let sub=document.querySelector('.nsub');
+  if(!sub||sub.dataset.p!==pid){if(sub)sub.remove();sub=null;
+    const a=navLinks.find(x=>x.dataset.p===pid),hs=[...pg.querySelectorAll('h2[id]')];
+    if(a&&hs.length){sub=document.createElement('div');sub.className='nsub';sub.dataset.p=pid;
+      hs.forEach(h=>{const l=document.createElement('a');l.href='#'+pid+'/'+h.id;const c=h.cloneNode(true);c.querySelectorAll('.src,.tag').forEach(x=>x.remove());l.textContent=c.textContent.trim();sub.appendChild(l)});a.after(sub);openGroup(a.closest('.ng'))}}
+  if(sub)[...sub.children].forEach(l=>l.classList.toggle('cur',!!sid&&l.hash.endsWith('/'+sid)));
+}
+function menu(on){document.body.classList.toggle('menu',on);document.getElementById('menuBtn').setAttribute('aria-expanded',on)}
+function route(){
+  let h=decodeURIComponent(location.hash.slice(1))||'home';
+  let [pid,sid]=h.split('/');
+  let pg=document.getElementById('p-'+pid);
+  if(!pg){pid='home';pg=document.getElementById('p-home');sid=null}
+  pages.forEach(p=>p.hidden=p!==pg);
+  navLinks.forEach(a=>a.classList.toggle('on',a.dataset.p===pid));
+  document.body.classList.toggle('home',pid==='home');
+  menu(false);subNav(pid,sid,pg);R.classList.remove('open');
+  document.title=(pid==='home'?'':pg.dataset.title+' · ')+'큐텐 운영 가이드';
+  const el=sid&&document.getElementById(sid);
+  if(el){el.scrollIntoView({block:'start'});window.scrollBy(0,-64);el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}
+  else window.scrollTo(0,0);
+}
+
+// 「…」·짧은 메뉴 경로가 중간에서 끊기지 않게 묶기
+(function(){const re=/「[^」\n]{1,24}」/g;const w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/「[^」\n]{1,24}」/.test(n.nodeValue)&&!n.parentElement.closest('script,style,textarea,input,.nb')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,i)=>{f.append(n.nodeValue.slice(last,i));const sp=document.createElement('span');sp.className='nb';sp.textContent=m;f.append(sp);last=i+m.length});f.append(n.nodeValue.slice(last));n.replaceWith(f)})})();
+window.addEventListener('hashchange',route);route();
+document.getElementById('menuBtn').onclick=()=>menu(!document.body.classList.contains('menu'));
+document.addEventListener('click',e=>{if(document.body.classList.contains('menu')&&!e.target.closest('nav,#menuBtn'))menu(false);else if(e.target.closest('nav a')&&e.target.closest('a').hash===location.hash)route()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+// 라이브러리 필터
+const lfil=document.getElementById('lfil');if(lfil)lfil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...lfil.children].forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#lgrid .lc').forEach(c=>c.hidden=f!=='전체'&&!c.dataset.cat.split(' ').includes(f))});
+// 가격 계산기 — 하한가 기준으로 타임세일을 얼마나 녹일 수 있는지, 샵쿠폰은 스킴마다 입력
+const cp=document.getElementById('cp'),co=document.getElementById('calcOut');
+const yen=n=>Math.round(n).toLocaleString('ko-KR')+'엔';
+const cpRows=document.getElementById('cpRows');
+function addCp(min,pct){const r=document.createElement('div');r.className='cpr';
+  r.innerHTML='<input type="number" inputmode="numeric" min="0" class="cmin" placeholder="예 1000"> 엔 이상 <input type="number" inputmode="numeric" min="0" class="cpct sm" placeholder="예 5"> <select class="cunit" aria-label="할인 단위"><option value="%">% 할인</option><option value="y">엔 할인</option></select> <button type="button" class="cdel" aria-label="이 조건 지우기">✕</button>';
+  r.querySelector('.cmin').value=min;r.querySelector('.cpct').value=pct;r.querySelector('.cunit').onchange=calc;r.querySelector('.cdel').onclick=()=>{r.remove();calc()};cpRows.appendChild(r)}
+function shop(amount){let best=null;cpRows.querySelectorAll('.cpr').forEach(r=>{const m=Math.max(1,+r.querySelector('.cmin').value||1),pc=+r.querySelector('.cpct').value||0,y=r.querySelector('.cunit').value==='y';
+  if(pc>0&&amount>=m){const d=Math.min(amount,y?Math.round(pc):Math.round(amount*pc/100));if(!best||d>best.d)best={d,m,pc,y}}});return best}
+function final(p,t,mPct){const ts=p-t,mc=Math.round(ts*mPct/100),after=ts-mc,sc=shop(after);return{ts,mc,after,sc,fin:after-(sc?sc.d:0)}}
+function calc(){
+  if(!co)return;co.textContent='';
+  const p=Math.floor(+cp.value||0),floor=Math.floor(+document.getElementById('cf').value||0),mPct=Math.max(0,+document.getElementById('cm').value||0),t=Math.max(0,Math.floor(+document.getElementById('ct').value||0));
+  if(p<=0)return;
+  const minTs=Math.ceil(p*0.01),half=Math.floor(p*0.5),now=final(p,t,mPct);
+  // 하한가를 지키면서 걸 수 있는 가장 큰 타임세일
+  let maxT=-1;for(let x=minTs;x<p;x++){if(final(p,x,mPct).fin>=floor)maxT=x}
+  const base=final(p,0,mPct);
+  let tsTxt,tsCls='',tsAt='';
+  if(base.fin<floor){tsTxt='불가 — 타임세일 없이도 하한가보다 '+yen(floor-base.fin)+' 낮아요';tsCls='bad'}
+  else if(maxT<0){tsTxt='불가 — 최소 할인 '+yen(minTs)+'(1%)만 걸어도 하한가 아래예요';tsCls='bad'}
+  else{const f=final(p,maxT,mPct);tsTxt='최대 '+yen(maxT);tsCls='ok';tsAt='이만큼 걸면 최종가 '+yen(f.fin)+'. '}
+  const ok=now.fin>=floor;
+  const rows=[
+   ['최종 체감가',yen(now.fin),ok?'ok':'bad',ok?'하한가보다 '+yen(now.fin-floor)+' 여유':'하한가보다 '+yen(floor-now.fin)+' 낮아요'],
+   ['타임세일로 녹일 수 있는 금액',tsTxt,tsCls,tsAt+'하한가 '+yen(floor)+' 기준, 타임세일은 판매가의 1%('+yen(minTs)+') 이상만 등록돼요'],
+   ['행사 쿠폰 '+mPct+'% 후 금액',yen(now.after),'','쿠폰 '+yen(now.mc)+' · 이 금액으로 샵쿠폰 문턱을 판단해요'],
+   ['적용되는 샵쿠폰',now.sc?yen(now.sc.d)+' 할인':'적용 없음','',now.sc?yen(now.sc.m)+' 이상 '+(now.sc.y?yen(now.sc.pc):now.sc.pc+'%')+' 할인 조건':'조건 금액에 못 미치거나 쿠폰 없음'],
+   ['참고가 예시 (×1.3)',yen(Math.round(p*1.3)),'',''],
+   ['옵션 추가금 범위 (±50%)','−'+yen(half)+' ~ +'+yen(half),'','']];
+  if(t&&t<minTs)rows[1][3]='지금 입력한 타임세일 '+yen(t)+'은 1% 미만이라 등록이 안 돼요';
+  rows.forEach(([k,v,c,sm])=>{const d=document.createElement('div');if(c)d.className=c;d.append(k);const b=document.createElement('b');b.textContent=v;d.appendChild(b);if(sm){const x=document.createElement('small');x.textContent=sm;d.appendChild(x)}co.appendChild(d)});
+}
+if(cp){addCp('','');document.getElementById('cpAdd').onclick=()=>{addCp('','');calc()};document.getElementById('calc').addEventListener('input',calc);calc()}
+
+// 검색 색인 (홈 제외, h2/h3 단위)
+const chunks=[];
+const clean=t=>t.replace(/\s+/g,' ').replace(/\s+([.,)])/g,'$1').trim();
+function txt(n){const c=n.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}
+function lines(node){
+  const out=[];
+  node.querySelectorAll('tr').forEach(tr=>{if(!tr.querySelector('td'))return;const cells=[...tr.children].map(td=>txt(td));const h=clean(cells[0]);
+    cells.slice(1).forEach(v=>v.split('\n').map(clean).filter(Boolean).forEach(part=>out.push({l:h+' → '+part,k:h})))});
+  node.querySelectorAll('li').forEach(li=>{const c=li.cloneNode(true);c.querySelectorAll('ul,ol,table').forEach(x=>x.remove());const t=clean(c.textContent);const b=c.querySelector('b,strong');if(t)out.push({l:t,k:b?clean(b.textContent):''})});
+  if(!out.length){const b=node.querySelector&&node.querySelector('b,strong');clean(node.textContent).split(/(?<=[.다요])\s+/).forEach(t=>{if(t.length>4)out.push({l:t,k:b?clean(b.textContent):''})})}
+  return out;
+}
+pages.forEach(pg=>{
+  const pid=pg.id.slice(2),ptitle=pg.dataset.title;if(pid==='home')return;
+  let cur={pid,sid:null,head:'',text:'',raw:'',lines:[]};
+  const push=()=>{if(cur.text.trim().length>20)chunks.push(cur)};
+  [...pg.children].forEach(el=>{
+    if(el.tagName==='H1'||el.classList.contains('crumb')||el.classList.contains('pager'))return;
+    if(el.tagName==='H2'||el.tagName==='H3'){push();cur={pid,sid:el.id,head:el.textContent.trim(),text:'',raw:'',lines:[]};return}
+    cur.raw+=' '+el.textContent.replace(/\s+/g,' ');if(el.classList.contains('calc')||el.classList.contains('calc-out'))return;const cl=el.cloneNode(true);cl.querySelectorAll('.src,.tag,.slk').forEach(x=>x.remove());cur.text+=' '+cl.textContent.replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1');const ls=lines(cl);cur.lines.push(...ls.map(x=>x.l));cur.keys=(cur.keys||{});ls.forEach(x=>{if(x.k)cur.keys[x.l]=x.k});
+  });push();
+  chunks.forEach(c=>{if(c.pid===pid)c.page=ptitle});
+});
+chunks.forEach(c=>{c.title=c.head?c.page+' › '+c.head:c.page;c.low=(c.title+' '+c.text).toLowerCase()});
+function tokens(q){return q.toLowerCase().replace(/[?？!.,~]/g,' ').split(/\s+/).filter(Boolean)}
+// 질문 정리: 의문사·조사 빼고, 비슷한 말 추가, 드문 단어일수록 무게 크게
+const STOP=new Set(['얼마','얼마로','얼마예요','얼마까지','어디','어디서','어디로','며칠','어떻게','어떤','뭐','뭘','뭐가','무엇','해요','돼요','되나요','있어요','있나요','수','안','할','하는','해야','하나요','넣을','되는','때는','이','그','좀','요','가요','봐요','하려면','직접']);
+const SYN={'보내':['발송'],'며칠':['영업일'],'입찰':['17:50'],'마감':['17:50'],'언제':['당일'],'비용':['엔'],'구매전환':['전환'],'전환':['전환율'],'캔슬율':['캔슬'],'딱지':['태그'],'추가금':['옵션 추가금','±50%'],'올려':['인상'],'올리':['인상'],'문의':['문의하기'],'정산':['판매진행내역']};
+const ENDS=['에서는','으로는','이에요','예요','해요','돼요','나요','까요','에서','으로','이면','하면','려면','은','는','이','가','을','를','에','의','도','로','면','요'];
+function norm(t){for(const e of ENDS){if(t.length>e.length+1&&t.endsWith(e))return t.slice(0,-e.length)}return t}
+const dfCache=new Map();
+function df(sub){if(!dfCache.has(sub))dfCache.set(sub,chunks.filter(c=>c.low.includes(sub)).length);return dfCache.get(sub)}
+function prep(q){
+  const out=[];
+  tokens(q).forEach(t0=>{
+    Object.keys(SYN).forEach(k=>{if(t0.startsWith(k))SYN[k].forEach(x=>out.push({t:x,w:.8}))});
+    if(STOP.has(t0))return;const t=norm(t0);if(STOP.has(t)||t.length<1)return;
+    out.push({t,w:1});
+  });
+  return out;
+}
+function score(c,ts){
+  const N=chunks.length;let s=0,hit=0,main=0;
+  ts.forEach(x=>{
+    if(x.w===1)main++;
+    for(let L=x.t.length;L>=Math.min(2,x.t.length);L--){
+      const sub=x.t.slice(0,L);if(!c.low.includes(sub))continue;
+      let i=0,n=0;while((i=c.low.indexOf(sub,i))!==-1&&n<3){n++;i+=sub.length}
+      const idf=Math.log(1+N/df(sub));
+      s+=x.w*idf*L*(1+0.25*(n-1))+(c.title.toLowerCase().includes(sub)?x.w*idf*L*.8:0);
+      if(x.w===1)hit++;break;
+    }
+  });
+  if(!main)return s;
+  s*=Math.pow(hit/main,1.5);
+  return c.pid[0]==='n'?s:s*1.25;
+}
+function search(q){const ts=prep(q);if(!ts.length)return[];search.last=ts;return chunks.map(c=>[score(c,ts),c]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1])}
+function link(c){return '#'+c.pid+(c.sid?'/'+c.sid:'')}
+function snippet(c,q,n){n=n||140;
+  const t=c.text.trim();let at=-1;
+  const ts=(search.last||[]).map(x=>x.t).sort((a,b)=>df(a.slice(0,2))-df(b.slice(0,2)));for(const k of ts){for(let L=k.length;L>=2&&at<0;L--)at=t.toLowerCase().indexOf(k.slice(0,L));if(at>=0)break}
+  const st=Math.max(0,at-40);return (st?'…':'')+t.slice(st,st+n)+(st+n<t.length?'…':'');
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function bestLine(c){
+  const ts=search.last||[];let best='',bs=-1;
+  c.lines.forEach(l=>{const low=l.toLowerCase();let sc=0;ts.forEach(x=>{for(let L=x.t.length;L>=Math.min(2,x.t.length);L--){if(low.includes(x.t.slice(0,L).toLowerCase())){sc+=x.w*L*Math.log(1+chunks.length/df(x.t.slice(0,L)));break}}});
+    sc-=l.length/400;if(sc>bs){bs=sc;best=l}});
+  if(best.length>70)best=best.slice(0,68)+'…';
+  return best||c.head||c.page;
+}
+function marked(text){
+  const span=el('span');const subs=(search.last||[]).map(x=>x.t).filter(t=>t.length>=2).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if(!subs.length){span.textContent=text;return span}
+  const re=new RegExp('('+subs.map(t=>t.length>2?t.slice(0,Math.max(2,t.length-1))+'\\S{0,1}':t).join('|')+')','gi');
+  let last=0;text.replace(re,(m,_g,i)=>{span.append(text.slice(last,i),el('mark',null,m));last=i+m.length;return m});span.append(text.slice(last));return span;
+}
+function sent(l){ // 표 한 줄·목록 한 줄을 문장으로
+  l=l.replace(/\s*근거\s*/g,' ').replace(/\s+/g,' ').trim();
+  const p=l.split(' → ');if(p.length>=2)l=p[0]+': '+p.slice(1).join(', ');
+  if(l.length>120){const cut=l.slice(0,120).search(/[.요다](?=\s)[^.요다]*$/);l=cut>40?l.slice(0,cut+1):l.slice(0,118)+'…'}
+  if(!/[.!?…요다]$/.test(l))l+='.';return l;
+}
+function rankLines(c){
+  const ts=search.last||[];
+  const r=c.lines.map(l=>{const low=l.toLowerCase();let sc=0;ts.forEach(x=>{for(let L=x.t.length;L>=Math.min(2,x.t.length);L--){if(low.includes(x.t.slice(0,L).toLowerCase())){sc+=x.w*L*Math.log(1+chunks.length/df(x.t.slice(0,L)));break}}});return [sc-l.length/400,l]}).sort((a,b)=>b[0]-a[0]);
+  return r.filter((x,i)=>i===0||x[0]>r[0][0]*.45).map(x=>x[1]);
+}
+function label(l){l=l.replace(/\s*근거/g,'');const m=l.split(/ → |: |, |\. | — |\(|。/)[0].trim();return m.length>16?m.slice(0,15)+'…':m}
+function why(c,used){ // 보러 가면 뭐가 더 있는지
+  const rest=c.lines.filter(l=>!used.includes(l)).map(l=>{const k=(c.keys||{})[l];return k&&k.length<=18?k:label(l)}).filter((v,i,a)=>v.length>1&&a.indexOf(v)===i);
+  const head='「'+(c.head||c.page).replace(/^\d+\.\s*/,'')+'」';
+  if(!rest.length)return head+'에서 이 답의 근거와 예외까지 확인할 수 있어요.';
+  return head+'에 '+rest.slice(0,3).join(' · ')+(rest.length>3?' 등 '+rest.length+'가지':'')+'가 더 정리돼 있어요. 실제로 할 땐 여기서 확인하세요.';
+}
+function answerCard(box,ansText,c,reason,others,steps,skip){
+  const card=el('div','ans-card'),a=el('div','answer'),m=String(ansText).trim().match(/^([\s\S]+?[요다]\.)\s+([\s\S]+)$/);
+  const p1=el('p','a1'),p2=el('p','a2');fmt(p1,m?m[1]:String(ansText));a.appendChild(p1);if(m){fmt(p2,m[2]);a.appendChild(p2)}card.appendChild(a);
+  if(steps&&steps.length){const w=el('div','how');w.appendChild(el('b','how-t','이렇게 따라 해 보세요'));const ol=el('ol','hol');steps.forEach(x=>ol.appendChild(el('li',null,x)));w.appendChild(ol);card.appendChild(w)}
+  const f=flat(ansText+(steps||[]).join(' ')),ts=TERMS.filter(t=>t.name!==skip&&t.names.some(n=>f.includes(flat(n)))).slice(0,4);
+  if(ts.length){const d=el('details','terms');d.appendChild(el('summary',null,'낯선 말 풀이: '+ts.map(t=>t.name).join(', ')));const dl=el('dl');ts.forEach(t=>dl.append(el('dt',null,t.name),el('dd',null,t.d)));d.appendChild(dl);card.appendChild(d)}
+  if(c){const g=el('a','gobox');g.href=link(c);const tx=el('span');tx.append(el('small',null,c.page.replace(/\s*[—(].*$/,'')),reason);
+    g.append(tx,el('b',null,'보러 가기'));card.appendChild(g)}
+  if(others&&others.length){const o=el('div','alt');o.append(el('span',null,'이게 아니면'));others.forEach(x=>{const l=el('a',null,(x.head||x.page).replace(/^\d+\.\s*/,''));l.href=link(x);o.appendChild(l)});card.appendChild(o)}
+  box.appendChild(card);return a;
+}
+// 자주 묻는 질문은 사람이 쓴 두 문장 답
+// k: 모두 들어 있어야 하는 말(|는 둘 중 하나), s: 따라 하는 순서
+const S_UP=['지금 판매가·참고가·옵션가를 적어 두기','모니터링 기간 첫날을 QSM 공지에서 확인','그 전날까지 한 번에 올리기','기간 중에는 타임세일도 지우지 않기'];
+const S_SETTLE=['상품을 보낸 뒤 배송관리에서 송장번호 입력','「배송완료」로 바뀌면 그날부터 5·10·15일 세기','그다음 첫 수요일에 정산관리 → 판매자 Q Account 확인'];
+const S_SHIP=['상품을 먼저 실제로 보내기','배송/취소/미수취 → 배송관리 → 「배송 준비」 숫자 누르기','주문 더블클릭 → 「발송 처리(일괄 발송)」 탭','택배사 고르고 송장번호 입력 → 「발송 확인」'];
+const S_AFTER=['정산관리 → 판매진행내역에서 행사 때 판매가 확인','다음 행사 스킴의 판매가·참고가 확인','다음 모니터링 기간 전에 QSM에서 한 번에 바꾸기'];
+const S_NET=['지금 화면을 캡처하고 더 바꾸지 않기','무엇을·언제·어떤 상품인지 바로 알리기','원래 값으로 되돌리기','안 되면 QSM 「Qoo10에 문의하기」'];
+const S_TS=['판매가 계산기에 판매가와 하한가 넣기','행사 쿠폰 %와 샵쿠폰 조건 넣기','「타임세일로 녹일 수 있는 금액」 보기','프로모션 → 「타임세일 & 데일리딜 할인 설정」에서 등록'];
+const A_TS='하한가까지 남은 금액만큼 할인할 수 있고, 판매가 계산기에 넣으면 바로 나와요. 할인은 판매가의 1% 이상이어야 등록되고, 쿠폰까지 뺀 최종가가 하한가 아래로 내려가면 안 돼요.';
+const A_SHIP='주문은 보통 입금일부터 3영업일 안에 보내고 송장번호를 넣어야 해요. 늦으면 배송지연 패널티로 프로모션이나 판매가 제한될 수 있어요.';
+const A_END='행사가 끝나면 판매가·참고가를 다음 행사 스킴에 맞게 다시 올려요. 다음 행사의 가격 모니터링 기간이 시작되기 전에 끝내야 해요.';
+const CUR=[
+ {k:['타임세일','하한|녹'],a:A_TS,s:S_TS,p:'price',h:null,w:'샵쿠폰 조건까지 넣어 볼 수 있는 계산기가 있어요.'},
+ {k:['타임세일|데일리딜','신청|등록|거는|걸어|설정|방법'],a:'타임세일은 프로모션 → 「타임세일 & 데일리딜 할인 설정」에서 걸어요. 할인은 판매가의 1% 이상이어야 하고, 그 상품의 모든 옵션에 같이 적용돼요.',s:S_TS,p:'price',h:'규칙 3',w:'최소 할인액과 1인 1개 제한 같은 주의점이 있어요.'},
+ {k:['참고가'],a:'참고가는 행사 스킴에 정해진 대로 넣어요. 스킴에 없으면 지난 메가와리 참고가와 같게 두고, 그것도 없거나 판매가보다 낮으면 판매가 × 1.3으로 넣어요.',s:['행사 스킴에 참고가가 있는지 보기','없으면 지난 메가와리 때 참고가 찾기','그것도 없으면 판매가 × 1.3 계산 (예: 2,000엔 → 2,600엔)','참고가가 판매가보다 높은지 확인하고 저장'],p:'price',h:'규칙 1',w:'판매가를 넣으면 참고가와 최종 체감가가 같이 나오는 계산기가 있어요.'},
+ {k:['가격','올'],a:'가격은 행사 시작 1~2주 전의 7일(가격 모니터링 기간)이 시작되기 전에만 올릴 수 있어요. 그 뒤에 올리면 그 상품은 행사에서 바로 빠지고 다시 못 들어가요.',s:S_UP,p:'price',h:'규칙 2',w:'타임세일을 지우거나 옵션가를 올리는 것도 인상으로 잡히는 이유가 있어요.'},
+ {k:['옵션'],a:'옵션 추가금은 판매가의 −50% ~ +50% 안에서만 넣을 수 있어요. 제일 싼 구성을 대표가로 두고 나머지를 플러스 옵션으로 짜면 행사 때 관리가 쉬워요.',s:['판매가의 절반 계산 (예: 2,000엔이면 ±1,000엔)','제일 싼 구성을 판매가로 정하기','나머지는 차액만큼 + 옵션가 넣기','옵션 이름을 고쳤다면 재고·옵션가 다시 넣기'],p:'price',h:'규칙 4',w:'옵션가를 올리면 가격 인상으로 잡히는 규칙까지 있어요.'},
+ {k:['쿠폰','기준|문턱|조건'],a:'샵쿠폰 조건 금액은 메가와리 20% 같은 행사 쿠폰이 빠진 뒤 금액으로 판단해요. 몇 엔 이상·몇 % 할인인지는 행사마다 다르니 그때 스킴표대로 넣고, 최소금액이 없으면 1엔으로 넣어요.',s:['판매가에서 타임세일 할인 빼기','남은 금액에서 메가와리 20% 빼기 (예: 2,000엔 → 1,600엔)','그 금액이 샵쿠폰 최소금액보다 높은지 보기'],p:'price',h:'규칙 5',w:'쿠폰마다 어떤 가격에 붙는지 순서가 정리돼 있어요.'},
+ {k:['쿠폰','만들|만드|발행|등록|어디'],a:'행사용 샵쿠폰은 QSM 혜택관리 → 「단골고객 쿠폰」에서 만들어요. 조건과 할인율은 행사 스킴표대로 넣고, 만든 뒤 장바구니에서 실제로 적용되는지 꼭 확인해요.',s:['혜택관리 → 「단골고객 쿠폰」 열기','스킴표의 최소금액·할인율·기간 넣기','적용 시작 시각 확인','상품 하나를 장바구니에 담아 적용 테스트'],p:'price',h:'규칙 5',w:'쿠폰마다 어떤 가격에 붙는지 순서가 정리돼 있어요.'},
+ {k:['쿠폰','적용|안 돼|안돼|안 되|안되'],a:'다운로드는 되는데 장바구니에서 안 되면, 겹치는 다른 쿠폰이 있는지부터 봐요. 새로 만든 쿠폰은 적용 시작 시각이 뒤로 잡혀 있을 수 있으니 그것도 확인해요.',s:['쿠폰의 적용 시작 시각 보기','같은 기간에 겹치는 쿠폰 정리','상품 하나만 담아 다시 테스트','행사 쿠폰을 뺀 금액이 최소금액을 넘는지 확인'],p:'mistakes',h:'실제로',w:'쿠폰 말고도 자주 나는 실수와 대처법이 표로 있어요.'},
+ {k:['딱지'],a:'20% 딱지가 안 붙으면 그 상품의 구매 이력부터 확인해요. 최근 약 3개월 주문 이력이 없으면 신청했어도 첫 쿠폰 기간에는 안 붙고, 다음 쿠폰 발행일부터 붙을 수 있어요.',s:['배송관리 「배송중/배송완료」 탭에서 상품 주문 이력 찾기','제외 상품으로 처리돼 있지 않은지 보기','공동구매가 걸려 있으면 해제하기','모니터링 기간에 가격을 올리지 않았는지 보기'],p:'megawari',h:'20% 딱지',w:'딱지가 빠지는 원인이 모두 정리돼 있어요.'},
+ {k:['메가와리','신청'],a:'메가와리는 QSM 프로모션 → 「메가할인 프로모션」에서 신청해요. 저장한 뒤 「신청완료」로 바뀌었는지 꼭 확인하고, 신청 기간을 놓치면 그 회차는 참가할 수 없어요.',s:['프로모션 → 「메가할인 프로모션」 열기','「신청」과 「동의」에 체크','저장 누르기','「신청완료」로 바뀐 화면 캡처'],p:'megawari',h:'메가와리·메가포 일정',w:'신청 마감까지 끝내야 할 다른 일도 날짜순으로 있어요.'},
+ {k:['메가포','신청'],a:'메가포는 QSM 프로모션 → 「MEGA POINT 프로모션」에서 신청해요. 매월 열리고, 가격 모니터링 기간에 가격을 올리면 그 회차에서 빠져요.',s:['프로모션 → 「MEGA POINT 프로모션」 열기','「신청」과 「동의」에 체크','저장 누르기','「가격설정 가이드라인 미준수 상품」에 내 상품이 없는지 보기'],p:'megawari',h:'메가와리·메가포 일정',w:'메가와리와 메가포의 차이가 표로 있어요.'},
+ {k:['한 달 전|한달 전|준비'],a:'행사 한 달 전부터는 신청, 제외 상품 처리, 공동구매 해제, 판매 상태 확인을 끝내요. 시작 1~2주 전 7일은 가격 모니터링 기간이라 그 전에 가격을 다 정해 둬야 해요.',s:['메가와리 신청하고 「신청완료」 확인','이익이 적어 뺄 상품을 제외 처리','공동구매 해제, 상품이 「販売可能(판매 가능)」인지 확인','모니터링 기간 전에 판매가·참고가 끝내기','광고와 샵쿠폰 미리 걸기'],p:'megawari',h:'D-역산',w:'석 달 전부터 끝난 뒤까지 날짜별 할 일 표가 있어요.'},
+ {k:['메가포'],g:1,a:'메가포는 매월 열리는 포인트 환원 행사이고, 메가와리는 연 4회 열리는 20% 쿠폰 행사예요. 둘 다 미리 신청해야 하고, 신청은 QSM 프로모션 메뉴에서 해요.',p:'megawari',h:'메가와리·메가포 일정',w:'두 행사의 혜택·수수료·신청 메뉴가 표로 비교돼 있어요.'},
+ {k:['메가와리'],g:1,a:'메가와리는 큐텐에서 연 4회 열리는 가장 큰 세일로, 손님에게 20% 쿠폰이 나가요. 할인은 큐텐과 판매자가 같이 부담하고, 미리 신청한 상품만 참가할 수 있어요.',s:['다음 행사 날짜를 QSM 공지에서 확인','신청 마감일과 가격 모니터링 기간 적어 두기','프로모션 → 「메가할인 프로모션」에서 신청'],p:'megawari',h:'D-역산',w:'석 달 전부터 끝난 뒤까지 날짜별 할 일 표가 있어요.'},
+ {k:['플러스|키워드 광고','주의|조심|실수'],a:'플러스 전시 입찰가는 원화가 아니라 엔이에요. 그리고 한 키워드에 내 상품이 여러 개 걸리면 서로 경쟁해서 광고비가 새요.',s:['입찰 칸 숫자가 엔인지 한 번 더 보기','17:50 전에 입찰 끝내기','등록한 뒤 그 키워드로 다시 검색','상품코드가 하나만 걸렸는지 확인'],p:'inapp',h:'놓치기',w:'입찰을 여러 개 취소할 때 조심할 점도 있어요.'},
+ {k:['입찰','취소|수정'],a:'입찰을 고칠 때는 플러스 전시 목록에서 그 행을 더블클릭해요. 여러 개를 취소할 때는 하나 취소할 때마다 목록을 다시 검색해야 엉뚱한 키워드를 지우지 않아요.',s:['프로모션 → 플러스 전시 열기','고칠 키워드 행 더블클릭','금액을 엔으로 고치거나 취소','다시 검색해서 바뀐 것만 바뀌었는지 확인'],p:'inapp',h:'놓치기',w:'엔·원 헷갈림 같은 다른 주의점도 있어요.'},
+ {k:['입찰'],a:'플러스 전시(키워드 광고) 입찰은 당일 17:50에 마감돼요. 낙찰되면 18:00부터 다음 날 18:00까지 나오고, 입찰가는 원화가 아니라 엔이에요.',s:['프로모션 → 플러스 전시 열기','키워드를 검색해 시작가 확인','17:50 전에 엔으로 입찰','등록한 뒤 그 키워드로 다시 검색해 확인'],p:'inapp',h:'놓치기',w:'입찰 수정·취소 방법과 주의점이 있어요.'},
+ {k:['인앱'],a:'인앱 광고는 큐텐 사이트와 앱 안에서 돌리는 광고(플러스 전시·파워랭크업·Mega AD 등)를 부르는 말이에요. 인스타그램이나 X 같은 바깥 광고와 구분하고, 광고비는 Qcash라는 충전금으로 내요.',p:'inapp',h:null,w:'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'},
+ {k:['발송|송장','방법|어떻게|처리|넣'],a:'상품을 먼저 실제로 보낸 다음, 배송관리에서 송장번호를 넣으면 발송처리가 끝나요. 보내기 전에 발송처리부터 하면 판매나 정산이 멈출 수 있어요.',s:S_SHIP,p:'orders',h:'발송하는 법',w:'발송부터 정산까지 이어지는 순서가 있어요.'},
+ {k:['며칠|몇 일|몇일','주문|발송|보내|배송'],a:A_SHIP,s:S_SHIP,p:'orders',h:'발송하는 법',w:'발송부터 정산까지 이어지는 순서가 있어요.'},
+ {k:['주문|발송|배송','보내|기한'],a:A_SHIP,s:S_SHIP,p:'orders',h:'발송하는 법',w:'발송부터 정산까지 이어지는 순서가 있어요.'},
+ {k:['캔슬율|취소율'],a:'판매자 사정 캔슬율이 10%를 넘으면 메가와리 참가가 제한되고, 15%를 넘으면 등록 상품이 500개로 제한돼요. 2분기 연속이면 계정이 제한되니, 재고 없는 상품은 지우지 말고 재고를 0으로 두세요.',s:['품절될 상품의 재고를 0으로 바꾸기','이미 들어온 주문은 고객에게 쪽지로 먼저 안내','배송관리 「취소처리」에서 사유 선택'],p:'orders',h:'취소',w:'고객 사정과 판매자 사정일 때 순서가 나뉘어 있어요.'},
+ {k:['캔슬|취소'],a:'고객이 요청한 취소는 취소/반품/미수취의 「취소요청」 숫자를 눌러 처리해요. 품절처럼 판매자 사정이면 배송관리에서 처리하고, 이 경우 캔슬율에 잡혀요.',s:['취소/반품/미수취 → 「취소요청」 숫자 누르기','주문 더블클릭 → 사유 확인','「취소처리」 누르기'],p:'orders',h:'취소',w:'고객 사정과 판매자 사정일 때 순서가 나뉘어 있어요.'},
+ {k:['배송|발송|주문','늦|지연|밀리|밀렸'],a:'발송가능일을 넘기면 배송지연이 되고, 프로모션이나 판매가 제한될 수 있어요. 늦을 것 같으면 고객에게 먼저 알리고, 실제로 보낸 뒤 바로 송장번호를 넣으세요.',s:['배송관리에서 「배송지연」 숫자 누르기','늦는 주문의 고객에게 쪽지로 먼저 안내','상품을 보내고 바로 송장번호 입력','품절이면 「취소처리」로 취소 (캔슬율에 잡혀요)'],p:'orders',h:'발송하는 법',w:'발송부터 정산까지 이어지는 순서가 있어요.'},
+ {k:['고객|손님','문의|답변'],a:'고객 문의는 QSM 문의/기타 → 고객 문의관리에서 답해요. 「처리 완료」로 바꾸면 되돌릴 수 없으니, 답을 다 보낸 뒤에 누르세요.',s:['문의/기타 → 「고객 문의관리」 열기','문의 더블클릭','오른쪽 「답변」에 내용 쓰고 보내기'],p:'orders',h:'고객 문의',w:'리뷰를 보는 메뉴도 같이 있어요.'},
+ {k:['리뷰','삭제|지우|지울|없애'],a:'판매자가 리뷰를 직접 지울 수는 없어요. 대신 문의/기타 → 리뷰조회/댓글관리에서 댓글로 답할 수 있어요.',s:['문의/기타 → 「리뷰조회/댓글관리」 열기','기간이나 상품으로 검색','리뷰를 골라 댓글 쓰기'],p:'orders',h:'고객 문의',w:'고객 문의에 답하는 순서도 있어요.'},
+ {k:['광고','성과|전환|roas|효율|클릭'],get a(){return PERF},get s(){return S_PERF},p:'inapp',h:'성과는 어디서',w:'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'},
+ {k:['반품|교환|환불'],a:'반품은 취소/반품/미수취에서 요청을 승인하고, 상품이 돌아온 뒤 환불해요. 요청이 오면 24시간 안에 답해야 하고, 클레임이 쌓이면 정산이 진행되지 않아요.',s:['「반품 신청」 숫자 → 더블클릭 → 사유 확인','「반품 요청 접수/승인」 누르기','돌아온 상품 상태 확인','「수거 완료/전액 환불」 누르기'],p:'orders',h:'반품',w:'반품 신청 기한과 문의 답변 방법도 같이 있어요.'},
+ {k:['리뷰'],a:'리뷰는 QSM 문의/기타 → 리뷰조회/댓글관리에서 보고 댓글을 달아요. 판매자가 리뷰를 직접 지울 수는 없어요.',s:['문의/기타 → 「리뷰조회/댓글관리」 열기','기간이나 상품으로 검색','리뷰를 골라 댓글 쓰기'],p:'orders',h:'고객 문의',w:'고객 문의에 답하는 순서도 있어요.'},
+ {k:['출금'],a:'정산금은 Q Account에 쌓이고, 정해 둔 주기의 수요일에 통장으로 나가요. 주기는 7일마다·14일마다·매월 마지막 수요일 중에 고르고, 출금할 때마다 수수료 150엔이 들어요.',s:['정산관리 → 판매자 Q Account에서 잔액 확인','기본정보 → 나의정보 → 정산정보에서 주기와 계좌 확인'],p:'orders',h:'정산',w:'샵 등급마다 정산일이 어떻게 다른지 예시가 있어요.'},
+ {k:['수수료'],a:'판매수수료는 팔렸을 때만 카테고리에 따라 6~10%를 내고, 뷰티는 10%예요. 메가와리 대상 주문은 1%가 더 붙고, 출금 계좌나 출고지가 일본 밖이면 2%가 더 붙어요.',p:'orders',h:'수수료',w:'어떤 때 추가 수수료가 붙는지 정리돼 있어요.'},
+ {k:['정산','어디|내역|금액|확인'],a:'정산 금액은 정산관리 → 판매진행내역에서 검색 조건을 「정산일」로 바꿔서 봐요. 실제로 들어온 돈과 잔액은 정산관리 → 판매자 Q Account에 있어요.',s:['정산관리 → 판매진행내역 열기','검색 조건을 「정산일」로 바꾸기','기간을 고르고 검색 (한 번에 최대 6개월)'],p:'orders',h:'정산',w:'샵 등급마다 정산일이 어떻게 다른지 예시가 있어요.'},
+ {k:['정산'],a:'정산은 배송완료일이 기준이고, 샵 등급에 따라 5·10·15일이 지난 뒤 첫 수요일에 Q Account로 들어와요. 송장번호를 넣는 발송처리를 안 하면 배송완료가 안 돼서 정산도 안 돼요.',s:S_SETTLE,p:'orders',h:'정산',w:'샵 등급마다 정산일이 어떻게 다른지 예시가 있어요.'},
+ {k:['매출'],a:'어제 매출은 QSM의 Analytics → 거래현황에서 거래금액과 거래량으로 봐요. 결제일 기준으로 정확히 보려면 정산관리 → 판매진행내역에서 구매자 결제일을 어제로 검색해요.',s:['QSM 왼쪽 메뉴에서 Analytics 누르기 (새 창)','「거래현황」 누르기','날짜를 어제로 바꾸기'],p:'where',h:null,w:'유입·전환·광고 성과까지 어디서 보는지 표로 있어요.'},
+ {k:['문의'],a:'큐텐에 물어볼 때는 QSM 문의/기타 → 「큐텐에 문의하기」로 가요. 급하면 화면 오른쪽 아래 CHAT(9:30~12:00)을 쓸 수 있고, 한국어로 물어봐도 돼요.',s:['QSM 문의/기타 → 「큐텐에 문의하기」','상품번호나 주문번호를 같이 적기','답변은 같은 메뉴에서 확인'],p:'orders',h:'고객 문의',w:'고객이 보낸 문의에 답하는 순서도 있어요.'},
+ {k:['끝나|종료|끝난'],a:A_END,s:S_AFTER,p:'megawari',h:'D-역산',w:'끝난 뒤 한 달 동안 할 분석·쿠폰·정산 확인까지 있어요.'},
+ {k:['샵소재|샵 소재|커버|배너'],a:'셀러샵 맨 위 커버는 모바일 750 × 180, PC 980 × 150 크기로 만들어요. 기기에 따라 가장자리가 잘릴 수 있으니 글자는 가운데에 두세요.',s:['모바일용과 PC용을 따로 만들기','기본정보 → 셀러샵 관리에서 이미지 바꾸기','아래 「저장」 누르기','PC 브라우저와 큐텐 앱에서 둘 다 확인'],p:'shop',h:'사이즈',w:'로고·배너·상세 이미지까지 자리별 사이즈 표가 있어요.'},
+ {k:['사이즈|크기'],a:'셀러샵 커버는 모바일 750 × 180, PC 980 × 150이고 로고는 220 × 220이에요. 상품 대표 이미지는 800 × 800을 권장하고, 최소 600 × 600이에요.',p:'shop',h:'사이즈',w:'배너와 상세 이미지까지 자리별 사이즈 표가 있어요.'},
+ {k:['스페셜'],a:'Q스페셜은 여러 상품을 묶어 보여 주는 특집 페이지로, 프로모션 → 「Qspecial Studio」에서 만들어요. 최대 3개월 걸 수 있고, 셀러샵 메인의 Q스페셜 자리는 모바일에서만 보여요.',s:['프로모션 → 「Qspecial Studio」 열기','제목·설명·배너와 상품 넣기','게재 기간 정하기 (최대 3개월)','셀러샵 관리 → 메인에 걸고 큐텐 앱에서 확인'],p:'shop',h:'큐스페셜',w:'만들기부터 샵 메인에 거는 것까지 순서대로 있어요.'},
+ {k:['모바일|pc'],a:'Q스페셜 자리와 샵 소개는 모바일에서만, 스토어 메뉴바와 추천 검색어는 PC에서만 보여요. 큐텐은 대부분 앱으로 들어오니 모바일부터 챙기세요.',s:['큐텐 앱으로 내 샵 열어 보기','PC 브라우저로 같은 샵 열어 보기','글자가 잘리지 않았는지 비교'],p:'shop',h:'PC에만',w:'어느 자리가 어디서 보이는지 표로 있어요.'},
+ {k:['실수|잘못'],a:'더 바꾸지 말고 지금 화면부터 캡처하세요. 가격 인상처럼 되돌릴 수 없는 실수도 있어서, 무엇을 언제 바꿨는지 남겨 두는 게 먼저예요.',s:S_NET,p:'mistakes',h:'실수 직후',w:'실수마다 어떤 결과가 생기고 어떻게 하면 되는지 표로 있어요.'},
+ {k:['처음|뭐부터|초보|시작'],a:'첫날은 아무것도 고치지 말고 QSM 메뉴를 둘러보기만 하세요. 어제 매출, 돌고 있는 광고, 다음 행사 날짜 세 가지만 찾아보면 충분해요.',s:['QSM 왼쪽 메뉴 10개 눌러 보기','Analytics → 거래현황에서 어제 매출 찾기','프로모션 → 광고 현황 보기','다음 행사 날짜 적어 두기'],p:'day1',h:null,w:'첫날 할 일 7가지가 메뉴 설명과 함께 있어요.'}];
+// 광고는 같은 이름이라도 무엇을 묻는지(성과·노출 위치·신청·비용·시기)에 따라 답이 달라요
+const ASKS={perf:/성과|전환|매출|roas|효과/i,show:/노출|보여|보이|위치|게재|뜨|떠|나와|나오|나타/,apply:/신청|등록|거는|걸어|걸려|세팅|설정|하는 ?법|방법/,cost:/얼마|비용|수수료|가격|금액|요금|엔이|돈|과금|단가/,when:/언제|며칠|기간|마감|시간/,where:/어디|어느/,what:/뭐예|뭐야|뭐에|무엇|뭔가|이란|란\?|설명/};
+const PERF='광고 성과는 QSM의 AD Analytics에서 봐요. 광고비·광고 매출·ROAS는 「요약」, 클릭과 구매 전환은 「유입/전환」, 광고 종류끼리 비교는 「ROAS 비교」 메뉴예요.';
+const S_PERF=['QSM 왼쪽 메뉴에서 AD Analytics 누르기 (새 창)','「요약」에서 광고비와 광고 매출 보기','「ROAS 비교」에서 잘 되는 광고 찾기','잘 안 되는 광고는 「유입/전환」에서 클릭은 있는지 보기'];
+const S_PR=['프로모션 → 파워 랭크업 열기','「パワーランクアップ申請(신청)」 탭에서 상품 검색','상품 체크하고 기간 고르기','오른쪽 아래 「申請(신청)」 → 확인'];
+const S_PLUS=['프로모션 → 플러스 전시 열기','키워드를 검색해 시작가 확인','17:50 전에 엔으로 입찰','등록한 뒤 그 키워드로 다시 검색해 확인'];
+const S_SEE=['큐텐 앱에서 내 상품 키워드로 검색','맨 위 플러스 전시 상품 아래를 보기','PC에서도 같은 키워드로 비교'];
+const ADS=[
+ {n:/파워 ?랭크 ?업|파워랭크/,p:'powerrank',
+  show:['검색 결과와 카테고리 페이지에서 플러스 전시(키워드 광고) 바로 아래, 일반 상품보다 위에 노출돼요. 파워랭크업끼리는 Q랭크포인트(주문수·리뷰·배송속도 등)가 높은 상품이 먼저 나오고, 모바일·앱에서는 화면 아래쪽에 보이는 경우가 많아요.','어디에','검색 결과가 위에서부터 어떤 순서로 나오는지 그림으로 볼 수 있어요.'],
+  cost:['파워랭크업은 기간으로만 내요: 2일 200엔, 7일 700엔, 최대 90일 9,000엔. 상품 1개 기준이고, 클릭이 늘어도 비용은 같아요.','얼마','클릭이 늘어도 비용이 같은 이유와 할인이 필요한지까지 있어요.'],
+  apply:['QSM 프로모션 → 파워 랭크업 → 「パワーランクアップ申請」 탭에서 상품을 검색해 체크하고, 기간을 고른 뒤 「申請」을 눌러요. 자동연장을 OFF로 두면 기간이 끝날 때 연장되지 않아요.','신청하는 법','신청 순서가 화면 경로대로 있어요.'],
+  when:['2일부터 90일까지 걸 수 있고, 신청한 날 바로 나와요. 예약은 45일 앞까지 되고, 주력 외 상품이나 메가와리 기간 추가 광고로 쓰기 좋아요.','언제 쓰나','어떤 상품에 쓰면 좋은지 키워드 광고와 비교해 놨어요.'],
+  base:['파워랭크업은 검색 결과·카테고리에서 플러스 전시 바로 아래, 일반 상품 위에 상품을 띄우는 정액제 광고예요. 비용은 2일 200엔, 7일 700엔, 최대 90일 9,000엔이고 클릭이 늘어도 같아요.','어디에','노출 위치, 비용, 쓰는 때, 신청 순서까지 한 페이지에 있어요.']},
+ {n:/플러스 ?전시|키워드 ?플러스|키워드 ?광고/,p:'inapp',
+  what:['플러스 전시(키워드 광고)는 고객이 특정 키워드로 검색했을 때 검색 결과 맨 위에 상품을 띄우는 입찰제 광고예요. 키워드당 10상품까지이고, 당일 17:50에 입찰을 마감해 18:00부터 24시간 나와요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'],
+  show:['고객이 그 키워드로 검색했을 때 검색 결과 맨 위에 노출돼요. 키워드 하나에 10상품까지만 나오고, 입찰 금액이 높은 순서로 뽑혀요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'],
+  cost:['정해진 가격이 아니라 입찰제이고, 키워드에 따라 하루 100엔부터 넣을 수 있어요. 클릭당 과금이 아니고 엔 단위라서, 원화 숫자를 그대로 넣지 않게 주의해요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'],
+  apply:['QSM 프로모션 → 플러스 전시에서 키워드를 검색해 시작가를 확인하고, 당일 17:50 전에 입찰해요. 등록한 뒤에는 그 키워드로 다시 검색해 내 상품코드가 하나만 걸렸는지 확인해요.','놓치기','입찰 수정·취소 방법과 엔·원 헷갈림 주의점이 있어요.'],
+  when:['입찰은 당일 17:50에 마감되고, 낙찰되면 18:00부터 다음 날 18:00까지 24시간 나와요. 행사 때는 인기 키워드 입찰가가 오르기 쉬우니 미리 확인해요.','놓치기','입찰 수정·취소 방법과 엔·원 헷갈림 주의점이 있어요.']},
+ {n:/스마트 ?세일즈/,p:'inapp',
+  show:['검색 결과의 플러스 전시 아래, 카테고리 페이지, 다른 샵 상품페이지 아래쪽 「こちらはどうですか？」 세 곳에 자동으로 노출돼요. 한 번에 검색 결과는 최대 8상품, 카테고리는 4상품, 다른 샵 상품페이지는 10상품까지예요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'],
+  cost:['팔렸을 때만 결제금액의 5~30%를 수수료로 내고, 비율은 직접 정해요. 광고를 통해 카트나 즐겨찾기에 담은 뒤 30일 안에 결제된 금액까지 수수료가 붙어요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'],
+  base:['스마트세일즈는 팔렸을 때만 결제금액의 5~30%를 수수료로 내는 광고예요. 검색 결과, 카테고리 페이지, 다른 샵 상품페이지 아래쪽에 자동으로 노출돼요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.']},
+ {n:/메가 ?ad|mega ?ad|메가와리 ?ad/i,p:'inapp',
+  show:['메가와리·메가포 기간에 큐텐 앱 위쪽 「今日のメガ割」(메가포 때는 「今日のメガポ」) 탭에 노출돼요. 그날 프레임을 산 상품들이 랜덤 순서로 나와요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'],
+  cost:['Mega AD는 상품 1개를 하루 거는 데 3,000엔이에요. 2023년 큐텐대학 글 기준이라 신청할 때 QSM 화면의 금액을 꼭 확인해요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'],
+  base:['Mega AD는 메가와리·메가포 기간에 큐텐 앱의 「今日のメガ割」「今日のメガポ」 탭에 상품을 띄우는 광고예요. 상품 1개에 하루 3,000엔(2023년 글 기준)이라 신청할 때 QSM 금액을 확인해요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.']},
+ {n:/타임 ?세일|데일리 ?딜|오늘의 ?특가/,p:'inapp',only:['show','perf'],
+  show:['타임세일은 큐텐 타임세일 코너에, 데일리딜은 「今日の特価(오늘의 특가)」 코너에 노출돼요. 할인만 설정하면 끝이 아니라, 코너에 띄우려면 유료 게재를 따로 신청해야 해요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.']},
+ {n:/인앱|광고/,p:'inapp',only:['show'],
+  show:['검색 결과는 플러스 전시 → 파워랭크업·스마트세일즈 → 일반 상품 순서로 노출돼요. 타임세일·데일리딜은 각 코너에, Mega AD는 행사 때 앱의 「今日のメガ割」 탭에 나와요.',null,'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.']}];
+function adAnswer(q){
+  const t=ADS.find(x=>x.n.test(q));if(!t)return null;
+  let k=Object.keys(ASKS).find(k=>ASKS[k].test(q)&&(k!=='where'||!t.only));
+  if(k==='where')k='show';
+  if(t.only&&!t.only.includes(k))return null;
+  if(k==='perf')return {a:PERF,s:S_PERF,p:'inapp',h:'성과는 어디서',w:'광고 종류마다 어디에 보이고 얼마인지 비교한 표가 있어요.'};
+  const v=t[k]||(!k||k==='what'?t.base:null);const st=t.p==='powerrank'?(k==='show'?S_SEE:k==='cost'?null:S_PR):t.n.test('플러스 전시')&&k!=='show'?S_PLUS:null;return v?{a:v[0],s:st,p:t.p,h:v[1],w:v[2]}:null}
+// 용어 사전에서 바로 답하기: 「○○가 뭐예요」
+const TERMS=[...document.querySelectorAll('#p-words .dict tr')].filter(r=>r.querySelector('td')).map(r=>{const d=r.cells[1].cloneNode(true);d.querySelectorAll('.src,.tag,a').forEach(x=>x.remove());
+  const name=clean(r.cells[0].textContent),names=name.replace(/[()]/g,'/').split(/[\/=]/).map(x=>x.trim()).filter(x=>x.length>1);
+  return {name:names[0],names,d:clean(d.textContent).replace(/\s*\.$/,'')}});
+const flat=x=>x.toLowerCase().replace(/[\s・·]/g,'');
+function termOf(q){const f=flat(q);let best=null,bl=0;TERMS.forEach(t=>t.names.forEach(n=>{const m=flat(n);if(f.includes(m)&&m.length>bl){bl=m.length;best=t}}));return best}
+const polite=x=>{if(/[요다]$/.test(x))return x+'.';const c=x.charCodeAt(x.length-1);return x+((x.endsWith('%')||(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28===0))?'예요.':'이에요.')};
+function termAnswer(q){if(!ASKS.what.test(q)&&!/뜻|의미/.test(q))return null;const t=termOf(q);if(!t)return null;
+  if(CUR.some(x=>x.p!=='words'&&x.k.length===1&&t.names.some(n=>x.k[0].split('|').some(w=>flat(n).includes(w))&&/메가와리|메가포|인앱|스페셜|정산|딱지/.test(n))))return null;
+  return {a:t.d.split(/\.\s+|\.$/).filter(Boolean).map(polite).join(' '),term:t.name,p:'words',h:null,w:'회의 때 자주 나오는 다른 말도 한 표에 모아 놨어요.'}}
+function curated(q){const ad=adAnswer(q);if(ad)return ad;const n=q.toLowerCase().replace(/\s+/g,' '),has=k=>{const m=k.split('|').filter(x=>n.includes(x));return m.length?Math.max(...m.map(x=>x.length)):0};
+  const tm=termAnswer(q);if(tm)return tm;
+  let best=null,bl=0;CUR.forEach(x=>{const l=x.k.map(has);if(l.every(Boolean)){const v=x.g?1:l.reduce((a,b)=>a+b,0)+x.k.length*3;if(v>bl||(x.g&&v===bl&&best.g&&x.k[0]==='메가포')){bl=v;best=x}}});return best}
+function chunkOf(x){return chunks.find(c=>c.pid===x.p&&(!x.h||(c.head||'').includes(x.h)))||chunks.find(c=>c.pid===x.p)}
+function renderHits(box,q,hits){
+  const cu=curated(q);if(cu){const c=chunkOf(cu);answerCard(box,cu.a,c,cu.w,hits.filter(x=>link(x)!==link(c)).filter((x,i,a)=>a.findIndex(y=>link(y)===link(x))===i).slice(0,2),cu.s,cu.term);return}
+  if(!hits.length){answerCard(box,'딱 맞는 답을 못 찾았어요. 다른 말로 물어보거나 아래 자주 묻는 질문을 눌러 보세요.');return}
+  const c=hits[0],ls=rankLines(c).slice(0,2),txt=ls.map(sent).join(' ');
+  const others=hits.slice(1).filter(x=>link(x)!==link(c)).filter((x,i,a)=>a.findIndex(y=>link(y)===link(x))===i).slice(0,2);
+  answerCard(box,txt,c,why(c,ls),others);
+}
+// 긴 페이지 맨 위에 「이 페이지에 있는 것」 (검색 색인을 만든 뒤에 넣기)
+pages.forEach(pg=>{const hs=[...pg.children].filter(x=>x.tagName==='H2'&&x.id);if(pg.id==='p-home'||hs.length<4)return;
+  const d=el('details','toc'),b=el('div');d.open=hs.length<=8;d.append(el('summary',null,'이 페이지에 있는 것 '+hs.length+'가지'),b);
+  hs.forEach(h=>{const a=el('a',null,h.textContent.trim());a.href='#'+pg.id.slice(2)+'/'+h.id;b.appendChild(a)});
+  const at=pg.querySelector(':scope>.lead')||pg.querySelector(':scope>h1');at.after(d)});
+// 첫 주 체크 — 이 브라우저에만 저장
+document.querySelectorAll('.todo').forEach(ul=>{const KEY='qoo10-week1';let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const pr=el('span','prog');ul.previousElementSibling.appendChild(pr);
+  const n=()=>{pr.textContent=ul.querySelectorAll('input:checked').length+' / '+ul.children.length};
+  [...ul.children].forEach((li,i)=>{const lb=el('label'),ip=el('input'),sp=el('span');ip.type='checkbox';ip.checked=!!sv[i];sp.append(...li.childNodes);lb.append(ip,sp);li.appendChild(lb);
+    ip.onchange=()=>{sv[i]=ip.checked;try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}n()}});n()});
+// 묻기
+let ask=null,busy=null;
+const btnAsk=document.getElementById('btnAsk');
+if(window.claude&&claude.use){claude.use('sample').then(s=>{if(s)ask=s}).catch(()=>{})}
+function fmt(e,text){
+  const esc=text.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  e.innerHTML=esc.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*/gm,'');
+}
+async function runAsk(box,q,hits){
+  if(busy)busy.abort();busy=new AbortController();
+  let ctxHits=hits.length>=3?hits:hits.concat(chunks.filter(c=>c.pid==='words'||c.pid==='day1').slice(0,3));
+  let ctx='',used=[];
+  for(const c of ctxHits.slice(0,8)){const piece='### ['+(used.length+1)+'] '+c.title+'\n'+c.raw.trim().slice(0,2600)+'\n\n';if(ctx.length+piece.length>16000)break;ctx+=piece;used.push(c)}
+  const card=box.querySelector('.ans-card'),st=el('div','refine','Claude가 노트를 다시 읽고 다듬는 중…');if(card)card.prepend(st);
+  const timer=setTimeout(()=>busy&&busy.abort(),30000);
+  const prompt='너는 큐텐(Qoo10 JP) 운영 선배다. 큐텐을 처음 맡은 사람의 질문에 아래 [노트]만 근거로 한국어로 답해라.\n'+
+   '- 답은 딱 두 문장. 첫 문장에 결론(숫자·메뉴 경로는 노트 그대로), 둘째 문장에 꼭 알아야 할 조건이나 주의점. 목록·제목·번호·괄호 근거 표시 금지.\n'+
+   '- 노트에 없으면 "노트에 없어요. QSM 도움말에서 확인하세요."라고만 써라.\n'+
+   '- 그다음 줄에 정확히 이 형식으로 한 줄: 보러가기: [노트번호] 그 노트에 가면 이 답 말고 무엇을 더 볼 수 있는지 구체적으로 한 문장(예: 계산 예시 표, 메뉴 경로 순서, 실제 사고 사례).\n\n[노트]\n'+ctx+'\n[질문]\n'+q;
+  const split=t=>{const m=t.split(/\n?\s*보러가기\s*[:：]/);return [m[0].trim(),m[1]||'']};
+  btnAsk.disabled=true;
+  try{
+    const r=await ask(prompt,{signal:busy.signal,cache:false,modelTier:'default',onText:()=>{}});
+    const [a,g]=split(r.text||'');const m=g.match(/\[(\d+)\]\s*(.+)/);
+    const c=m&&used[+m[1]-1]||hits[0];const reason=m?m[2].trim():(c?why(c,[]):'');
+    if(!a){st.remove();return}
+    box.textContent='';answerCard(box,a,c,reason,hits.filter(x=>x!==c).filter((x,i,arr)=>arr.findIndex(y=>link(y)===link(x))===i&&link(x)!==link(c)).slice(0,2));
+  }catch(err){
+    if(err&&err.code==='not_granted')ask=null;
+    st.remove();
+  }finally{clearTimeout(timer);btnAsk.disabled=false}
+}
+function go(box,q,withAsk){
+  q=q.trim();if(!q)return;box.textContent='';
+  if(box===R){const x=el('button','rclose','닫기 ✕');x.type='button';x.onclick=()=>R.classList.remove('open');box.appendChild(x);R.classList.add('open')}
+  const hits=search(q),list=el('div');box.appendChild(list);
+  renderHits(list,q,hits);if(withAsk&&ask&&!curated(q))runAsk(list,q,hits);
+}
+// 홈: 추천 질문 카드 (주제 탭)
+const QS={'가격':[['참고가 정하기','참고가는 판매가의 얼마로 해요?'],['가격 올리는 때','행사 전에 가격을 올려도 되는 때는?'],['옵션 추가금','옵션 추가금은 얼마까지 넣을 수 있어요?'],['쿠폰 문턱','샵쿠폰 조건 금액은 어떤 가격 기준이에요?']],
+ '행사':[['20% 딱지','메가와리 20% 딱지가 안 붙어요'],['메가와리 신청','메가와리 신청은 어디서 해요?'],['D-30 할 일','메가와리 한 달 전에는 뭘 해야 해요?'],['메가포','메가포는 메가와리랑 뭐가 달라요?']],
+ '광고':[['샵소재 사이즈','샵소재 사이즈가 어떻게 돼요?'],['파워랭크업','파워랭크업은 어디에 노출돼요?'],['광고 전환','광고 구매전환은 어디서 봐요?'],['키워드 입찰','키워드 광고 입찰 마감은 언제예요?']],
+ '주문·CS':[['발송 기한','주문은 며칠 안에 보내야 해요?'],['캔슬율','캔슬율이 높으면 어떻게 돼요?'],['정산','정산은 언제 들어와요?'],['큐텐에 문의','큐텐에 직접 문의하려면 어디로 가요?']]};
+const tabs=document.getElementById('tabs'),qcards=document.getElementById('qcards'),hq=document.getElementById('hq');
+// 게시판: 질문을 누르면 그 아래에 답이 댓글처럼 달린다
+function row(k,q){
+  const it=el('div','post'),b=el('button','post-q');b.type='button';b.setAttribute('aria-expanded','false');
+  b.append(el('span','post-c',ICON[k]+' '+k),el('span','post-t',q),el('i','post-v'));
+  const w=el('div','post-a'),inn=el('div'),rp=el('div','reply');w.appendChild(inn);inn.appendChild(rp);it.append(b,w);
+  b.onclick=()=>{const on=!it.classList.contains('open');
+    qcards.querySelectorAll('.post.open').forEach(x=>{if(x!==it){x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')}});
+    if(on&&!rp.firstChild){const face=document.querySelector('.hero .ava').cloneNode(true);face.setAttribute('class',face.getAttribute('class')+' face-s');face.setAttribute('alt','');
+      const box=el('div','reply-b');box.appendChild(el('b','reply-n','운영 도우미'));const body=el('div');box.appendChild(body);rp.append(face,box);go(body,q,!!ask)}
+    it.classList.toggle('open',on);b.setAttribute('aria-expanded',on);
+    if(on)setTimeout(()=>{if(b.getBoundingClientRect().top<70)window.scrollTo({top:scrollY+b.getBoundingClientRect().top-80,behavior:'smooth'})},330)};
+  return it;
+}
+function showTab(k,all){
+  [...tabs.children].forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});qcards.textContent='';
+  if(k!=='전체'){QS[k].forEach(([t,q])=>qcards.appendChild(row(k,q)));return}
+  const ks=Object.keys(QS),list=[];for(let i=0;i<4;i++)ks.forEach(x=>QS[x][i]&&list.push([x,QS[x][i][1]]));
+  list.slice(0,all?99:8).forEach(([x,q])=>qcards.appendChild(row(x,q)));
+  if(!all&&list.length>8){const m=el('button','more','질문 '+(list.length-8)+'개 더 보기');m.type='button';m.onclick=()=>{showTab(k,true);qcards.children[8].firstChild.focus()};qcards.appendChild(m)}
+}
+document.getElementById('askMe').onclick=()=>{hq.focus({preventScroll:true});document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'})};
+const ICON={'전체':'💬','가격':'💰','행사':'🎉','광고':'📣','주문·CS':'📦'};
+['전체',...Object.keys(QS)].forEach(k=>{const b=el('button');b.type='button';b.dataset.k=k;b.append(el('em',null,ICON[k]),k);b.onclick=()=>showTab(k);tabs.appendChild(b)});showTab('전체');
+const heroForm=document.getElementById('heroForm');
+heroForm.addEventListener('submit',e=>{e.preventDefault();go(HR,hq.value,!!ask);HR.scrollIntoView({behavior:'smooth',block:'nearest'})});
+hq.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();heroForm.requestSubmit()}});
+// 안쪽 페이지 바
+const qi=document.getElementById('q');
+document.getElementById('askForm').addEventListener('submit',e=>{e.preventDefault();go(R,qi.value,!!ask)});
+})();
+</script>
+</body>
+</html>
