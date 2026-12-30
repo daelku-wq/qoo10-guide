@@ -7,8 +7,18 @@
 <meta property="og:title" content="큐텐 운영, 무엇이든 물어보세요">
 <meta property="og:description" content="광고·가격·메가와리·정산까지. 막히는 걸 적으면 어디를 누르면 되는지 알려줘요">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://daelku-wq.github.io/qoo10-guide/">
+<meta property="og:site_name" content="큐텐 운영 가이드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://daelku-wq.github.io/qoo10-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="큐텐 운영, 무엇이든 물어보세요">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="https://daelku-wq.github.io/qoo10-guide/icon.png">
 <meta name="claude:search" content="큐텐(Qoo10 JP) 운영 가이드: 질문하면 답하는 검색, 운영 지도(시작·매일·매주·매월 메가포·분기 메가와리), 용어, QSM 어디서 보나, 판매가·참고가 계산기, 인앱 광고, 파워랭크업, 실수 대처법">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23456B4D'/%3E%3Ccircle cx='28' cy='28' r='13' fill='%23F9D5DF' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M38 38l12 12' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
@@ -581,12 +591,15 @@ body.menu.home nav{display:block}
 .ig{font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
 .ig:hover{text-decoration:underline}
 @media (max-width:820px){.ig{font-size:14px}.top{gap:10px}}
+.tag.qsm{white-space:nowrap;display:inline-block}
+.sugg{display:grid;gap:8px;margin-top:14px}.sugg button{font:inherit;font-size:var(--t-base);text-align:left;padding:12px 18px;min-height:46px;border-radius:24px!important;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.sugg button:hover,.sugg button:focus-visible{border-color:var(--acc);background:rgba(85,125,93,.1)}
+.nowg{grid-template-columns:repeat(3,1fr)!important}@media(max-width:720px){.nowg{grid-template-columns:repeat(2,1fr)!important}}
 </style>
 </head>
 <body>
 <header class="top"><a class="brand" href="#home" aria-label="처음으로"><b>큐텐 운영 가이드</b></a><a class="ig" href="https://www.instagram.com/daelliya/" target="_blank" rel="noopener">@daelliya</a><button id="menuBtn" aria-label="목차 열기" aria-expanded="false" aria-controls="nav">☰ 목차</button></header>
 <div class="wrap">
-<nav id="nav" aria-label="목차"><a class="nhome" href="#home/home-map" data-p="map">🗺️ 운영 지도</a><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng0"><i>🌱</i><span>처음 왔어요</span><small>3</small></button><div class="nb-w" id="ng0"><div><a href="#day1" data-p="day1">처음 하루에 할 일</a><a href="#words" data-p="words">용어 사전</a><a href="#where" data-p="where">어디서 보나</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng1"><i>📦</i><span>매일·매주</span><small>3</small></button><div class="nb-w" id="ng1"><div><a href="#orders" data-p="orders">주문·정산·CS</a><a href="#inapp" data-p="inapp">인앱 광고란?</a><a href="#powerrank" data-p="powerrank">파워랭크업</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng2"><i>🎉</i><span>행사 준비</span><small>3</small></button><div class="nb-w" id="ng2"><div><a href="#price" data-p="price">판매가·참고가 설정</a><a href="#megawari" data-p="megawari">메가와리·메가포 일정</a><a href="#shop" data-p="shop">샵소재 바꾸기</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng3"><i>🆘</i><span>급할 때</span><small>2</small></button><div class="nb-w" id="ng3"><div><a href="#mistakes" data-p="mistakes">실수했을 때</a><a href="#small" data-p="small">자잘한 숫자 모음</a></div></div></div></nav>
+<nav id="nav" aria-label="목차"><a class="nhome" href="#home/home-map" data-p="map">🗺️ 운영 지도</a><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng0"><i>🌱</i><span>처음 왔어요</span><small>4</small></button><div class="nb-w" id="ng0"><div><a href="#start" data-p="start">큐텐에 입점하기</a><a href="#day1" data-p="day1">처음 하루에 할 일</a><a href="#words" data-p="words">용어 사전</a><a href="#where" data-p="where">어디서 보나</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng1"><i>🛍️</i><span>상품·매출</span><small>2</small></button><div class="nb-w" id="ng1"><div><a href="#listing" data-p="listing">상품 등록·배송비</a><a href="#grow" data-p="grow">노출·리뷰·팔로워 늘리기</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng2"><i>📦</i><span>매일·매주</span><small>3</small></button><div class="nb-w" id="ng2"><div><a href="#orders" data-p="orders">주문·정산·CS</a><a href="#inapp" data-p="inapp">인앱 광고란?</a><a href="#powerrank" data-p="powerrank">파워랭크업</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng3"><i>🎉</i><span>행사 준비</span><small>3</small></button><div class="nb-w" id="ng3"><div><a href="#price" data-p="price">판매가·참고가 설정</a><a href="#megawari" data-p="megawari">메가와리·메가포 일정</a><a href="#shop" data-p="shop">샵소재 바꾸기</a></div></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="ng4"><i>🆘</i><span>급할 때</span><small>2</small></button><div class="nb-w" id="ng4"><div><a href="#mistakes" data-p="mistakes">실수했을 때</a><a href="#small" data-p="small">자잘한 숫자 모음</a></div></div></div></nav>
 <main id="main"><article class="page" id="p-home" data-title="큐텐 운영 도우미" hidden>
 <section class="hero">
 <div class="bubble">
@@ -602,15 +615,17 @@ body.menu.home nav{display:block}
 </div>
 <div id="heroResults" aria-live="polite"></div>
 <div class="now"><h2 class="pop-h" id="home-now">지금 어떤 상황이에요?</h2><div class="nowg">
+<a href="#start"><i>🏪</i><b>입점하고 싶어요</b><span>필요한 서류와 신청 순서</span></a>
 <a href="#day1"><i>🌱</i><b>오늘 처음 맡았어요</b><span>첫날 따라 할 7가지</span></a>
 <a href="#megawari"><i>📅</i><b>행사가 다가와요</b><span>언제 뭘 할지 날짜표</span></a>
+<a href="#grow"><i>📈</i><b>매출을 늘리고 싶어요</b><span>검색 노출·리뷰·팔로워</span></a>
 <a href="#where"><i>📊</i><b>숫자를 찾아야 해요</b><span>매출·광고비 보는 메뉴</span></a>
 <a href="#mistakes"><i>🆘</i><b>실수한 것 같아요</b><span>실수별 결과와 대처법</span></a>
 </div></div>
 <div class="pop"><h2 class="pop-h" id="home-pop">자주 묻는 질문</h2><p class="pop-s">질문을 누르면 바로 아래에 답이 달려요</p><div class="cats" id="tabs"></div><div class="board" id="qcards"></div><button type="button" class="askme" id="askMe">찾는 질문이 없어요. 직접 물어볼래요</button></div>
 </section>
 
-<section class="lib" id="lib"><div class="libhead"><h2 id="home-lib" class="giant">LIBRARY</h2><p>큐텐 운영에 필요한 걸 8권으로 묶었어요.<span class="hv"><br>표지에 마우스를 올리면 언제 보면 되는지 나와요.</span></p></div><div class="lgrid" id="lgrid"><div class="lc" style="--c:#E2C1C0;--t:#2B2326"><a class="chip" href="#day1"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>처음 시작</b><span class="sm">QT-01 · Start Here</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>큐텐을 처음 맡아서 어디부터 봐야 할지 모를 때</p><span class="open">처음 시작 열기 →</span></div></div></a><p class="ld"><span class="lt when">첫 주</span><span class="d">첫날 할 일, 용어, QSM 메뉴 지도</span><span class="t">큐텐을 처음 맡아서 어디부터 봐야 할지 모를 때</span></p><div class="incl"><a href="#day1">처음 하루에 할 일</a><a href="#words">용어 사전</a></div></div><div class="lc" style="--c:#8C9E92;--t:#2B2326"><a class="chip" href="#where"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>어디서 보나</b><span class="sm">QT-02 · Data &amp; Reports</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>보고서에 넣을 숫자가 QSM 어디에 있는지 찾을 때</p><span class="open">어디서 보나 열기 →</span></div></div></a><p class="ld"><span class="lt when">매일</span><span class="d">매출·유입·광고비를 어느 화면에서 보는지</span><span class="t">보고서에 넣을 숫자가 QSM 어디에 있는지 찾을 때</span></p></div><div class="lc" style="--c:#CB9580;--t:#2B2326"><a class="chip" href="#price"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>판매가격</b><span class="sm">QT-03 · Price &amp; Coupons</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>타임세일을 하한가에서 얼마나 녹일 수 있는지, 쿠폰이 어떻게 붙는지 볼 때</p><span class="open">판매가격 열기 →</span></div></div></a><p class="ld"><span class="lt when">행사 전</span><span class="d">가격 규칙 5개 + 하한가·샵쿠폰 계산기</span><span class="t">타임세일을 하한가에서 얼마나 녹일 수 있는지, 쿠폰이 어떻게 붙는지 볼 때</span></p></div><div class="lc" style="--c:#557D5D;--t:#FFFFFF"><a class="chip" href="#megawari"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>메가와리</b><span class="sm">QT-04 · Mega Sale</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>메가와리·메가포가 다가와서 언제 뭘 해야 할지 볼 때</p><span class="open">메가와리 열기 →</span></div></div></a><p class="ld"><span class="lt when">분기</span><span class="d">행사일부터 거꾸로 세는 할 일 표</span><span class="t">메가와리·메가포가 다가와서 언제 뭘 해야 할지 볼 때</span></p></div><div class="lc" style="--c:#C1A9AD;--t:#2B2326"><a class="chip" href="#inapp"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>광고</b><span class="sm">QT-05 · Ads · Qcash</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>광고를 걸거나 광고비·ROAS를 확인할 때</p><span class="open">광고 열기 →</span></div></div></a><p class="ld"><span class="lt when">매주</span><span class="d">인앱 광고, 파워랭크업, 성과 보는 곳</span><span class="t">광고를 걸거나 광고비·ROAS를 확인할 때</span></p><div class="incl"><a href="#inapp">인앱 광고란?</a><a href="#powerrank">파워랭크업</a></div></div><div class="lc" style="--c:#CCB97E;--t:#2B2326"><a class="chip" href="#shop"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>상품·샵소재</b><span class="sm">QT-06 · Listing &amp; Shop</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>상품·옵션을 올리거나 샵 커버·배너를 바꿀 때</p><span class="open">상품·샵소재 열기 →</span></div></div></a><p class="ld"><span class="lt when">수시로</span><span class="d">사이즈, Q스페셜, 등록 한도 숫자</span><span class="t">상품·옵션을 올리거나 샵 커버·배너를 바꿀 때</span></p><div class="incl"><a href="#shop">샵소재 바꾸기</a><a href="#small">자잘한 숫자 모음</a></div></div><div class="lc" style="--c:#884C5E;--t:#FFFFFF"><a class="chip" href="#orders"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>주문·CS</b><span class="sm">QT-07 · Orders &amp; CS</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>주문 처리·캔슬·고객 문의 답변이 필요할 때</p><span class="open">주문·CS 열기 →</span></div></div></a><p class="ld"><span class="lt when">매일</span><span class="d">발송, 캔슬, 반품, 정산 순서</span><span class="t">주문 처리·캔슬·고객 문의 답변이 필요할 때</span></p></div><div class="lc" style="--c:#6868AB;--t:#FFFFFF"><a class="chip" href="#mistakes"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>실수했을 때</b><span class="sm">QT-08 · SOS</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>가격·쿠폰·키워드를 잘못 건드린 것 같을 때 바로</p><span class="open">실수했을 때 열기 →</span></div></div></a><p class="ld"><span class="lt when">언제든</span><span class="d">되돌릴 수 없는 실수와 대처법</span><span class="t">가격·쿠폰·키워드를 잘못 건드린 것 같을 때 바로</span></p></div></div></section>
+<section class="lib" id="lib"><div class="libhead"><h2 id="home-lib" class="giant">LIBRARY</h2><p>큐텐 운영에 필요한 걸 8권으로 묶었어요.<span class="hv"><br>표지에 마우스를 올리면 언제 보면 되는지 나와요.</span></p></div><div class="lgrid" id="lgrid"><div class="lc" style="--c:#E2C1C0;--t:#2B2326"><a class="chip" href="#day1"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>처음 시작</b><span class="sm">QT-01 · Start Here</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>큐텐을 처음 맡아서 어디부터 봐야 할지 모를 때</p><span class="open">처음 시작 열기 →</span></div></div></a><p class="ld"><span class="lt when">첫 주</span><span class="d">입점 방법, 첫날 할 일, 용어</span><span class="t">큐텐을 처음 맡아서 어디부터 봐야 할지 모를 때</span></p><div class="incl"><a href="#start">큐텐에 입점하기</a><a href="#day1">처음 하루에 할 일</a><a href="#words">용어 사전</a></div></div><div class="lc" style="--c:#8C9E92;--t:#2B2326"><a class="chip" href="#where"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>어디서 보나</b><span class="sm">QT-02 · Data &amp; Reports</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>보고서에 넣을 숫자가 QSM 어디에 있는지 찾을 때</p><span class="open">어디서 보나 열기 →</span></div></div></a><p class="ld"><span class="lt when">매일</span><span class="d">매출·유입·광고비를 어느 화면에서 보는지</span><span class="t">보고서에 넣을 숫자가 QSM 어디에 있는지 찾을 때</span></p></div><div class="lc" style="--c:#CB9580;--t:#2B2326"><a class="chip" href="#price"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>판매가격</b><span class="sm">QT-03 · Price &amp; Coupons</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>타임세일을 하한가에서 얼마나 녹일 수 있는지, 쿠폰이 어떻게 붙는지 볼 때</p><span class="open">판매가격 열기 →</span></div></div></a><p class="ld"><span class="lt when">행사 전</span><span class="d">가격 규칙 5개 + 하한가·샵쿠폰 계산기</span><span class="t">타임세일을 하한가에서 얼마나 녹일 수 있는지, 쿠폰이 어떻게 붙는지 볼 때</span></p></div><div class="lc" style="--c:#557D5D;--t:#FFFFFF"><a class="chip" href="#megawari"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>메가와리</b><span class="sm">QT-04 · Mega Sale</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>메가와리·메가포가 다가와서 언제 뭘 해야 할지 볼 때</p><span class="open">메가와리 열기 →</span></div></div></a><p class="ld"><span class="lt when">분기</span><span class="d">행사일부터 거꾸로 세는 할 일 표</span><span class="t">메가와리·메가포가 다가와서 언제 뭘 해야 할지 볼 때</span></p></div><div class="lc" style="--c:#C1A9AD;--t:#2B2326"><a class="chip" href="#inapp"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>광고</b><span class="sm">QT-05 · Ads · Qcash</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>광고를 걸거나 광고비·ROAS를 확인할 때</p><span class="open">광고 열기 →</span></div></div></a><p class="ld"><span class="lt when">매주</span><span class="d">인앱 광고, 파워랭크업, 성과 보는 곳</span><span class="t">광고를 걸거나 광고비·ROAS를 확인할 때</span></p><div class="incl"><a href="#inapp">인앱 광고란?</a><a href="#powerrank">파워랭크업</a></div></div><div class="lc" style="--c:#CCB97E;--t:#2B2326"><a class="chip" href="#shop"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>상품·샵소재</b><span class="sm">QT-06 · Listing &amp; Shop</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>상품·옵션을 올리거나 샵 커버·배너를 바꿀 때</p><span class="open">상품·샵소재 열기 →</span></div></div></a><p class="ld"><span class="lt when">수시로</span><span class="d">상품 등록, 노출·리뷰, 샵소재 사이즈</span><span class="t">상품·옵션을 올리거나 샵 커버·배너를 바꿀 때</span></p><div class="incl"><a href="#listing">상품 등록·배송비</a><a href="#grow">노출·리뷰·팔로워 늘리기</a><a href="#shop">샵소재 바꾸기</a><a href="#small">자잘한 숫자 모음</a></div></div><div class="lc" style="--c:#884C5E;--t:#FFFFFF"><a class="chip" href="#orders"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>주문·CS</b><span class="sm">QT-07 · Orders &amp; CS</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>주문 처리·캔슬·고객 문의 답변이 필요할 때</p><span class="open">주문·CS 열기 →</span></div></div></a><p class="ld"><span class="lt when">매일</span><span class="d">발송, 캔슬, 반품, 정산 순서</span><span class="t">주문 처리·캔슬·고객 문의 답변이 필요할 때</span></p></div><div class="lc" style="--c:#6868AB;--t:#FFFFFF"><a class="chip" href="#mistakes"><div class="inner"><div class="face front"><div class="sw"></div><div class="cl"><b>실수했을 때</b><span class="sm">QT-08 · SOS</span></div></div><div class="face back"><small>이럴 때 누르세요</small><p>가격·쿠폰·키워드를 잘못 건드린 것 같을 때 바로</p><span class="open">실수했을 때 열기 →</span></div></div></a><p class="ld"><span class="lt when">언제든</span><span class="d">되돌릴 수 없는 실수와 대처법</span><span class="t">가격·쿠폰·키워드를 잘못 건드린 것 같을 때 바로</span></p></div></div></section>
 <section class="map" id="map">
 <div class="maphead"><h2 id="home-map">큐텐 운영 지도</h2><p>운영을 맡으면 이 순서로 일이 돌아가요. 칸을 누르면 해당 설명으로 가요.</p></div>
 <div class="flow">
@@ -657,7 +672,115 @@ body.menu.home nav{display:block}
 <a class="sos" href="#mistakes"><b>실수했나요?</b><span>더 바꾸지 말고 캡처부터. 실수별 대처법 보기 →</span></a>
 <p class="legend"><a class="src" href="#home">근거</a> 큐텐대학 원문 &nbsp; <span class="tag qsm">QSM 도움말 n</span> QSM 안 도움말</p>
 </section>
-</article><article class="page" id="p-day1" data-title="처음 하루에 할 일" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>처음 하루에 할 일</h1><p class="lead">첫날은 고치지 말고 둘러보기만 하세요. 아래 7가지를 순서대로 해 보면 됩니다.</p>
+</article><article class="page" id="p-start" data-title="큐텐에 입점하기" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>큐텐에 입점하기</h1><p class="lead">아직 샵이 없다면 여기부터예요. 서류만 있으면 신청은 20분, 심사까지는 보통 2주 안팎이에요.</p>
+<h2 id="start-s1">먼저 알아둘 3가지</h2>
+<ul>
+<li><b>입점비·월 고정비는 없어요.</b> 팔렸을 때만 카테고리 판매수수료(6~10%)를 내요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a> <a class="src" href="https://article-university.qoo10.jp/entry/149" target="_blank" rel="noopener">근거</a></li>
+<li><b>사업자가 없어도 돼요.</b> 판매자 유형에 개인·개인사업자·법인이 있어요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a></li>
+<li><b>서류 이름과 통장 이름이 같아야 해요.</b> 다르면 승인이 거부될 수 있어요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a></li>
+</ul>
+<h2 id="start-s2">유형별 필요한 서류</h2>
+<table>
+<tr><th>판매자 유형</th><th>신분·사업자 서류</th><th>통장 사본</th></tr>
+<tr><td>개인</td><td>신분증 사본 (사진 있고 유효기간 안의 것)</td><td>신분증과 같은 이름의 통장</td></tr>
+<tr><td>개인사업자</td><td>사업자등록증 (일반·간이)</td><td>대표자 이름의 통장</td></tr>
+<tr><td>법인</td><td>법인 사업자등록증 + 법인번호</td><td>법인 이름의 통장</td></tr>
+</table>
+<p class="note">통장 사본은 은행명·예금주·계좌번호가 한 장에 보여야 해요. 이메일 주소와 문자를 받을 휴대폰도 준비하세요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a>. 한국 서류 기준이고, 일본 사업자는 서류가 달라요 <a class="src" href="https://article-university.qoo10.jp/entry/149" target="_blank" rel="noopener">근거</a>. 바뀔 수 있으니 신청 화면의 안내를 한 번 더 보세요.</p>
+<h2 id="start-s3">신청하는 순서</h2>
+<ol class="steps">
+<li><b>Qoo10 회원가입.</b> qoo10.jp 오른쪽 위 「Qoo10に出店」에서 가입하고, 메일로 온 인증 버튼을 눌러요 <a class="src" href="https://article-university.qoo10.jp/entry/149" target="_blank" rel="noopener">근거</a></li>
+<li><b>판매자 가입.</b> 「出店者登録」을 누르고 로그인한 뒤, 언어를 「한국어」로 바꿔요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a></li>
+<li><b>휴대폰 인증 → 판매자 유형 선택.</b> 개인·개인사업자·법인 중에 골라요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a></li>
+<li><b>판매자 정보 입력 → 약관 확인 → 「등록」</b> <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a></li>
+<li><b>QSM에서 서류 내기.</b> QSM에 로그인해 「출점서류제출」에서 판매자 정보·셀러샵 정보·정산 정보를 채우고 서류를 올려요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a></li>
+<li><b>심사 상태 보기.</b> 기본정보 → 나의 정보에서 볼 수 있어요 <a class="src" href="https://article-university.qoo10.jp/entry/100" target="_blank" rel="noopener">근거</a> <span class="tag qsm">QSM 도움말 6</span></li>
+</ol>
+<h2 id="start-s4">얼마나 걸려요</h2>
+<table>
+<tr><th>단계</th><th>걸리는 시간</th></tr>
+<tr><td>입점 등록</td><td>약 20분</td></tr>
+<tr><td>서류 확인</td><td>1~3영업일</td></tr>
+<tr><td>입점 심사</td><td>약 7영업일 (QSM 도움말에는 최대 14일)</td></tr>
+</table>
+<p class="note">심사 중에도 QSM에 들어가 상품을 미리 등록할 수 있어요. 다만 심사가 끝나야 사이트에 보이고 팔 수 있어요 <a class="src" href="https://article-university.qoo10.jp/entry/149" target="_blank" rel="noopener">근거</a> <span class="tag qsm">QSM 도움말 6</span></p>
+<h2 id="start-s5">입점하고 바로 알아둘 것</h2>
+<ul>
+<li>새로 입점한 분기에는 그 분기 메가와리에 못 나가요. 참가 여부를 지난 분기 실적으로 보기 때문이에요</li>
+<li>「개인」으로 입점하면 예약발송(4일 이상)을 쓸 때 권한 신청이 필요해요 <a class="src" href="https://article-university.qoo10.jp/entry/84" target="_blank" rel="noopener">근거</a></li>
+<li>다음은 <a href="#listing">상품 등록·배송비</a>로 가세요. 배송비를 먼저 만들어 두면 등록이 편해요</li>
+</ul>
+<div class="pager"><a class="pv" href="#home"><small>처음</small>운영 지도</a><a class="nx" href="#day1"><small>다음 단계</small>처음 하루에 할 일</a></div></article><article class="page" id="p-listing" data-title="상품 등록·배송비" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>상품 등록·배송비</h1><p class="lead">배송비를 먼저 만들고, 상품은 화면 위에서 아래로 채우면 돼요. 필수 칸 12개가 다 차면 등록할 수 있어요.</p>
+<h2 id="listing-s1">1. 배송비 먼저 만들기</h2>
+<ol class="steps">
+<li>QSM <b>상품관리 → 배송비 관리</b>에서 신규 배송비 설정을 열어요 <a class="src" href="https://article-university.qoo10.jp/entry/191" target="_blank" rel="noopener">근거</a></li>
+<li><b>배송비 종류</b>를 골라요: 유료 / 무료 / 조건부 무료(예: 1,000엔 이상 무료) <a class="src" href="https://article-university.qoo10.jp/entry/191" target="_blank" rel="noopener">근거</a></li>
+<li><b>배송 방식과 배송사</b>를 골라요. 추적되는 배송이면 배송완료가 제때 잡혀 정산도 빨라요</li>
+<li><b>금액</b>을 엔으로 넣고 저장해요. 조건부 무료면 기준 금액도 넣어요 <a class="src" href="https://article-university.qoo10.jp/entry/191" target="_blank" rel="noopener">근거</a></li>
+<li>상품을 등록하거나 수정할 때 <b>「배송비」 칸에서 방금 만든 것을 선택</b>해요 <a class="src" href="https://article-university.qoo10.jp/entry/191" target="_blank" rel="noopener">근거</a></li>
+</ol>
+<p class="note">만들기만 하면 상품에 적용되지 않아요. 5번까지 해야 끝이에요. 여러 상품을 한 번에 살 때 배송비를 어떻게 합칠지는 같은 화면의 「묶음 배송비 계산 방법」에서 골라요 <span class="tag qsm">QSM 도움말 86</span></p>
+<h2 id="listing-s2">2. 상품 등록하기</h2>
+<p><b>상품관리 → 상품 개별등록</b>을 열고 위에서부터 채워요 <a class="src" href="https://article-university.qoo10.jp/entry/85" target="_blank" rel="noopener">근거</a></p>
+<table>
+<tr><th>칸</th><th>이렇게 채워요</th></tr>
+<tr><td>카테고리</td><td>소분류까지 골라요. 고르면 판매수수료가 보여요 <a class="src" href="https://article-university.qoo10.jp/entry/85" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>브랜드</td><td>검색해서 선택. 없으면 「브랜드 없음」 <span class="tag qsm">QSM 도움말 50</span></td></tr>
+<tr><td>상품명</td><td>최대 100자. 앱 검색에는 앞 30자쯤만 보이니 중요한 말을 앞에 <a class="src" href="https://article-university.qoo10.jp/entry/85" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>판매가·재고</td><td>판매가는 세금 포함 엔. 재고가 0이면 검색에 안 나와요 <span class="tag qsm">QSM 도움말 53</span></td></tr>
+<tr><td>대표 이미지</td><td>800 × 800 권장, 최소 600 × 600 <span class="tag qsm">QSM 도움말 54</span></td></tr>
+<tr><td>옵션</td><td>색·용량이 여러 개일 때만. 판매가의 ±50% 안에서</td></tr>
+<tr><td>상품 상세</td><td>가로 최대 820px, 한 장에 1MB까지 <span class="tag qsm">QSM 도움말 56</span></td></tr>
+<tr><td>배송비</td><td>1번에서 만든 배송비를 선택 <span class="tag qsm">QSM 도움말 57</span></td></tr>
+<tr><td>발송가능일</td><td>일반 1~3영업일 / 당일 / 예약 4일 이상(수수료 2% 추가) <a class="src" href="https://article-university.qoo10.jp/entry/85" target="_blank" rel="noopener">근거</a></td></tr>
+<tr><td>상품 상태·원산지</td><td>새 상품이면 「신품」. 해외면 나라까지 선택 <a class="src" href="https://article-university.qoo10.jp/entry/85" target="_blank" rel="noopener">근거</a></td></tr>
+</table>
+<p class="note">「필수 입력 12/12」가 되면 등록을 눌러요. 중간에 멈출 때는 오른쪽 아래 「임시저장」을 누르면 7일 동안 남아요 <span class="tag qsm">QSM 도움말 60</span></p>
+<h2 id="listing-s3">3. 상세페이지에 넣을 것</h2>
+<p>손님은 3초 안에 계속 볼지 정해요 <a class="src" href="https://article-university.qoo10.jp/entry/26" target="_blank" rel="noopener">근거</a>. 큐텐대학이 권하는 기본 구성은 이 6가지예요 <a class="src" href="https://article-university.qoo10.jp/entry/110" target="_blank" rel="noopener">근거</a></p>
+<ol>
+<li>한 줄 카피</li><li>손님의 고민</li><li>상품 설명</li><li>쓰면 좋은 점</li><li>후기나 전문가 평가 (실제 내용만)</li><li>자주 묻는 질문</li>
+</ol>
+<h2 id="listing-s4">4. 등록한 뒤 확인·수정</h2>
+<ul>
+<li><b>확인·수정:</b> 상품관리 → 상품 조회/수정에서 검색 → 「수정」 <span class="tag qsm">QSM 도움말 35</span></li>
+<li><b>잠깐 내리기:</b> 「판매중지로 변경」. 다시 「판매중」으로 바꾸면 돌아와요 <span class="tag qsm">QSM 도움말 348</span></li>
+<li><b>삭제:</b> 되돌릴 수 없어요. 웬만하면 판매중지를 쓰세요 <span class="tag qsm">QSM 도움말 333</span></li>
+<li><b>등록 한도:</b> 최대 500개인 샵은 조건(최근 3개월 취소율 15% 미만, 월평균 주문 10건 이상, 입점 90일 경과)을 채우면 5,000개로 늘어요 <span class="tag qsm">QSM 도움말 1040</span></li>
+</ul>
+<div class="pager"><a class="pv" href="#where"><small>이전</small>어디서 보나</a><a class="nx" href="#orders"><small>다음 단계</small>주문·정산·CS</a></div></article><article class="page" id="p-grow" data-title="노출·리뷰·팔로워 늘리기" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>3단계 매주</span></div><h1>노출·리뷰·팔로워 늘리기</h1><p class="lead">매출은 「들어온 사람 수 × 사는 비율 × 한 번에 쓰는 돈」이에요. 돈 안 드는 것부터 차례로 해 보세요.</p>
+<h2 id="grow-s1">어디가 막혔는지 먼저 보기</h2>
+<table>
+<tr><th>상황</th><th>먼저 할 일</th></tr>
+<tr><td>들어오는 사람이 적어요</td><td>상품명·검색어·카테고리 고치기 → 그다음 광고</td></tr>
+<tr><td>들어오는데 안 사요</td><td>리뷰, 대표 이미지, 상세 첫 화면, 쿠폰 보기</td></tr>
+<tr><td>사는데 금액이 작아요</td><td>세트 구성, 「얼마 이상 할인」 샵쿠폰</td></tr>
+</table>
+<p class="note">매출 공식은 큐텐대학 기준이에요 <a class="src" href="https://article-university.qoo10.jp/entry/34" target="_blank" rel="noopener">근거</a>. 구매의 97% 이상이 앱·모바일이라 꼭 폰으로 확인하세요 <a class="src" href="https://article-university.qoo10.jp/entry/132" target="_blank" rel="noopener">근거</a></p>
+<h2 id="grow-s2">검색에서 위로 올리기</h2>
+<p>큐텐은 검색어와 얼마나 맞는지, 그리고 판매수·매출·고객 만족도를 매일 계산해서 순서를 정해요 <a class="src" href="https://article-university.qoo10.jp/entry/17" target="_blank" rel="noopener">근거</a></p>
+<ol class="steps">
+<li><b>상품명 앞 20~30자에 핵심 키워드</b>를 넣어요 <a class="src" href="https://article-university.qoo10.jp/entry/76" target="_blank" rel="noopener">근거</a></li>
+<li><b>검색어 10개</b>를 다 채워요. 무료예요 <a class="src" href="https://article-university.qoo10.jp/entry/91" target="_blank" rel="noopener">근거</a></li>
+<li><b>브랜드는 선택하고 상품명에서는 빼요.</b> 두 번 들어가면 불리해요 <a class="src" href="https://article-university.qoo10.jp/entry/17" target="_blank" rel="noopener">근거</a></li>
+<li><b>맞는 카테고리 중 검색이 많은 쪽</b>에 등록해요 <a class="src" href="https://article-university.qoo10.jp/entry/76" target="_blank" rel="noopener">근거</a></li>
+<li><b>인기 키워드 찾기:</b> 프로모션 → 플러스 전시 → 「인기 키워드 보기」 <a class="src" href="https://article-university.qoo10.jp/entry/17" target="_blank" rel="noopener">근거</a></li>
+</ol>
+<h2 id="grow-s3">리뷰 늘리기</h2>
+<ol class="steps">
+<li><b>빨리 보내고 작은 덤을 넣어요.</b> 앱에서는 별점 평균이 먼저 보여서 첫 리뷰가 중요해요 <a class="src" href="https://article-university.qoo10.jp/entry/69" target="_blank" rel="noopener">근거</a></li>
+<li><b>리뷰 쓴 사람에게 Q포인트 주기:</b> 프로모션 → 「조건부 특전」 <a class="src" href="https://article-university.qoo10.jp/entry/90" target="_blank" rel="noopener">근거</a></li>
+<li><b>샘플마켓:</b> 써 보고 리뷰를 받는 프로모션이에요. 화장품·생활용품·식품에 잘 맞아요 <a class="src" href="https://article-university.qoo10.jp/entry/34" target="_blank" rel="noopener">근거</a></li>
+<li><b>좋은 리뷰를 상세에 넣어요.</b> 별 4개 이상 리뷰가 많으면 더 잘 팔려요 <a class="src" href="https://article-university.qoo10.jp/entry/95" target="_blank" rel="noopener">근거</a></li>
+</ol>
+<h2 id="grow-s4">팔로워 늘리기</h2>
+<p>큐텐의 팔로워는 내 샵을 「즐겨찾기」한 손님이에요.</p>
+<ol class="steps">
+<li><b>즐겨찾기한 손님만 받는 샵쿠폰</b>을 만들어요. 모두가 받는 쿠폰보다 혜택을 조금 더 줘요 <a class="src" href="https://article-university.qoo10.jp/entry/73" target="_blank" rel="noopener">근거</a></li>
+<li><b>쿠폰 PUSH</b>로 팔로워에게 쿠폰을 알려요. 주 1회 무료예요 <a class="src" href="https://article-university.qoo10.jp/entry/73" target="_blank" rel="noopener">근거</a></li>
+<li><b>큰 행사 전에 SNS로 미리 알려서</b> 찜과 장바구니에 담게 해요 <a class="src" href="https://article-university.qoo10.jp/entry/73" target="_blank" rel="noopener">근거</a></li>
+</ol>
+<div class="pager"><a class="pv" href="#powerrank"><small>이전</small>파워랭크업</a><a class="nx" href="#price"><small>다음 단계</small>판매가·참고가 설정</a></div></article><article class="page" id="p-day1" data-title="처음 하루에 할 일" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>처음 하루에 할 일</h1><p class="lead">첫날은 고치지 말고 둘러보기만 하세요. 아래 7가지를 순서대로 해 보면 됩니다.</p>
 <ol class="steps">
 <li><b>QSM에 들어가서 왼쪽 메뉴 10개를 눌러 본다.</b>
 <table><tr><th>메뉴</th><th>여기서 하는 일</th></tr>
@@ -681,7 +804,7 @@ body.menu.home nav{display:block}
 <ul><li>배송코드·재고·옵션가 같은 사소한 값도 <b>확인된 자료</b>와 대조한 뒤에 바꾼다. 어림짐작으로 넣지 않기 </li>
 <li>가격 인상은 <b>모니터링 기간 전에 한 번에</b> 끝낸다 </li></ul></li>
 </ol>
-<div class="pager"><a class="pv" href="#home"><small>처음</small>운영 지도</a><a class="nx" href="#words"><small>다음 단계</small>용어 사전</a></div></article><article class="page" id="p-words" data-title="용어 사전" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>용어 사전</h1><p class="lead">큐텐 운영하면서 자주 나오는 말만 모았어요.</p>
+<div class="pager"><a class="pv" href="#start"><small>이전</small>큐텐에 입점하기</a><a class="nx" href="#words"><small>다음 단계</small>용어 사전</a></div></article><article class="page" id="p-words" data-title="용어 사전" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>1단계 시작</span></div><h1>용어 사전</h1><p class="lead">큐텐 운영하면서 자주 나오는 말만 모았어요.</p>
 <table class="dict">
 <tr><th>용어</th><th>뜻</th></tr>
 <tr><td>QSM / J・QSM</td><td>큐텐 판매자 관리 화면. 상품 등록부터 발송·정산까지 여기서 다 해요 <a class="src" href="https://university.qoo10.jp/faq/" target="_blank" rel="noopener">근거</a></td></tr>
@@ -733,7 +856,7 @@ body.menu.home nav{display:block}
 <tr><td>메가와리 주문 이력(딱지 조건)</td><td>배송/취소/미수취 → 배송관리 「배송중/배송완료」 탭</td><td>상품 주문 이력 <a class="src" href="https://article-university.qoo10.jp/entry/183" target="_blank" rel="noopener">근거</a></td></tr>
 </table>
 <p><small>2026년 12월 QSM에서 확인한 경로예요. 메뉴 이름은 바뀔 수 있어요.</small></p>
-<div class="pager"><a class="pv" href="#words"><small>이전</small>용어 사전</a><a class="nx" href="#orders"><small>다음 단계</small>주문·정산·CS</a></div></article><article class="page" id="p-orders" data-title="주문·정산·CS" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>2단계 매일</span></div><h1>주문·정산·CS</h1><p class="lead">주문이 들어온 뒤 할 일을 순서대로 모았어요. 메뉴 이름은 한국어 QSM 화면 기준이에요.</p>
+<div class="pager"><a class="pv" href="#words"><small>이전</small>용어 사전</a><a class="nx" href="#listing"><small>다음 단계</small>상품 등록·배송비</a></div></article><article class="page" id="p-orders" data-title="주문·정산·CS" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>2단계 매일</span></div><h1>주문·정산·CS</h1><p class="lead">주문이 들어온 뒤 할 일을 순서대로 모았어요. 메뉴 이름은 한국어 QSM 화면 기준이에요.</p>
 <h2 id="orders-s1">발송하는 법</h2>
 <div class="flowline"><span>신규주문</span><span>배송 준비</span><span>배송중</span><span>배송완료</span><span>정산</span></div>
 <ol><li><b>상품을 먼저 실제로 보낸다.</b> 보내기 전에 발송처리부터 하면 판매·정산이 멈출 수 있어요 <span class="tag qsm">QSM 도움말 398</span></li>
@@ -768,7 +891,7 @@ body.menu.home nav{display:block}
 <ul><li>판매수수료: 카테고리마다 6~10% <a class="src" href="https://article-university.qoo10.jp/entry/54" target="_blank" rel="noopener">근거</a>, 뷰티는 10% <a class="src" href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">근거</a></li>
 <li>메가와리 대상 주문 +1% <a class="src" href="https://university.qoo10.jp/cost/" target="_blank" rel="noopener">근거</a>, 예약 발송 상품 +2%, 출금 계좌나 출고지가 일본 밖이면 +2% <a class="src" href="https://article-university.qoo10.jp/entry/54" target="_blank" rel="noopener">근거</a></li></ul>
 
-<div class="pager"><a class="pv" href="#where"><small>이전</small>어디서 보나</a><a class="nx" href="#inapp"><small>다음 단계</small>인앱 광고란?</a></div></article><article class="page" id="p-price" data-title="판매가·참고가 설정" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>판매가·참고가 설정</h1><p class="lead">가격은 실수하면 행사에서 빠지는 가장 중요한 영역이에요. 규칙은 5개만 기억하세요.</p>
+<div class="pager"><a class="pv" href="#listing"><small>이전</small>상품 등록·배송비</a><a class="nx" href="#inapp"><small>다음 단계</small>인앱 광고란?</a></div></article><article class="page" id="p-price" data-title="판매가·참고가 설정" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>판매가·참고가 설정</h1><p class="lead">가격은 실수하면 행사에서 빠지는 가장 중요한 영역이에요. 규칙은 5개만 기억하세요.</p>
 <div class="calc" id="calc">
 <div class="crow">
 <label>판매가 <input id="cp" type="number" inputmode="numeric" min="1" value="2980"> 엔</label>
@@ -801,7 +924,7 @@ body.menu.home nav{display:block}
 <li>샵쿠폰 조건(몇 엔 이상·몇 % 또는 몇 엔 할인)은 <b>행사 스킴마다 달라요</b>. 고정값으로 외우지 말고 그때 스킴표대로 만들고, 위 계산기에도 그대로 넣어 확인해요 </li>
 <li>샵쿠폰 사용 문턱은 행사 쿠폰(메가와리 20% 등)이 적용된 <b>후</b> 금액으로 판단해요. 최소금액이 없으면 1엔으로 넣어요 </li></ul>
 
-<div class="pager"><a class="pv" href="#powerrank"><small>이전</small>파워랭크업</a><a class="nx" href="#megawari"><small>다음 단계</small>메가와리·메가포 일정</a></div></article><article class="page" id="p-megawari" data-title="메가와리·메가포 일정" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>메가와리·메가포 일정</h1><p class="lead">행사일(D)부터 거꾸로 세서 언제 무엇을 하는지 보는 표예요.</p>
+<div class="pager"><a class="pv" href="#grow"><small>이전</small>노출·리뷰·팔로워 늘리기</a><a class="nx" href="#megawari"><small>다음 단계</small>메가와리·메가포 일정</a></div></article><article class="page" id="p-megawari" data-title="메가와리·메가포 일정" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>메가와리·메가포 일정</h1><p class="lead">행사일(D)부터 거꾸로 세서 언제 무엇을 하는지 보는 표예요.</p>
 <table class="cmp"><tr><th></th><th>메가와리</th><th>메가포</th></tr>
 <tr><td>언제</td><td>연 4회 큰 세일</td><td>매월</td></tr>
 <tr><td>혜택</td><td>20% 쿠폰(큐텐·판매자 공동 부담)</td><td>포인트 환원</td></tr>
@@ -857,7 +980,7 @@ body.menu.home nav{display:block}
 <li>광고할 상품 체크 → 기간 선택. 예약은 45일 앞까지, 자동연장 OFF면 연장 안 돼요 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li>
 <li>오른쪽 아래 「申請」 → 확인 <a class="src" href="https://article-university.qoo10.jp/entry/59" target="_blank" rel="noopener">근거</a></li></ol>
 
-<div class="pager"><a class="pv" href="#inapp"><small>이전</small>인앱 광고란?</a><a class="nx" href="#price"><small>다음 단계</small>판매가·참고가 설정</a></div></article><article class="page" id="p-shop" data-title="샵소재 바꾸기" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>샵소재 바꾸기</h1><p class="lead">셀러샵 커버·배너·Q스페셜을 바꿀 때 사이즈와, PC·모바일에 제대로 붙었는지 확인하는 법이에요.</p>
+<div class="pager"><a class="pv" href="#inapp"><small>이전</small>인앱 광고란?</a><a class="nx" href="#grow"><small>다음 단계</small>노출·리뷰·팔로워 늘리기</a></div></article><article class="page" id="p-shop" data-title="샵소재 바꾸기" hidden><div class="crumb"><a href="#home/home-map">운영 지도</a> › <span>4·5단계 행사 준비</span></div><h1>샵소재 바꾸기</h1><p class="lead">셀러샵 커버·배너·Q스페셜을 바꿀 때 사이즈와, PC·모바일에 제대로 붙었는지 확인하는 법이에요.</p>
 <h2 id="shop-s1">사이즈 한눈에</h2>
 <table>
 <tr><th>자리</th><th>모바일</th><th>PC</th><th>근거</th></tr>
@@ -1081,7 +1204,7 @@ pages.forEach(pg=>{
 chunks.forEach(c=>{c.title=c.head?c.page+' › '+c.head:c.page;c.low=(c.title+' '+c.text).toLowerCase()});
 function tokens(q){return q.toLowerCase().replace(/[?？!.,~]/g,' ').split(/\s+/).filter(Boolean)}
 // 질문 정리: 의문사·조사 빼고, 비슷한 말 추가, 드문 단어일수록 무게 크게
-const STOP=new Set(['얼마','얼마로','얼마예요','얼마까지','어디','어디서','어디로','며칠','어떻게','어떤','뭐','뭘','뭐가','무엇','해요','돼요','되나요','있어요','있나요','수','안','할','하는','해야','하나요','넣을','되는','때는','이','그','좀','요','가요','봐요','하려면','직접']);
+const STOP=new Set(['얼마','얼마로','얼마예요','얼마까지','어디','어디서','어디로','며칠','어떻게','어떤','뭐','뭘','뭐가','무엇','해요','돼요','되나요','있어요','있나요','수','안','할','하는','해야','하나요','넣을','되는','때는','이','그','좀','요','가요','봐요','하려면','직접','오늘','지금','큐텐','qoo10','알려줘','알려주세요','궁금해요','방법','법']);
 const SYN={'보내':['발송'],'며칠':['영업일'],'입찰':['17:50'],'마감':['17:50'],'언제':['당일'],'비용':['엔'],'구매전환':['전환'],'전환':['전환율'],'캔슬율':['캔슬'],'딱지':['태그'],'추가금':['옵션 추가금','±50%'],'올려':['인상'],'올리':['인상'],'문의':['문의하기'],'정산':['판매진행내역']};
 const ENDS=['에서는','으로는','이에요','예요','해요','돼요','나요','까요','에서','으로','이면','하면','려면','은','는','이','가','을','를','에','의','도','로','면','요'];
 function norm(t){for(const e of ENDS){if(t.length>e.length+1&&t.endsWith(e))return t.slice(0,-e.length)}return t}
@@ -1173,7 +1296,34 @@ const S_TS=['판매가 계산기에 판매가와 하한가 넣기','행사 쿠�
 const A_TS='하한가까지 남은 금액만큼 할인할 수 있고, 판매가 계산기에 넣으면 바로 나와요. 할인은 판매가의 1% 이상이어야 등록되고, 쿠폰까지 뺀 최종가가 하한가 아래로 내려가면 안 돼요.';
 const A_SHIP='주문은 보통 입금일부터 3영업일 안에 보내고 송장번호를 넣어야 해요. 늦으면 배송지연 패널티로 프로모션이나 판매가 제한될 수 있어요.';
 const A_END='행사가 끝나면 판매가·참고가를 다음 행사 스킴에 맞게 다시 올려요. 다음 행사의 가격 모니터링 기간이 시작되기 전에 끝내야 해요.';
+const A_SEO='상품명 앞 20~30자에 핵심 키워드를 넣고 검색어 10개를 다 채우는 게 먼저예요. 큐텐은 검색어와 맞는 정도에 판매수·매출·만족도를 더해 매일 순서를 정해요.';
+const S_SEO=['프로모션 → 플러스 전시 → 「인기 키워드 보기」에서 키워드 찾기','상품명 맨 앞에 핵심 키워드 넣기','검색어 칸 10개 다 채우기','브랜드는 따로 선택하고 상품명에서 빼기','맞는 카테고리 중 검색이 많은 쪽으로 옮기기'];
 const CUR=[
+ // 입점
+ {k:['입점|출점','서류|준비물|뭐가 필요'],a:'입점에는 신분 서류와 통장 사본이 필요해요. 개인은 신분증, 개인사업자와 법인은 사업자등록증이고, 통장은 서류와 같은 이름이어야 해요.',s:['판매자 유형 정하기 (개인·개인사업자·법인)','신분증이나 사업자등록증 준비','은행명·예금주·계좌번호가 다 보이는 통장 사본 준비','이메일과 문자 받을 휴대폰 준비'],p:'start',h:'유형별',w:'유형마다 어떤 서류가 필요한지 표로 있어요.'},
+ {k:['입점|출점','비용|얼마|무료|수수료|돈'],a:'입점비와 월 고정비는 없어요. 팔렸을 때만 카테고리에 따라 6~10%의 판매수수료를 내요.',p:'start',h:'먼저 알아둘',w:'입점 전에 알아둘 것과 서류, 신청 순서가 있어요.'},
+ {k:['입점|출점','기간|며칠|얼마나 걸|심사|오래|승인'],a:'입점 신청은 약 20분, 서류 확인은 1~3영업일, 심사는 약 7영업일 걸려요. 심사가 길어지면 최대 14일까지 걸릴 수 있고, 끝나야 상품이 사이트에 보여요.',s:['QSM 기본정보 → 나의 정보에서 심사 상태 보기','기다리는 동안 배송비와 상품 미리 등록하기'],p:'start',h:'얼마나 걸려요',w:'단계마다 걸리는 시간과 서류 표가 있어요.'},
+ {k:['신규|입점|출점','메가와리'],a:'새로 입점한 분기에는 그 분기 메가와리에 못 나가요. 지난 분기 실적과 캔슬율로 참가 여부를 정하기 때문이에요.',p:'start',h:'입점하고 바로',w:'입점한 뒤 바로 알아둘 것이 정리돼 있어요.'},
+ {k:['사업자','없이|없어|없는|없으|개인으로'],a:'사업자가 없어도 「개인」 유형으로 입점할 수 있어요. 신분증과 같은 이름의 통장 사본이 필요하고, 예약발송은 따로 권한을 신청해야 해요.',s:['Qoo10 회원가입 후 「出店者登録」 누르기','판매자 유형에서 「개인」 선택','신분증과 통장 사본 올리기'],p:'start',h:'유형별',w:'유형마다 어떤 서류가 필요한지 표로 있어요.'},
+ {k:['입점|출점|판매자 가입|셀러 가입|판매자 등록|셀러 등록|샵 오픈|샵 개설'],a:'큐텐 입점은 회원가입 → 판매자 가입 → QSM에서 서류 제출 → 심사 순서예요. 입점비는 없고, 서류와 통장 이름이 같아야 승인돼요.',s:['qoo10.jp 오른쪽 위 「Qoo10に出店」에서 회원가입','「出店者登録」에서 언어를 한국어로 바꾸고 판매자 유형 선택','QSM 로그인 → 「출점서류제출」에서 정보와 서류 넣기','기본정보 → 나의 정보에서 심사 상태 확인'],p:'start',h:'신청하는 순서',w:'필요한 서류 표와 걸리는 시간까지 있어요.'},
+ {k:['판매|셀러|장사|팔려|팔고|큐텐 시작|큐텐을 시작|큐텐 하고','시작|처음|싶'],a:'큐텐에서 팔려면 먼저 입점 신청을 해야 해요. 입점비는 없고, 사업자가 없어도 「개인」으로 신청할 수 있어요.',s:['신분증이나 사업자등록증, 통장 사본 준비','qoo10.jp에서 회원가입 → 판매자 가입','QSM에서 서류 제출하고 심사 기다리기','배송비 만들고 상품 등록하기'],p:'start',h:'신청하는 순서',w:'필요한 서류 표와 걸리는 시간까지 있어요.'},
+ {k:['등급'],a:'샵 등급은 일반·우수·파워 세 가지이고, 매월 1일에 바뀌어요. 등급이 높을수록 정산이 빨라서 배송완료 뒤 일반은 15일, 우수는 10일, 파워는 5일이 지난 첫 수요일에 들어와요.',s:['QSM 기본정보 → 나의 정보 열기','「판매자 기본정보」에서 판매자 등급 확인'],p:'orders',h:'정산',w:'등급마다 정산일이 어떻게 달라지는지 있어요.'},
+ // 상품 등록
+ {k:['상품','몇 개|몇개|한도|개까지'],a:'등록 한도는 샵마다 500개나 5,000개예요. 500개인 샵은 최근 3개월 취소율 15% 미만, 월평균 주문 10건 이상, 입점 90일 경과를 모두 채우면 5,000개로 늘어요.',p:'listing',h:'4. 등록한',w:'상품을 고치거나 잠깐 내리는 법도 있어요.'},
+ {k:['상품','등록|업로드|올리는 법|올리는 방법|어떻게 올|올리고 싶'],a:'상품은 QSM 상품관리 → 상품 개별등록에서 올려요. 화면 위에서부터 채우고 「필수 입력 12/12」가 되면 등록할 수 있어요.',s:['배송비 관리에서 배송비 먼저 만들기','상품 개별등록에서 카테고리를 소분류까지 선택','브랜드·상품명·판매가·재고·대표 이미지 넣기','상세 이미지, 배송비, 발송가능일, 원산지 넣기','「필수 입력 12/12」 확인하고 등록'],p:'listing',h:'2. 상품',w:'칸마다 어떻게 채우는지 표로 있어요.'},
+ {k:['상품','삭제|지우|지워|판매중지|판매 중지'],a:'잠깐 내릴 때는 삭제하지 말고 「판매중지로 변경」을 쓰세요. 삭제한 상품은 되돌릴 수 없어요.',s:['상품관리 → 상품 조회/수정에서 상품 검색','「수정」 누르기','「판매중지로 변경」 누르기'],p:'listing',h:'4. 등록한',w:'다시 판매하는 법과 등록 한도도 있어요.'},
+ {k:['상세','구성|만들|만드|뭘 넣|뭐 넣|뭐를 넣|순서'],a:'상세페이지는 한 줄 카피 → 손님의 고민 → 상품 설명 → 쓰면 좋은 점 → 후기 → 자주 묻는 질문으로 짜면 돼요. 손님은 3초 안에 계속 볼지 정하니, 맨 앞에 가장 좋은 점을 두세요.',p:'listing',h:'3. 상세',w:'상품 등록 칸을 채우는 법도 같이 있어요.'},
+ {k:['상품명'],a:'상품명은 100자까지지만 앱 검색에는 앞 20~30자쯤만 보여요. 핵심 키워드를 맨 앞에 두고, 브랜드는 따로 선택하고 상품명에서는 빼세요.',p:'grow',h:'검색에서',w:'검색에서 위로 올리는 순서가 있어요.'},
+ {k:['배송비'],a:'배송비는 상품관리 → 배송비 관리에서 먼저 만들고, 상품의 「배송비」 칸에서 선택해요. 유료·무료·조건부 무료 중에 고르고, 만들기만 하면 상품에 적용되지 않아요.',s:['상품관리 → 배송비 관리에서 신규 배송비 설정','유료·무료·조건부 무료 고르기','배송 방식과 배송사 고르기','금액을 엔으로 넣고 저장','상품 등록/수정의 「배송비」 칸에서 선택'],p:'listing',h:'1. 배송비',w:'묶음 배송비와 상품 등록 순서까지 있어요.'},
+ // 매출
+ {k:['노출','상위|검색|안 돼|안돼|안 되|늘|올리|순위|어떻게'],a:A_SEO,s:S_SEO,p:'grow',h:'검색에서',w:'리뷰와 팔로워 늘리는 법도 같이 있어요.'},
+ {k:['검색','순위|상위|안 나|안나|안 떠|안떠|안 보|안보|위로|잘 되|잘되'],a:A_SEO,s:S_SEO,p:'grow',h:'검색에서',w:'리뷰와 팔로워 늘리는 법도 같이 있어요.'},
+ {k:['리뷰','늘|모으|모을|많이|쌓|받'],a:'리뷰는 프로모션 → 「조건부 특전」에서 리뷰 쓴 사람에게 Q포인트를 주면 늘리기 쉬워요. 첫 리뷰는 빠른 발송과 작은 덤으로 별점을 챙기는 게 먼저예요.',s:['주문을 빨리 보내고 작은 덤 넣기','프로모션 → 「조건부 특전」에서 Q포인트 설정','소모품이면 샘플마켓도 해 보기','좋은 리뷰를 상세페이지에 넣기'],p:'grow',h:'리뷰',w:'검색 노출과 팔로워 늘리는 법도 같이 있어요.'},
+ {k:['팔로워|팔로우|즐겨찾기'],a:'큐텐의 팔로워는 내 샵을 「즐겨찾기」한 손님이고, 팔로워만 받는 샵쿠폰을 만들면 늘리기 쉬워요. 모은 뒤에는 쿠폰 PUSH로 주 1회 무료로 알릴 수 있어요.',s:['혜택관리 → 「단골고객 쿠폰」 열기','받는 조건을 「즐겨찾기한 고객」으로 고르기','전체 쿠폰보다 혜택을 조금 더 주기','쿠폰 PUSH로 팔로워에게 알리기'],p:'grow',h:'팔로워',w:'검색 노출과 리뷰 늘리는 법도 같이 있어요.'},
+ {k:['매출','올리|올려|늘리|늘려|안 나|안나|안 올|높이|높일|떨어'],a:'매출은 「들어온 사람 수 × 사는 비율 × 한 번에 쓰는 돈」이라, 셋 중 어디가 약한지부터 봐요. 들어오는 사람이 적으면 상품명과 검색어, 들어오는데 안 사면 리뷰와 상세 첫 화면을 고치세요.',s:['Analytics에서 유입과 구매 수 보기','상품명 앞 30자와 검색어 10개 고치기','리뷰와 대표 이미지 보기','그다음에 광고 걸기'],p:'grow',h:'어디가 막혔는지',w:'상황마다 먼저 할 일이 표로 있어요.'},
+ // 행사·할인
+ {k:['메가와리','언제|날짜|일정|다음'],a:'메가와리는 분기마다 한 번, 1년에 네 번 열려요. 정확한 날짜와 신청 마감은 회차마다 달라서 QSM 공지에서 꼭 확인하세요.',s:['QSM 첫 화면 공지에서 「메가와리」 찾기','행사일·신청 마감·가격 모니터링 기간 적어 두기','한 달 전부터 가격과 재고 준비하기'],p:'megawari',h:'D-역산',w:'행사일부터 거꾸로 세는 할 일 표가 있어요.'},
+ {k:['타임세일|데일리딜','안 걸|안걸|안 돼|안돼|안 되|안되|오류|에러|등록이 안'],a:'할인 금액이 판매가의 1%보다 작으면 타임세일이 등록되지 않아요. 할인은 걸렸는데 타임세일 코너에 안 보이면, 유료 게재를 따로 신청해야 해요.',s:['할인 금액이 판매가의 1% 이상인지 보기','옵션마다 할인 뒤 금액이 괜찮은지 보기','코너에 띄우려면 게재 10일 전 오전 10시부터 선착순 신청','그래도 안 되면 오류 화면을 캡처해 큐텐에 문의'],p:'price',h:'규칙 3',w:'최소 할인 금액 계산 예시가 있어요.'},
  {k:['타임세일','하한|녹'],a:A_TS,s:S_TS,p:'price',h:null,w:'샵쿠폰 조건까지 넣어 볼 수 있는 계산기가 있어요.'},
  {k:['타임세일|데일리딜','신청|등록|거는|걸어|설정|방법'],a:'타임세일은 프로모션 → 「타임세일 & 데일리딜 할인 설정」에서 걸어요. 할인은 판매가의 1% 이상이어야 하고, 그 상품의 모든 옵션에 같이 적용돼요.',s:S_TS,p:'price',h:'규칙 3',w:'최소 할인액과 1인 1개 제한 같은 주의점이 있어요.'},
  {k:['참고가'],a:'참고가는 행사 스킴에 정해진 대로 넣어요. 스킴에 없으면 지난 메가와리 참고가와 같게 두고, 그것도 없거나 판매가보다 낮으면 판매가 × 1.3으로 넣어요.',s:['행사 스킴에 참고가가 있는지 보기','없으면 지난 메가와리 때 참고가 찾기','그것도 없으면 판매가 × 1.3 계산 (예: 2,000엔 → 2,600엔)','참고가가 판매가보다 높은지 확인하고 저장'],p:'price',h:'규칙 1',w:'판매가를 넣으면 참고가와 최종 체감가가 같이 나오는 계산기가 있어요.'},
@@ -1265,16 +1415,38 @@ const polite=x=>{if(/[요다]$/.test(x))return x+'.';const c=x.charCodeAt(x.leng
 function termAnswer(q){if(!ASKS.what.test(q)&&!/뜻|의미/.test(q))return null;const t=termOf(q);if(!t)return null;
   if(CUR.some(x=>x.p!=='words'&&x.k.length===1&&t.names.some(n=>x.k[0].split('|').some(w=>flat(n).includes(w))&&/메가와리|메가포|인앱|스페셜|정산|딱지/.test(n))))return null;
   return {a:t.d.split(/\.\s+|\.$/).filter(Boolean).map(polite).join(' '),term:t.name,p:'words',h:null,w:'회의 때 자주 나오는 다른 말도 한 표에 모아 놨어요.'}}
-function curated(q){const ad=adAnswer(q);if(ad)return ad;const n=q.toLowerCase().replace(/\s+/g,' '),has=k=>{const m=k.split('|').filter(x=>n.includes(x));return m.length?Math.max(...m.map(x=>x.length)):0};
+// 일본어·영어·띄어쓰기·오타를 아는 말로 바꾸기
+const ALIAS=[[/メガ割(引)?|메가 ?할인|메가 ?세일|mega ?sale|mega ?wari|메가 와리/gi,'메가와리'],[/メガポ(イント)?|mega ?po(int)?(?![a-z])|메가 포(?!인)|메가 ?포인트/gi,'메가포'],[/パワーランクアップ|power ?rank ?up|파워 랭크 ?업|파랭업/gi,'파워랭크업'],[/プラス展示|플러스전시/g,'플러스 전시'],[/スマートセールス|스마트 세일즈?/g,'스마트세일즈'],[/タイムセール|time ?sale|타임 세일/gi,'타임세일'],
+ [/参考価格|참고 가격|참고가격|참고 가(?=[는를은 ?]|$)/g,'참고가'],[/販売価格|판매 가격|판매가격/g,'판매가'],[/送料|배송료|송료|택배비|배송 비(?=[는를용 ?]|$)/g,'배송비'],[/出店|입점신청/g,' 입점 '],[/申請|申し込み|申込/g,' 신청 '],[/商品登録/g,' 상품 등록 '],[/商品名|상품 이름|제품명/g,' 상품명 '],[/登録/g,' 등록 '],[/精算|定算|入金/g,' 정산 '],[/発送|出荷/g,' 발송 '],[/返品/g,' 반품 '],[/レビュー|후기|review/gi,' 리뷰 '],[/フォロワー|follower/gi,' 팔로워 '],[/ショップクーポン|샵 쿠폰/g,'샵쿠폰'],[/クーポン|coupon/gi,' 쿠폰 '],[/キャンセル率|캔슬률|취소률/g,'캔슬율'],[/キャンセル|cancel/gi,' 캔슬 '],[/売上/g,' 매출 '],[/広告/g,' 광고 '],[/手数料/g,' 수수료 '],[/いつ/g,' 언제 '],[/どこ/g,' 어디 '],[/方法|やり方/g,' 방법 '],[/필요한 ?것|준비할 ?것/g,'서류 준비'],[/제품/g,'상품'],[/상세 페이지/g,'상세페이지'],[/seo/gi,'검색 상위'],[/셀러샵/g,'셀러샵']];
+const FUZZY=['메가와리','파워랭크업','참고가','샵쿠폰','타임세일','스마트세일즈','데일리딜','캔슬율','하한가','샵소재','팔로워','상세페이지','플러스','옵션','정산','입점'];
+const jamo=t=>[...t].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n<0||n>11171?c:String.fromCharCode(0x1100+Math.floor(n/588),0x1161+Math.floor(n%588/28))+(n%28?String.fromCharCode(0x11A7+n%28):'')}).join('');
+function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function fix(q){
+  ALIAS.forEach(([r,t])=>{q=q.replace(r,t)});
+  return q.split(/(\s+)/).map(w=>{if(w.length<3||FUZZY.some(k=>w.includes(k)))return w;
+    for(const k of FUZZY){if(k.length<3||w.length<k.length)continue;const h=w.slice(0,k.length),d=dist(jamo(h),jamo(k));if(d&&d<=(k.length>3?2:1))return k+w.slice(k.length)}
+    return w}).join('').replace(/\s+/g,' ').trim()}
+// 준비 안 된 질문: 지어내지 않고 비슷한 질문을 보여 준다
+function near(q){
+  const gr=t=>{const o=new Set();tokens(t).forEach(w=>{if(STOP.has(w))return;w=norm(w);if(STOP.has(w))return;for(let i=0;i<w.length-1;i++)o.add(w.slice(i,i+2))});return o};
+  const a=gr(q),all=Object.values(QS).flat().map(x=>x[1]).concat(MOREQ);
+  const r=all.map(x=>[[...gr(x)].filter(g=>a.has(g)).length,x]).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]);
+  return {like:r.length>0,list:r.length?r:[QS['시작'][0][1],QS['행사'][1][1],QS['광고'][1][1]]}}
+function unknownCard(box,q,hits){
+  const n=near(q),card=el('div','ans-card none'),a=el('div','answer');
+  a.append(el('p','a1','아직 준비 안 된 질문이에요.'),el('p','a2',n.like?'틀린 답을 드리지 않으려고 비워 뒀어요. 혹시 이걸 찾으셨나요?':'큐텐 운영에 관한 질문에 답할 수 있어요. 이런 걸 물어보세요.'));card.appendChild(a);
+  const l=el('div','sugg');n.list.forEach(x=>{const b=el('button',null,x);b.type='button';b.onclick=()=>{const i=box.closest('#heroResults')?hq:document.getElementById('q');if(i)i.value=x;go(box.parentNode,x,false)};l.appendChild(b)});card.appendChild(l);
+  const ts=tokens(q).map(norm).filter(t=>t.length>1&&!STOP.has(t)),pg=n.like?hits.filter(c=>ts.some(t=>c.title.toLowerCase().includes(t))).filter((x,i,s)=>s.findIndex(y=>link(y)===link(x))===i).slice(0,2):[];
+  if(pg.length){const o=el('div','alt');o.append(el('span',null,'관련 있을 수 있는 페이지'));pg.forEach(x=>{const e=el('a',null,(x.head||x.page).replace(/^\d+\.\s*/,''));e.href=link(x);o.appendChild(e)});card.appendChild(o)}
+  box.appendChild(card)}
+const MOREQ=['입점 서류는 뭐가 필요해요?','입점 심사는 얼마나 걸려요?','다음 메가와리는 언제예요?','타임세일이 안 걸려요','샵쿠폰은 어디서 만들어요?','상세페이지는 어떻게 구성해요?','상품명은 어떻게 지어요?','상품을 잠깐 내리려면 어떻게 해요?','반품 요청이 오면 어떻게 해요?','판매수수료는 얼마예요?','어제 매출은 어디서 봐요?','Q스페셜은 어떻게 만들어요?','고객 문의는 어디서 답해요?'];
+function curated(q){q=fix(q);const ad=adAnswer(q);if(ad)return ad;const n=q.toLowerCase().replace(/\s+/g,' '),has=k=>{const m=k.split('|').filter(x=>n.includes(x));return m.length?Math.max(...m.map(x=>x.length)):0};
   const tm=termAnswer(q);if(tm)return tm;
   let best=null,bl=0;CUR.forEach(x=>{const l=x.k.map(has);if(l.every(Boolean)){const v=x.g?1:l.reduce((a,b)=>a+b,0)+x.k.length*3;if(v>bl||(x.g&&v===bl&&best.g&&x.k[0]==='메가포')){bl=v;best=x}}});return best}
 function chunkOf(x){return chunks.find(c=>c.pid===x.p&&(!x.h||(c.head||'').includes(x.h)))||chunks.find(c=>c.pid===x.p)}
 function renderHits(box,q,hits){
   const cu=curated(q);if(cu){const c=chunkOf(cu);answerCard(box,cu.a,c,cu.w,hits.filter(x=>link(x)!==link(c)).filter((x,i,a)=>a.findIndex(y=>link(y)===link(x))===i).slice(0,2),cu.s,cu.term);return}
-  if(!hits.length){answerCard(box,'딱 맞는 답을 못 찾았어요. 다른 말로 물어보거나 아래 자주 묻는 질문을 눌러 보세요.');return}
-  const c=hits[0],ls=rankLines(c).slice(0,2),txt=ls.map(sent).join(' ');
-  const others=hits.slice(1).filter(x=>link(x)!==link(c)).filter((x,i,a)=>a.findIndex(y=>link(y)===link(x))===i).slice(0,2);
-  answerCard(box,txt,c,why(c,ls),others);
+  unknownCard(box,q,hits);
 }
 // 긴 페이지 맨 위에 「이 페이지에 있는 것」 (검색 색인을 만든 뒤에 넣기)
 pages.forEach(pg=>{const hs=[...pg.children].filter(x=>x.tagName==='H2'&&x.id);if(pg.id==='p-home'||hs.length<4)return;
@@ -1322,11 +1494,13 @@ async function runAsk(box,q,hits){
 function go(box,q,withAsk){
   q=q.trim();if(!q)return;box.textContent='';
   if(box===R){const x=el('button','rclose','닫기 ✕');x.type='button';x.onclick=()=>R.classList.remove('open');box.appendChild(x);R.classList.add('open')}
-  const hits=search(q),list=el('div');box.appendChild(list);
+  const hits=search(fix(q)),list=el('div');box.appendChild(list);
   renderHits(list,q,hits);if(withAsk&&ask&&!curated(q))runAsk(list,q,hits);
 }
 // 홈: 추천 질문 카드 (주제 탭)
-const QS={'가격':[['참고가 정하기','참고가는 판매가의 얼마로 해요?'],['가격 올리는 때','행사 전에 가격을 올려도 되는 때는?'],['옵션 추가금','옵션 추가금은 얼마까지 넣을 수 있어요?'],['쿠폰 문턱','샵쿠폰 조건 금액은 어떤 가격 기준이에요?']],
+const QS={'시작':[['입점','큐텐 입점은 어떻게 해요?'],['사업자','사업자 없이도 팔 수 있어요?'],['상품 등록','상품은 어떻게 등록해요?'],['배송비','배송비는 어디서 설정해요?']],
+ '매출':[['검색 노출','검색에서 위로 올리려면 어떻게 해요?'],['리뷰','리뷰를 늘리려면 어떻게 해요?'],['팔로워','팔로워는 어떻게 늘려요?'],['매출','매출이 안 나올 때는 뭘 봐야 해요?']],
+ '가격':[['참고가 정하기','참고가는 판매가의 얼마로 해요?'],['가격 올리는 때','행사 전에 가격을 올려도 되는 때는?'],['옵션 추가금','옵션 추가금은 얼마까지 넣을 수 있어요?'],['쿠폰 문턱','샵쿠폰 조건 금액은 어떤 가격 기준이에요?']],
  '행사':[['20% 딱지','메가와리 20% 딱지가 안 붙어요'],['메가와리 신청','메가와리 신청은 어디서 해요?'],['D-30 할 일','메가와리 한 달 전에는 뭘 해야 해요?'],['메가포','메가포는 메가와리랑 뭐가 달라요?']],
  '광고':[['샵소재 사이즈','샵소재 사이즈가 어떻게 돼요?'],['파워랭크업','파워랭크업은 어디에 노출돼요?'],['광고 전환','광고 구매전환은 어디서 봐요?'],['키워드 입찰','키워드 광고 입찰 마감은 언제예요?']],
  '주문·CS':[['발송 기한','주문은 며칠 안에 보내야 해요?'],['캔슬율','캔슬율이 높으면 어떻게 돼요?'],['정산','정산은 언제 들어와요?'],['큐텐에 문의','큐텐에 직접 문의하려면 어디로 가요?']]};
@@ -1352,7 +1526,7 @@ function showTab(k,all){
   if(!all&&list.length>8){const m=el('button','more','질문 '+(list.length-8)+'개 더 보기');m.type='button';m.onclick=()=>{showTab(k,true);qcards.children[8].firstChild.focus()};qcards.appendChild(m)}
 }
 document.getElementById('askMe').onclick=()=>{hq.focus({preventScroll:true});document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'})};
-const ICON={'전체':'💬','가격':'💰','행사':'🎉','광고':'📣','주문·CS':'📦'};
+const ICON={'전체':'💬','시작':'🌱','매출':'📈','가격':'💰','행사':'🎉','광고':'📣','주문·CS':'📦'};
 ['전체',...Object.keys(QS)].forEach(k=>{const b=el('button');b.type='button';b.dataset.k=k;b.append(el('em',null,ICON[k]),k);b.onclick=()=>showTab(k);tabs.appendChild(b)});showTab('전체');
 const heroForm=document.getElementById('heroForm');
 heroForm.addEventListener('submit',e=>{e.preventDefault();go(HR,hq.value,!!ask);HR.scrollIntoView({behavior:'smooth',block:'nearest'})});
